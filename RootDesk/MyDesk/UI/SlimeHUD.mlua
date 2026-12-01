@@ -30,6 +30,10 @@ property TextGUIRendererComponent awayText = "d0c222dc-709b-4155-ae83-cac77b4beb
 property number awayLeft = 0
 property boolean awayShown = false
 
+-- 성장 상태 한 줄. 성장이 상태에 걸려 있는데 화면에 아무 말도 없으면
+-- "왜 안 커지지?" 를 알 방법이 없습니다 (재우기에서 똑같은 함정을 겪었습니다).
+property TextGUIRendererComponent growthText = "e74b4bd8-1b37-4392-8a1d-a78b66d2548d"
+
 -- 미니게임 중에는 게이지와 타이틀을 가립니다.
 property Entity metersPanel = "3ba939d8-df83-4837-bc83-676dcd4a2333"
 property Entity titleBox = "bfa4cca5-a8e3-4803-aef5-d67c85951fa0"
@@ -94,6 +98,35 @@ method void TickAwayReport(number delta)
 end
 
 @ExecSpace("ClientOnly")
+method void TickGrowth()
+    -- 지금 자라고 있는지, 안 자라면 왜 안 자라는지 한 줄로 알려줍니다.
+    if not isvalid(self.growthText) then
+        return
+    end
+
+    local rate = _SlimeGameLogic.GrowthRate
+    local pct = math.floor(rate * 100 + 0.5)
+    local grown = _SlimeGameLogic.GrowthHours / _SlimeConfig.FullGrownHours
+    if grown > 1 then
+        grown = 1
+    end
+
+    if grown >= 1 then
+        self.growthText.Text = "다 자랐어요"
+        self.growthText.FontColor = Color(0.62, 0.86, 0.55, 1)
+    elseif rate <= 0 then
+        self.growthText.Text = "성장 멈춤 - 돌봐주세요"
+        self.growthText.FontColor = Color(1, 0.45, 0.45, 1)
+    elseif rate < 0.75 then
+        self.growthText.Text = "성장 " .. pct .. "%  (" .. math.floor(grown * 100) .. "% 자람)"
+        self.growthText.FontColor = Color(1, 0.82, 0.42, 1)
+    else
+        self.growthText.Text = "쑥쑥 자라는 중  (" .. math.floor(grown * 100) .. "% 자람)"
+        self.growthText.FontColor = Color(0.72, 0.92, 0.65, 1)
+    end
+end
+
+@ExecSpace("ClientOnly")
 method void ApplyGauge(UITransformComponent fill, TextGUIRendererComponent label, number value)
     -- Sliced fill anchored to the bar's left edge: resizing the width keeps 9-slice borders
     -- crisp, which FillAmount would distort.
@@ -129,6 +162,7 @@ method void OnUpdate(number delta)
         end
     end
 
+    self:TickGrowth()
     self:TickAwayReport(delta)
     self:ApplyGauge(self.fillFullness, self.valFullness, _SlimeGameLogic.Fullness)
     self:ApplyGauge(self.fillHygiene, self.valHygiene, _SlimeGameLogic.Hygiene)

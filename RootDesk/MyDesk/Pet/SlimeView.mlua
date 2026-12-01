@@ -67,7 +67,9 @@ end
 method void ApplyScale()
     -- 나이는 전체를 키우고, 체중은 가로만 늘립니다. 둘을 곱하는 것이 이 게임의 핵심 --
     -- 같은 3일생이어도 통통이와 홀쭉이가 다르게 보입니다.
-    local age = _SlimeGameLogic.AgeHours / _SlimeConfig.FullGrownHours
+    -- 크기는 **AgeHours 가 아니라 GrowthHours** 를 씁니다.
+    -- 방치하면 함께한 기간은 늘어나도 몸은 안 커집니다.
+    local age = _SlimeGameLogic.GrowthHours / _SlimeConfig.FullGrownHours
     if age > 1 then
         age = 1
     end

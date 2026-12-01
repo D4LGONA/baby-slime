@@ -15,7 +15,15 @@ script SlimeGameLogic extends Logic
 
 -- 몸 상태. Weight 는 가로로, AgeHours 는 전체 크기로 반영됩니다 (SlimeView).
 @Sync property number Weight = 30
+-- 함께한 시간. 돌보든 말든 그냥 흐릅니다 (타이틀의 "함께한 지 N일"이 이 값).
 @Sync property number AgeHours = 0
+-- **성장에 쓰이는** 누적 시간. 상태가 좋을 때만 쌓입니다 -> SlimeView 의 크기.
+-- AgeHours 와 분리한 이유: 방치해도 "함께한 기간"은 늘어나는 게 맞지만
+-- 몸은 안 커야 합니다. 한 값으로 합치면 둘 중 하나가 거짓말을 합니다.
+@Sync property number GrowthHours = 0
+-- 지금 몇 배로 자라는 중인지(0~1). 화면에 보여주려고 들고 있습니다 --
+-- 안 보여주면 "왜 안 커지지?" 를 알 방법이 없습니다.
+@Sync property number GrowthRate = 1
 
 -- 몸에 묻은 거품(0~100). 비누로 묻히고 물로 헹굽니다. 헹군 만큼만 청결이 오릅니다.
 @Sync property number Soapy = 0
@@ -69,6 +77,8 @@ method void OnBeginPlay()
     self.Energy = 100
     self.Weight = _SlimeConfig.StartWeight
     self.AgeHours = 0
+    self.GrowthHours = 0
+    self.GrowthRate = 1
     self.Soapy = 0
     self.ReactionTick = 0
     self.ReactionKind = ""
@@ -184,6 +194,8 @@ method void RequestResetAll()
     self.Energy = 100
     self.Weight = _SlimeConfig.StartWeight
     self.AgeHours = 0
+    self.GrowthHours = 0
+    self.GrowthRate = 1
     self.Soapy = 0
     self.LightsOff = false
     self.CurrentRoom = "food"
@@ -311,6 +323,26 @@ method table GetDropItems(string kind)
     return result
 end
 
+method number ComputeGrowthRate()
+    -- 네 미터의 평균 -> 성장 배율(0~1).
+    -- 평균이 GrowthMinMeter 이하면 0, GrowthFullMeter 이상이면 1, 사이는 비례.
+    local lo = _SlimeConfig.GrowthMinMeter
+    local hi = _SlimeConfig.GrowthFullMeter
+    if hi <= lo then
+        -- 설정이 꺼져 있으면 예전처럼 시간만으로 자랍니다.
+        return 1
+    end
+
+    local avg = (self.Fullness + self.Hygiene + self.Mood + self.Energy) / 4
+    if avg <= lo then
+        return 0
+    end
+    if avg >= hi then
+        return 1
+    end
+    return (avg - lo) / (hi - lo)
+end
+
 method number ClampMeter(number value)
     -- 미터는 0과 100에서 멈춥니다. 죽는 상태는 설계상 없습니다.
     if value < 0 then
@@ -359,7 +391,15 @@ method void ApplyElapsedHours(number hours)
         + _SlimeConfig.MoodPenaltyPerHourPerLowMeter * self:CountLowMeters()
     self.Mood = self:ClampMeter(self.Mood - moodRate * hours)
 
+    -- 함께한 시간은 무조건 흐릅니다.
     self.AgeHours = self.AgeHours + hours
+
+    -- 성장은 **상태를 유지했을 때만** 쌓입니다. 미터 평균이 기준입니다 --
+    -- 하나만 보면 그것만 챙기게 되고, 최솟값을 보면 하루의 대부분이
+    -- 성장 정지라 너무 가혹합니다.
+    self.GrowthRate = self:ComputeGrowthRate()
+    self.GrowthHours = self.GrowthHours + hours * self.GrowthRate
+
     self.Weight = self:ClampMeter(self.Weight - _SlimeConfig.BasalWeightLossPerHour * hours)
 
     -- 안 헹군 거품은 말라서 사라집니다.

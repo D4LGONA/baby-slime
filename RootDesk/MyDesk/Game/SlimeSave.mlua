@@ -60,6 +60,7 @@ method table BuildPayload()
     t["energy"] = g.Energy
     t["weight"] = g.Weight
     t["age"] = g.AgeHours
+    t["growth"] = g.GrowthHours
     t["soapy"] = g.Soapy
     t["lights"] = g.LightsOff
     t["best"] = g.BestScore
@@ -129,6 +130,10 @@ method void LoadFor(string profileCode)
     g.Energy = t["energy"] or 100
     g.Weight = t["weight"] or _SlimeConfig.StartWeight
     g.AgeHours = t["age"] or 0
+    -- 성장 조건이 생기기 전 저장에는 growth 키가 없습니다.
+    -- 그때는 지금까지 잘 키운 걸로 쳐서 AgeHours 를 그대로 물려줍니다
+    -- (없다고 0 을 주면 다 자란 슬라임이 갑자기 아기로 돌아갑니다).
+    g.GrowthHours = t["growth"] or g.AgeHours
     g.Soapy = t["soapy"] or 0
     g.LightsOff = t["lights"] or false
     g.BestScore = t["best"] or 0

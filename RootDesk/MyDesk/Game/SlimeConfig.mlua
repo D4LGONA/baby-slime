@@ -87,6 +87,16 @@ property number WidthFat = 1.35
 
 
 -- ---------- 성장 (나이) ----------
+-- ⚠️ 성장은 **그냥 시간이 지나면** 되는 게 아닙니다. 상태를 유지해야 자랍니다.
+-- 네 미터의 평균을 보고 성장 속도가 정해집니다:
+--    평균 <= GrowthMinMeter   -> 아예 안 자람 (0배)
+--    평균 >= GrowthFullMeter  -> 최대 속도 (1배)
+--    그 사이는 비례
+-- 방치하면 커지지도 않습니다 -- "돌본 흔적이 몸에 남는다"가 여기서 진짜가 됩니다.
+-- 둘 다 0 으로 두면 예전처럼 시간만으로 자랍니다.
+property number GrowthMinMeter = 20
+property number GrowthFullMeter = 70
+
 property number BaseScale = 3
 -- 다 자라면 BaseScale 의 (1 + GrowthFactor) 배가 됩니다. 0.6 -> 3.0에서 4.8로
 property number GrowthFactor = 0.6
