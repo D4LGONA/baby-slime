@@ -38,12 +38,15 @@ property number survived = 0
 property number spawnLeft = 0
 property integer score = 0
 property integer lives = 3
+property number aimX = 0
+property number sentAimX = 0
 property number moveAccum = 0
-property number pendingTargetX = 0
-property boolean hasPendingTarget = false
 property integer shownBest = -1
 property integer shownCoins = -1
 property boolean isMobile = false
+
+-- 미니게임 맵의 슬라임. 매 프레임 경로를 다시 찾지 않도록 한 번 찾아 들고 있습니다.
+property any slimeEnt = nil
 
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
@@ -109,6 +112,9 @@ method void StartGame()
     self.lives = _SlimeConfig.MiniGameLives
     self.survived = 0
     self.spawnLeft = 0
+    self.slimeEnt = nil
+    self.aimX = 0
+    self.sentAimX = 0
     self.moveAccum = 0
 
     for _, d in ipairs(self.drops) do
@@ -177,8 +183,7 @@ method void OnAim(UITouchDragEvent event)
     if not self.playing then
         return
     end
-    self.pendingTargetX = _UILogic:ScreenToWorldPosition(event.TouchPoint).x
-    self.hasPendingTarget = true
+    self.aimX = _UILogic:ScreenToWorldPosition(event.TouchPoint).x
 end
 
 @ExecSpace("ClientOnly")
@@ -188,17 +193,42 @@ method void TrackCursor()
         return
     end
     local cursor = _InputService:GetCursorPosition()
-    self.pendingTargetX = _UILogic:ScreenToWorldPosition(cursor).x
-    self.hasPendingTarget = true
+    self.aimX = _UILogic:ScreenToWorldPosition(cursor).x
+end
+
+@ExecSpace("ClientOnly")
+method void CacheSlime()
+    -- 경로 탐색은 한 번만. 맵을 떠나면 무효가 되므로 isvalid 로 다시 잡습니다.
+    if not isvalid(self.slimeEnt) then
+        self.slimeEnt = _EntityService:GetEntityByPath(_SlimeConfig.MiniGameSlimePath)
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void SendAim(number delta)
+    -- 커서 위치를 서버로. 엔티티 위치는 서버만 소유해서, 클라가 직접 옮겨도
+    -- 다음 동기화에 되돌려집니다. 대신 **값이 실제로 달라졌을 때만** 보냅니다 --
+    -- 같은 값을 계속 밀어넣으면 동기화가 밀려 이전 위치가 비쳐 보입니다.
+    self.moveAccum = self.moveAccum + delta
+    if self.moveAccum < _SlimeConfig.MiniGameMoveTickSeconds then
+        return
+    end
+    self.moveAccum = 0
+
+    local d = self.aimX - self.sentAimX
+    if d > -0.02 and d < 0.02 then
+        return
+    end
+    self.sentAimX = self.aimX
+    _SlimeGameLogic:RequestMiniGameMove(self.aimX)
 end
 
 @ExecSpace("ClientOnly")
 method number SlimeUIY()
-    local slime = _EntityService:GetEntityByPath(_SlimeConfig.MiniGameSlimePath)
-    if slime == nil then
+    if not isvalid(self.slimeEnt) then
         return -200
     end
-    local wp = slime.TransformComponent.WorldPosition
+    local wp = self.slimeEnt.TransformComponent.WorldPosition
     local centerOffsetY = 0.26 * _SlimeConfig.BaseScale
     local sp = _UILogic:WorldToScreenPosition(Vector2(wp.x, wp.y + centerOffsetY))
     return _UILogic:ScreenToUIPosition(sp).y
@@ -206,11 +236,10 @@ end
 
 @ExecSpace("ClientOnly")
 method number SlimeUIX()
-    local slime = _EntityService:GetEntityByPath(_SlimeConfig.MiniGameSlimePath)
-    if slime == nil then
+    if not isvalid(self.slimeEnt) then
         return 0
     end
-    local wp = slime.TransformComponent.WorldPosition
+    local wp = self.slimeEnt.TransformComponent.WorldPosition
     local sp = _UILogic:WorldToScreenPosition(Vector2(wp.x, wp.y))
     return _UILogic:ScreenToUIPosition(sp).x
 end
@@ -276,15 +305,9 @@ method void OnUpdate(number delta)
     end
 
     self.survived = self.survived + delta
+    self:CacheSlime()
     self:TrackCursor()
-
-    -- 커서/손가락 위치 전송 (묶어서)
-    self.moveAccum = self.moveAccum + delta
-    if self.hasPendingTarget and self.moveAccum >= _SlimeConfig.MiniGameMoveTickSeconds then
-        self.moveAccum = 0
-        self.hasPendingTarget = false
-        _SlimeGameLogic:RequestMiniGameMove(self.pendingTargetX)
-    end
+    self:SendAim(delta)
 
     -- 오래 버틸수록 조금씩 빨라집니다.
     local interval = _SlimeConfig.MiniGameSpawnInterval

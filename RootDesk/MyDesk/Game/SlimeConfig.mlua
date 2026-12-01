@@ -133,7 +133,7 @@ property number MiniGameCatchMood = 1
 property number MiniGameCatchWeight = 0.3
 -- 한 판 끝나면 (뛰어다닌 셈)
 property number MiniGameEndWeightLoss = 4
--- 커서 위치를 서버로 보내는 간격(초)
+-- 커서 위치를 서버로 보내는 간격(초). 너무 짧으면 동기화가 밀려 깜빡입니다.
 property number MiniGameMoveTickSeconds = 0.06
 
 -- 버틴 시간 1초당 코인. 10초 버티면 10코인

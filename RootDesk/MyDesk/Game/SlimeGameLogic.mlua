@@ -28,7 +28,9 @@ script SlimeGameLogic extends Logic
 @Sync property integer ReactionTick = 0
 @Sync property string ReactionKind = ""
 
--- 미니게임(먹이 받기). 슬라임을 손가락으로 끌어 움직이는 동안만 켜집니다.
+-- 미니게임(먹이 받기). 판이 돌아가는 동안만 켜집니다.
+-- 엔티티 위치는 서버만 소유합니다. 클라가 직접 옮겨도 다음 동기화에
+-- 그대로 되돌려집니다(측정 확인). 그래서 커서 위치만 올려보냅니다.
 @Sync property boolean MiniGameActive = false
 @Sync property number MiniGameTargetX = 0
 @Sync property integer BestScore = 0
@@ -390,7 +392,7 @@ end
 
 @ExecSpace("Server")
 method void RequestMiniGameMove(number targetX)
-    -- 손가락이 가리키는 가로 위치. 실제 이동은 SlimeView 가 부드럽게 따라갑니다.
+    -- 커서가 가리키는 가로 위치. 실제 이동은 SlimeView 가 부드럽게 따라갑니다.
     if not self.MiniGameActive then
         return
     end
