@@ -460,6 +460,11 @@ end
 method void SelectRoom(string room)
     -- 트레이 전환은 로컬이라 즉시 반응합니다. 배경은 서버를 거칩니다
     -- (BackgroundComponent 필드가 @Sync 라 클라에서 쓰면 안 먹습니다).
+    -- 탭 전환음. 클라에서 직접 냅니다 (누른 사람만 들으면 되므로).
+    if room ~= self.currentRoom and _SlimeConfig.UiVolume > 0 then
+        _SoundService:PlaySound(_SlimeConfig.TabSoundRuid, _SlimeConfig.UiVolume)
+    end
+
     self.currentRoom = room
     if isvalid(self.trayFood) then
         self.trayFood.Enable = (room == "food")

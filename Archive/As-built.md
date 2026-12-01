@@ -10,7 +10,7 @@
 | 맵 (집) | RectTile(`1`), 타일 레이어는 `visible=false`로 숨김 | `map/slimeroom.map` | 검증된 RectTile 템플릿에서 생성. 기존 `map01`(MapleTile)은 미사용 — Phase 5에서 삭제/유지 확인 |
 | 맵 (미니게임) | RectTile(`1`), 같은 템플릿 | `map/minigame.map` | 전용 맵. `TeleportToMapPosition`으로 왕복. 배경을 **두 맵 다** 칠해야 함(`PaintOneBackground`) |
 | 펫 상태 (서버 권위) | `@Logic` | `MyDesk/Game/SlimeGameLogic.mlua` | 미터 4종·체중·나이·거품·불·방. 전부 `@Sync` |
-| 튜닝 값 | `@Logic` | `MyDesk/Game/SlimeConfig.mlua` | **모든 숫자가 여기 한 곳**. `TimeScale`이 테스트 가속 (현재 **100**, 출시 전 1로) |
+| 튜닝 값 | `@Logic` | `MyDesk/Game/SlimeConfig.mlua` | **모든 숫자가 여기 한 곳**. `TimeScale = 1`(실시간, 출시값). 테스트할 때만 올리고 **되돌릴 것** — 오프라인 정산에도 곱해져서 100 으로 두고 하룻밤 끄면 100일치가 정산됨 |
 | 아이템 데이터 | UserDataSet | `MyDesk/Data/ItemTable.csv` + `.userdataset` | `mode` 열이 `drop`(1회) / `scrub`(초당) 결정. 줄 추가 = 아이템 추가 |
 | 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 나이=전체배율 × 체중=가로배율 |
 | 펫 모델 | `.model` + 자식 `Foam` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품은 자식이라 부모 Scale 추종 |
@@ -32,6 +32,14 @@
 | **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그
+
+### 2026-12-01 M1 Phase 5 — 핸드오프 정리 (M1 ⏳ 사용자 테스트 대기)
+
+- **맵 전수 검사**: `map01` · `slimeroom` · `minigame` 세 개 전부 열거·검사 → **템플릿 샘플 엔티티 0건**. 이 워크스페이스의 RectTile 템플릿은 샘플 몬스터를 애초에 안 들고 옴. `map01`(MapleTile, 미사용)은 **삭제 여부 사용자 확인 대기** — 현재 유지.
+- **사운드**: 탭 전환 / 먹기 / 미니게임 받기·목숨 / 구매 성공·실패. 전부 `SlimeConfig` RUID. `UiVolume = 0` 이면 UI 소리만 꺼짐. ⚠️ 효과음 4종은 **귀로 확인 안 한 리소스** — 어색하면 RUID만 교체.
+- **밸런스**: 미터 주기는 유지(12/16/18/24시간). **기초대사 1.2 → 0.5** — 1.2면 하루 안 보는 것만으로 체중이 29 빠져 구간이 매일 리셋되고, 이 게임의 핵심("돌본 흔적이 몸에 남는다")이 통째로 지워짐.
+- **`TimeScale` 100 → 1**. 실측: 2초에 포만감 −0.0046(= 8.33/시간). 이게 출시값이고, 테스트로 올렸으면 **반드시 되돌려야** 함.
+- M1 의 남은 항목은 **전부 사람이 판단할 것들**입니다 — 생김새 취향 / 모바일 가독성·터치감 / PC 배치 / `map01` 삭제 / 전체 루프 체감.
 
 ### 2026-12-01 M2 Phase 1 — 상점·재고 (경제 루프를 닫음)
 

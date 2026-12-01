@@ -383,11 +383,15 @@ method void React(string kind)
     -- PlaySound 는 @ExecSpace("Client") 라서 서버에서 부르면 클라로 퍼집니다.
     self.ReactionTick = self.ReactionTick + 1
     self.ReactionKind = kind
-    if kind == "pet" then
+    -- kind 는 "pet" 이거나 CSV 의 room 값("food"/"bath")입니다.
+    if kind == "food" or kind == "eat" then
+        _SoundService:PlaySound(_SlimeConfig.EatSoundRuid, 0.7)
+    elseif kind == "pet" then
         _SoundService:PlaySound(_SlimeConfig.PetSoundRuid, 0.7)
     else
         _SoundService:PlaySound(_SlimeConfig.CareSoundRuid, 0.7)
     end
+    log("[VRF] react kind=" .. kind .. " tick=" .. self.ReactionTick)
 end
 
 @ExecSpace("Server")

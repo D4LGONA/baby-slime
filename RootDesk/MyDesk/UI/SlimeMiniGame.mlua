@@ -309,6 +309,9 @@ end
 @ExecSpace("ClientOnly")
 method void LoseLife(string reason)
     self.lives = self.lives - 1
+    if _SlimeConfig.UiVolume > 0 then
+        _SoundService:PlaySound(_SlimeConfig.LifeLostSoundRuid, _SlimeConfig.UiVolume)
+    end
     log("[VRF] miniGame life lost (" .. reason .. ") left=" .. self.lives)
     if self.lives <= 0 then
         self:EndGame()
@@ -373,6 +376,9 @@ method void OnUpdate(number delta)
                     self:LoseLife("ate bad")
                 else
                     self.score = self.score + 1
+                    if _SlimeConfig.UiVolume > 0 then
+                        _SoundService:PlaySound(_SlimeConfig.CatchSoundRuid, _SlimeConfig.UiVolume)
+                    end
                     _SlimeGameLogic:RequestMiniGameCatch()
                 end
             elseif d.y < slimeY - 320 then
