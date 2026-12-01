@@ -205,7 +205,7 @@
           "path": "/maps/slimeroom/RectTileMap",
           "nameEditable": false,
           "enable": true,
-          "visible": true,
+          "visible": false,
           "localize": false,
           "displayOrder": 3,
           "pathConstraints": "///",

@@ -18,16 +18,17 @@ property number LowMeterThreshold = 30
 -- hours into seconds; it has no gameplay effect at the default value.
 property number DebugTimeScale = 1
 
--- Care action effects. Weight gain on feeding arrives in Phase 2.
-property number FeedFullnessGain = 25
-property number FeedMoodGain = 4
-
 -- ===== Synced pet state =====
 -- Server owns these; @Sync pushes them to clients for the HUD. Persistence is Phase 3.
 @Sync property number Fullness = 100
 @Sync property number Hygiene = 100
 @Sync property number Mood = 100
 @Sync property number Energy = 100
+
+-- Item effect table (GDD 4.8). Server-authoritative: the client only ever sends an item id.
+-- `weight` is deliberately stored but NOT applied yet -- Phase 2 owns the weight system and
+-- reads these same numbers, so the balance lives in one place from the start.
+property table itemTable = {}
 
 property number vrfLogTimer = 0
 
@@ -39,6 +40,20 @@ method void OnBeginPlay()
     self.Mood = 100
     self.Energy = 100
     self.vrfLogTimer = 0
+
+    -- Food: a trade-off spread, not a strict ladder. Apple barely fattens but barely fills;
+    -- cake is the mood spike that costs the most weight; meat is the real meal.
+    -- Bath: soap is the efficient clean, water is refreshing, brushing is mostly affection.
+    self.itemTable = {
+        food_apple = { fullness = 15, hygiene = 0, mood = 2, energy = 0, weight = 1 },
+        food_bun = { fullness = 30, hygiene = 0, mood = 4, energy = 0, weight = 3 },
+        food_cake = { fullness = 20, hygiene = 0, mood = 12, energy = 0, weight = 6 },
+        food_meat = { fullness = 40, hygiene = 0, mood = 6, energy = 0, weight = 8 },
+        bath_soap = { fullness = 0, hygiene = 25, mood = 3, energy = 0, weight = 0 },
+        bath_water = { fullness = 0, hygiene = 15, mood = 6, energy = 0, weight = 0 },
+        bath_brush = { fullness = 0, hygiene = 10, mood = 12, energy = 0, weight = 0 },
+    }
+
     log("[VRF] SlimeGameLogic.OnBeginPlay meters=100/100/100/100 timeScale=" .. self.DebugTimeScale)
 end
 
@@ -88,16 +103,55 @@ method void OnUpdate(number delta)
 end
 
 @ExecSpace("Server")
-method void RequestFeed()
-    -- Client HUD button -> server. Tops up fullness and nudges mood.
-    if self.Fullness >= 100 then
-        log("[VRF] RequestFeed refused (already full) fullness=" .. self.Fullness)
+method void RequestUseItem(string itemId)
+    -- Client drops a tray item on the pet -> server applies that item's effects.
+    -- The client never sends numbers, only an id, so effects cannot be tampered with.
+    local entry = self.itemTable[itemId]
+    if entry == nil then
+        log("[VRF] RequestUseItem REJECTED unknown id=" .. itemId)
         return
     end
-    local before = self.Fullness
-    self.Fullness = self:ClampMeter(self.Fullness + self.FeedFullnessGain)
-    self.Mood = self:ClampMeter(self.Mood + self.FeedMoodGain)
-    log("[VRF] RequestFeed ok fullness " .. before .. " -> " .. self.Fullness)
+
+    local beforeF = self.Fullness
+    local beforeH = self.Hygiene
+    self.Fullness = self:ClampMeter(self.Fullness + entry.fullness)
+    self.Hygiene = self:ClampMeter(self.Hygiene + entry.hygiene)
+    self.Mood = self:ClampMeter(self.Mood + entry.mood)
+    self.Energy = self:ClampMeter(self.Energy + entry.energy)
+
+    log("[VRF] RequestUseItem ok id=" .. itemId
+        .. " full " .. beforeF .. " -> " .. self.Fullness
+        .. " hyg " .. beforeH .. " -> " .. self.Hygiene
+        .. " mood=" .. self.Mood)
+end
+
+@ExecSpace("Server")
+method void RequestSetRoom(string room)
+    -- Repaints the map background for the selected room. Driven from the server because
+    -- BackgroundComponent's fields are @Sync -- a client-side write would not propagate.
+    local bgEntity = _EntityService:GetEntityByPath("/maps/slimeroom/Background")
+    if bgEntity == nil then
+        log("[VRF] RequestSetRoom FAILED: background entity not found")
+        return
+    end
+    local bg = bgEntity.BackgroundComponent
+    if bg == nil then
+        log("[VRF] RequestSetRoom FAILED: BackgroundComponent nil")
+        return
+    end
+
+    if room == "bath" then
+        -- cool, watery
+        bg:ChangeBackgroundByGradient(
+            Color(0.80, 0.95, 1.00, 1), Color(0.58, 0.86, 1.00, 1),
+            Color(0.38, 0.74, 0.97, 1), Color(0.22, 0.55, 0.85, 1), 0.62, 0.34)
+    else
+        -- warm, kitchen-ish
+        bg:ChangeBackgroundByGradient(
+            Color(1.00, 0.93, 0.78, 1), Color(1.00, 0.84, 0.60, 1),
+            Color(0.97, 0.72, 0.47, 1), Color(0.80, 0.52, 0.33, 1), 0.62, 0.34)
+    end
+    log("[VRF] RequestSetRoom ok room=" .. room)
 end
 
 @ExecSpace("ServerOnly")

@@ -36,12 +36,12 @@
 - ✅ **T6** 슬라임을 맵 중앙에 배치 — `/maps/slimeroom/BabySlime`, Position `(0, -0.8, 0)`, Scale `(3,3,1)`. 플레이 화면에서 실제 렌더 확인
 - ✅ **T7** 플레이어 아바타 숨김 + 조작 비활성 — 화면에 아바타 없음, `[LEA-3004]` 0건
 - ✅ **T8** `SlimeGameLogic` — 미터 4종이 서로 다른 속도로 하락, 0에서 clamp, 기분 가속 페널티까지 로그로 확인
-- 🟡 **T9** HUD `.ui` — 게이지 4종 + 바인딩 9개 전부 해석, lint 클린  ⚠️ **needs user test**: 모바일 실기기 가독성·터치 크기 (AI가 판단 불가)
-- ⬜ **T10** *(재정의 — 2026-12-01 계획 변경)* **방 전환 시스템** — 밥방 / 샤워방 탭 + 방별 배경(`ChangeBackgroundByGradient`) + 방별 아이템 트레이 전환
-- ⬜ **T11** **아이템 7종 + 서버 권위 효과 테이블** — 음식 4종(사과·야채호빵·치즈케이크·고기) / 세정 3종(비눗방울·맑은 샘물·브러시). `RequestUseItem(itemId)`
-- ⬜ **T12** **드래그해서 슬라임에게 주기** — 트레이 아이콘 드래그 → 슬라임 위에 드롭 → 아이템 적용. 월드(슬라임) ↔ UI(드래그 고스트) 좌표 변환 히트 테스트
+- 🟡 **T9** HUD `.ui` — 게이지 4종 + 바인딩 전부 해석, lint 클린  ⚠️ **needs user test**: 모바일 실기기 가독성·터치 크기 (AI가 판단 불가)
+- ✅ **T10** *(재정의 — 2026-12-01 계획 변경)* **방 전환 시스템** — 밥방 / 샤워방 탭 + 방별 배경(`ChangeBackgroundByGradient`) + 트레이 전환. 탭 클릭·배경 전환 모두 확인
+- ✅ **T11** **아이템 7종 + 서버 권위 효과 테이블** — 음식 4종(사과·호빵·케이크·고기) / 세정 3종(비누·물·빗질). `RequestUseItem(itemId)`로 효과 적용, 미지의 id는 거부
+- ✅ **T12** **드래그해서 슬라임에게 주기** — 실제 드래그 입력 → 고스트 추적 → 월드↔UI 투영 히트 테스트 → RPC. 명중/빗나감/탭만 3경우 전부 확인
 
-> **이전 T10("먹이기 버튼 1개")은 폐기되었습니다.** 사용자가 "진짜 Pou처럼 드래그" 를 요청 → 버튼 방식은 더 이상 설계에 없습니다. 당시 검증된 `6.37 → 31.37` RPC 왕복은 `RequestUseItem`으로 이어집니다(경로는 동일, 파라미터만 추가). GDD §9 기록.
+> **이전 T10("먹이기 버튼 1개")은 폐기되었습니다.** 사용자가 "진짜 Pou처럼 드래그"를 요청 → 버튼 방식은 설계에서 제거(`.ui` 엔티티·`OnFeedClick`·`RequestFeed` 삭제). 당시 검증된 RPC 왕복은 `RequestUseItem(itemId)`로 이어집니다. GDD §9 기록.
 
 **의존 순서**: T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8 → T9 → T10
 (T4는 T1~T3과 병행 가능. T8은 T5~T7과 병행 가능.)
@@ -288,8 +288,25 @@
 | 플레이 화면 | ✅ 슬라임 중앙 렌더, 게이지 4색, 아바타 비표시, 미터 블록이 좌상단 예약 영역 회피 |
 | `maker_build_logs` | ✅ 전 과정 **0건** |
 
+### 2차 사이클 (2026-12-01, 드래그·방 전환 추가분)
+
+| 증거 | 결과 |
+|---|---|
+| `[VRF] SlimeRoomUI.OnBeginPlay handlers=23 ghost=true trays=truetrue` | ✅ 탭 2 + 슬롯 7×3 이벤트 = 23개 전부 연결 |
+| `[VRF] RequestSetRoom ok room=food` / `room=bath` (서버) | ✅ 방별 배경 그라데이션 적용 |
+| 플레이 화면 2장 | ✅ 밥방 = 따뜻한 주황 / 샤워방 = 물빛 파랑, **플레이스홀더 체커보드 사라짐** |
+| `dragEnd item=bath_soap overSlime=true` → `hyg 87.08 → 100.0` | ✅ 명중 시 적용 (+25, 100에서 clamp) |
+| `dragEnd item=food_cake overSlime=false` → `RequestUseItem` **호출 없음** | ✅ 빗나가면 적용 안 됨 |
+| `dragEnd item=food_cake overSlime=true` → `full 74.04 → 94.04` | ✅ 아이템별 효과가 다름 (케이크 +20 포만감 / 비누 0 포만감) |
+| `dragEnd item=food_meat ignored (tap without drag)` | ✅ 끌지 않은 탭은 무시 |
+| **실제 마우스 드래그** → `dragBegin`/`dragEnd` 스택이 `WireTray` → `dropTest dx=0.48 dy=24.73` → `hyg 76.39 → 100.0` | ✅ **입력부터 서버 반영까지 전 경로**. 월드↔UI 투영 오차 0.5px |
+| **실제 탭 버튼 클릭** → `SelectRoom` 스택이 `OnBeginPlay` 클로저 | ✅ `ButtonComponent` 클릭도 시뮬레이터로 전달됨 |
+| `maker_build_logs` | ✅ **0건** |
+
+> 📌 **지난 턴 기록 정정**: "`maker_mouse_input`이 엔진 UI를 클릭하지 못해 버튼 탭은 AI가 검증 불가"라고 적었으나, 실제로는 `ButtonComponent` 클릭과 `UITouchReceiveComponent` 드래그 **둘 다 시뮬레이터로 전달됩니다**. 앞으로 UI 입력은 AI가 직접 검증할 수 있습니다.
+
 **발견 사항 2건**
-1. **바닥이 템플릿 기본 체커보드(자홍/보라)** — RectTile 템플릿이 가져온 플레이스홀더 타일셋. 게임의 시각적 틀 전체를 좌우하므로 GDD §6 **Phase 2에 작업 항목을 추가**했습니다(§9 기록). 타일 페인팅은 MapBuilder 커버리지 밖이라 타일셋 교체 또는 Maker 작업이 필요합니다.
+1. ~~**바닥이 템플릿 기본 체커보드(자홍/보라)**~~ → **2차 사이클에서 해결됨.** 방 전환 작업과 같은 문제였습니다. 해법: `RectTileMap` 엔티티를 `visible=false`로 숨기고(타일 데이터·컴포넌트는 보존) 방마다 `BackgroundComponent.ChangeBackgroundByGradient`로 칠합니다. 타일 페인팅(MapBuilder 커버리지 밖)도, 배경 스프라이트 검색도 필요 없습니다.
 2. **`DebugTimeScale`** — `SlimeGameLogic`의 dev 전용 프로퍼티(기본값 `1`, 런타임 변경은 파일에 남지 않음). 미뤄둔 기능이 아니라 검증·밸런싱 도구이므로 체크리스트 항목이 아닙니다. Phase 5 밸런스 패스에서 그대로 사용하세요.
 
 ## 이 Phase가 끝나면

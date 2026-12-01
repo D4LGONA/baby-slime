@@ -1,0 +1,201 @@
+@Component
+script SlimeRoomUI extends Component
+
+-- Pou-style rooms: a tab bar switches between the food room and the bath room, each with
+-- its own item tray along the bottom. Items are DRAGGED onto the pet rather than applied
+-- by a button, so the whole care loop is "pick it up and bring it over".
+-- Every method is individually @ExecSpace("ClientOnly") -- UI refs are nil on the server.
+
+property ButtonComponent tabFood = "21396764-9c74-41e4-b506-ebc970084779"
+property ButtonComponent tabBath = "29f7484c-e79c-4a6f-ad67-5c73eba9764e"
+property Entity trayFood = "448d1657-cb1e-4b08-8762-dd8cd66a0fcd"
+property Entity trayBath = "62b81682-e447-444a-8286-af317f50eaaf"
+
+-- One reusable ghost follows the finger; the tray itself never moves.
+property Entity dragGhost = "8d31462f-d202-47bd-9d40-bc1a011a6fe3"
+property UITransformComponent ghostTransform = "8d31462f-d202-47bd-9d40-bc1a011a6fe3"
+property SpriteGUIRendererComponent ghostImage = "8d31462f-d202-47bd-9d40-bc1a011a6fe3"
+
+-- Where the pet lives, and how far above its Position its visual centre sits
+-- (sprite pivot is at the bottom, so the body is above the transform origin).
+property string slimePath = "/maps/slimeroom/BabySlime"
+property number slimeCenterOffsetY = 0.78
+
+-- Drop tolerance in UI pixels. The pet is ~300x234 px on screen (150 px per world unit);
+-- a generous box makes dropping forgiving, which is the whole point of drag-to-feed.
+property number dropHalfWidth = 200
+property number dropHalfHeight = 170
+
+property table iconRuid = {}
+property table dragHandlers = {}
+property string draggingItem = ""
+property boolean dragMoved = false
+property string currentRoom = "food"
+
+@ExecSpace("ClientOnly")
+method void OnBeginPlay()
+    -- Wires the tabs and every tray slot, then opens the food room.
+    self.dragHandlers = {}
+    self.draggingItem = ""
+    self.dragMoved = false
+
+    -- Icon art for the drag ghost. The tray slots carry the same RUIDs in the .ui;
+    -- this table is what lets the ghost become the item that was picked up.
+    self.iconRuid = {
+        food_apple = "263b7db3067545a7acf7bbe5c3b61a4c",
+        food_bun = "15baa6d07f77442ab47a1526b26b5cd6",
+        food_cake = "becb96b1defc4053aac42f9432c6c48f",
+        food_meat = "07c1f08dfcb04c518161cdb3f0f55cb9",
+        bath_soap = "cd5214688056470eb9608de111f9e9e4",
+        bath_water = "59aacc90e5354e9ba6bf45d5bee51942",
+        bath_brush = "b79a7cc39b084609bc94911ba062645a",
+    }
+
+    if isvalid(self.dragGhost) then
+        self.dragGhost.Enable = false
+    end
+
+    if isvalid(self.tabFood) then
+        local h = self.tabFood.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("food") end)
+        table.insert(self.dragHandlers, { ent = self.tabFood.Entity, ev = ButtonClickEvent, h = h })
+    end
+    if isvalid(self.tabBath) then
+        local h = self.tabBath.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("bath") end)
+        table.insert(self.dragHandlers, { ent = self.tabBath.Entity, ev = ButtonClickEvent, h = h })
+    end
+
+    self:WireTray(self.trayFood)
+    self:WireTray(self.trayBath)
+    self:SelectRoom("food")
+
+    log("[VRF] SlimeRoomUI.OnBeginPlay handlers=" .. #self.dragHandlers
+        .. " ghost=" .. tostring(isvalid(self.dragGhost))
+        .. " trays=" .. tostring(isvalid(self.trayFood)) .. tostring(isvalid(self.trayBath)))
+end
+
+@ExecSpace("ClientOnly")
+method void WireTray(Entity tray)
+    -- Each slot entity is NAMED after its item id, so the slot needs no extra binding.
+    if not isvalid(tray) then
+        return
+    end
+    for _, slot in ipairs(tray.Children:ToTable()) do
+        local itemId = slot.Name
+        local slotEntity = slot
+        local h1 = slot:ConnectEvent(UITouchBeginDragEvent, function() self:OnDragBegin(itemId) end)
+        local h2 = slot:ConnectEvent(UITouchDragEvent, function(event) self:OnDragMove(event) end)
+        local h3 = slot:ConnectEvent(UITouchEndDragEvent, function() self:OnDragEnd() end)
+        table.insert(self.dragHandlers, { ent = slotEntity, ev = UITouchBeginDragEvent, h = h1 })
+        table.insert(self.dragHandlers, { ent = slotEntity, ev = UITouchDragEvent, h = h2 })
+        table.insert(self.dragHandlers, { ent = slotEntity, ev = UITouchEndDragEvent, h = h3 })
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void SelectRoom(string room)
+    -- Tray swap is local and instant. The background repaint goes through the server
+    -- because BackgroundComponent's fields are @Sync and a client write would not stick.
+    self.currentRoom = room
+    if isvalid(self.trayFood) then
+        self.trayFood.Enable = (room == "food")
+    end
+    if isvalid(self.trayBath) then
+        self.trayBath.Enable = (room == "bath")
+    end
+    if _SlimeGameLogic ~= nil then
+        _SlimeGameLogic:RequestSetRoom(room)
+    end
+    log("[VRF] SelectRoom " .. room)
+end
+
+@ExecSpace("ClientOnly")
+method void OnDragBegin(string itemId)
+    -- Picks the item up: the ghost becomes the thing under the finger.
+    self.draggingItem = itemId
+    self.dragMoved = false
+    local ruid = self.iconRuid[itemId]
+    if isvalid(self.ghostImage) and ruid ~= nil then
+        self.ghostImage.ImageRUID = DataRef(ruid)
+    end
+    if isvalid(self.dragGhost) then
+        self.dragGhost.Enable = true
+    end
+    log("[VRF] dragBegin item=" .. itemId)
+end
+
+@ExecSpace("ClientOnly")
+method void OnDragMove(UITouchDragEvent event)
+    -- Positions the ghost absolutely from the touch point rather than accumulating
+    -- deltas, so the icon cannot drift away from the finger over a long drag.
+    if self.draggingItem == "" then
+        return
+    end
+    self.dragMoved = true
+    if isvalid(self.ghostTransform) then
+        self.ghostTransform.anchoredPosition = _UILogic:ScreenToUIPosition(event.TouchPoint)
+    end
+end
+
+@ExecSpace("ClientOnly")
+method boolean IsOverSlime()
+    -- The pet is a WORLD entity while the ghost is UI, so the pet's world position has to
+    -- be projected into UI space before the two can be compared.
+    local slime = _EntityService:GetEntityByPath(self.slimePath)
+    if slime == nil or not isvalid(self.ghostTransform) then
+        return false
+    end
+
+    local wp = slime.TransformComponent.WorldPosition
+    local screenPos = _UILogic:WorldToScreenPosition(Vector2(wp.x, wp.y + self.slimeCenterOffsetY))
+    local uiPos = _UILogic:ScreenToUIPosition(screenPos)
+    local gp = self.ghostTransform.anchoredPosition
+
+    local dx = gp.x - uiPos.x
+    local dy = gp.y - uiPos.y
+    if dx < 0 then
+        dx = -dx
+    end
+    if dy < 0 then
+        dy = -dy
+    end
+
+    log("[VRF] dropTest dx=" .. dx .. " dy=" .. dy .. " slimeUI=" .. uiPos.x .. "," .. uiPos.y)
+    return dx <= self.dropHalfWidth and dy <= self.dropHalfHeight
+end
+
+@ExecSpace("ClientOnly")
+method void OnDragEnd()
+    -- Drops the item: applies it only when it actually landed on the pet.
+    if self.draggingItem == "" then
+        return
+    end
+    local itemId = self.draggingItem
+    self.draggingItem = ""
+    if isvalid(self.dragGhost) then
+        self.dragGhost.Enable = false
+    end
+
+    if not self.dragMoved then
+        log("[VRF] dragEnd item=" .. itemId .. " ignored (tap without drag)")
+        return
+    end
+
+    local hit = self:IsOverSlime()
+    log("[VRF] dragEnd item=" .. itemId .. " overSlime=" .. tostring(hit))
+    if hit and _SlimeGameLogic ~= nil then
+        _SlimeGameLogic:RequestUseItem(itemId)
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void OnEndPlay()
+    -- Releases every handler connected in OnBeginPlay / WireTray.
+    for _, rec in ipairs(self.dragHandlers) do
+        if isvalid(rec.ent) then
+            rec.ent:DisconnectEvent(rec.ev, rec.h)
+        end
+    end
+    self.dragHandlers = {}
+end
+
+end

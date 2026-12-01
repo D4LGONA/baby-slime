@@ -1,40 +1,35 @@
 @Component
 script SlimeHUD extends Component
 
--- Client-side HUD for the pet's four care meters plus the feed button.
+-- Client-side readout of the pet's four care meters. Care ACTIONS live in SlimeRoomUI
+-- (room tabs + item tray + drag), not here -- this component only draws.
 -- Every method is individually @ExecSpace("ClientOnly"): UI entity refs are nil on the
 -- server, and a script-level annotation does NOT propagate to lifecycle callbacks.
 
 -- Gauge fills. Bound to the Fill entity under each row's Bar; width carries the ratio.
-property UITransformComponent fillFullness = "57d5d33b-a705-499e-8f69-9f51679200f0"
-property UITransformComponent fillHygiene = "20eb9a80-a66e-4375-99ee-cd11284d0933"
-property UITransformComponent fillMood = "851d5da3-f4a4-4b4f-a92c-987562732083"
-property UITransformComponent fillEnergy = "b07cfa7e-3d4b-4a8c-be0d-1a68c94da88f"
+property UITransformComponent fillFullness = "8778ca9b-e369-48b9-a28a-7a6184b4bb44"
+property UITransformComponent fillHygiene = "99769f1c-77cd-400c-8d9e-d6a088666b36"
+property UITransformComponent fillMood = "fb26ea8b-f949-4137-92cc-96c7d9608711"
+property UITransformComponent fillEnergy = "7073d07a-ac89-449a-aecc-234250b494e3"
 
 -- Numeric readouts beside each bar.
-property TextGUIRendererComponent valFullness = "e1af174e-a06f-455e-a34a-f022280d7fe4"
-property TextGUIRendererComponent valHygiene = "b4225ede-1086-4626-9814-9e69c313ad69"
-property TextGUIRendererComponent valMood = "45227c11-8721-412f-acaf-8cd6b92b3793"
-property TextGUIRendererComponent valEnergy = "1aaba33c-48dd-43fb-b47b-84fbd7fcd4a2"
-
-property ButtonComponent btnFeed = "e448c0f7-d0cd-4d14-8561-d37d01e3c4a6"
+property TextGUIRendererComponent valFullness = "76f9b2b7-0295-461e-b4a3-2fbf3235cc64"
+property TextGUIRendererComponent valHygiene = "a998732c-b271-43b0-a841-12a3a3e4d709"
+property TextGUIRendererComponent valMood = "fddaa726-7392-43f3-9ce2-9b84d8a4af4c"
+property TextGUIRendererComponent valEnergy = "d56b6083-81f1-4956-8dba-072e700de179"
 
 -- Must match the Bar rect authored in ui/SlimeHUD.ui.
 property number barFullWidth = 320
 property number barHeight = 32
 
-property any feedHandler = nil
 property number vrfLogTimer = 0
 
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
-    -- Wires the feed button; gauge values are pulled every frame in OnUpdate.
+    -- Gauges are pulled every frame in OnUpdate; nothing to wire here.
     self.vrfLogTimer = 0
-    if isvalid(self.btnFeed) then
-        self.feedHandler = self.btnFeed.Entity:ConnectEvent(ButtonClickEvent, self.OnFeedClick)
-    end
-    log("[VRF] SlimeHUD.OnBeginPlay btnFeed=" .. tostring(isvalid(self.btnFeed))
-        .. " fills=" .. tostring(isvalid(self.fillFullness)) .. tostring(isvalid(self.fillHygiene))
+    log("[VRF] SlimeHUD.OnBeginPlay fills=" .. tostring(isvalid(self.fillFullness))
+        .. tostring(isvalid(self.fillHygiene))
         .. tostring(isvalid(self.fillMood)) .. tostring(isvalid(self.fillEnergy))
         .. " logic=" .. tostring(_SlimeGameLogic ~= nil))
 end
@@ -78,25 +73,6 @@ method void OnUpdate(number delta)
             w = self.fillFullness.RectSize.x
         end
         log("[VRF] SlimeHUD gauges full=" .. _SlimeGameLogic.Fullness .. " fillWidth=" .. w)
-    end
-end
-
-@ExecSpace("ClientOnly")
-method void OnFeedClick()
-    -- A UI entity cannot host a Server RPC, so the request is handed to the @Logic,
-    -- whose RequestFeed is @ExecSpace("Server").
-    log("[VRF] SlimeHUD feed button clicked")
-    if _SlimeGameLogic ~= nil then
-        _SlimeGameLogic:RequestFeed()
-    end
-end
-
-@ExecSpace("ClientOnly")
-method void OnEndPlay()
-    -- Releases the button handler connected in OnBeginPlay.
-    if self.feedHandler ~= nil and isvalid(self.btnFeed) then
-        self.btnFeed.Entity:DisconnectEvent(ButtonClickEvent, self.feedHandler)
-        self.feedHandler = nil
     end
 end
 
