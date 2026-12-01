@@ -514,8 +514,12 @@ end
 method void RequestSetRoom(string room)
     -- 방 전환. 잠방을 떠나면 불은 자동으로 켜집니다 -- 불을 끈 채로 밥방에
     -- 가면 화면만 깜깜하고 왜 어두운지 알 수 없습니다. 잠은 잠방에서만.
+    --
+    -- ⚠️ **방이 실제로 바뀔 때만** 깨웁니다. 접속 직후 클라 UI 가 기본 방을
+    -- 여는 것도 이 함수를 타는데, 그걸 "플레이어가 방을 옮겼다"로 보면
+    -- **재워놓고 나갔다 들어올 때마다 펫이 깨버립니다.**
     local wokeUp = false
-    if room ~= "sleep" and self.LightsOff then
+    if room ~= self.CurrentRoom and room ~= "sleep" and self.LightsOff then
         self.LightsOff = false
         wokeUp = true
     end

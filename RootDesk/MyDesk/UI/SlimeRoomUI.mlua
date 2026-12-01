@@ -20,6 +20,9 @@ property Entity trayBath = "aec97b20-8a96-4e01-b7a6-d4b050f9f308"
 property Entity sleepPanel = "4d500762-0d94-46ca-b5c3-1fa949cf72ec"
 property ButtonComponent btnLight = "cb4c205d-f667-4a50-bf54-6fac23990c43"
 property TextGUIRendererComponent lightLabel = "cb4c205d-f667-4a50-bf54-6fac23990c43"
+-- 체력은 시간당으로 차서 1분을 봐도 게이지가 안 움직입니다. 그래서
+-- "지금 차고 있다"를 글자로 알려줘야 고장난 걸로 오해하지 않습니다.
+property TextGUIRendererComponent sleepStatus = "1b310c62-29da-4363-aad6-2afd5a5dde25"
 
 -- 게임방. 패널 안쪽은 SlimeMiniGame 이 담당하고 여기서는 켜고 끄기만 합니다.
 property ButtonComponent tabGame = "840c6338-09ef-4cb4-8dd8-308a9c74ffc0"
@@ -60,6 +63,8 @@ property table dragHandlers = {}
 property string draggingItem = ""
 property boolean dragMoved = false
 property string currentRoom = "food"
+-- 플레이어가 탭을 한 번이라도 눌렀는가. 누른 뒤에는 방 선택에 간섭하지 않습니다.
+property boolean userPickedRoom = false
 property boolean isMobile = false
 -- 들고 있는 동안 숨겨둔 원래 슬롯 아이콘
 property any dragIcon = nil
@@ -118,23 +123,23 @@ method void OnBeginPlay()
     self:ShowGhost(false)
 
     if isvalid(self.tabFood) then
-        local h = self.tabFood.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("food") end)
+        local h = self.tabFood.Entity:ConnectEvent(ButtonClickEvent, function() self:PickRoom("food") end)
         table.insert(self.dragHandlers, { ent = self.tabFood.Entity, ev = ButtonClickEvent, h = h })
     end
     if isvalid(self.tabBath) then
-        local h = self.tabBath.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("bath") end)
+        local h = self.tabBath.Entity:ConnectEvent(ButtonClickEvent, function() self:PickRoom("bath") end)
         table.insert(self.dragHandlers, { ent = self.tabBath.Entity, ev = ButtonClickEvent, h = h })
     end
     if isvalid(self.tabSleep) then
-        local h = self.tabSleep.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("sleep") end)
+        local h = self.tabSleep.Entity:ConnectEvent(ButtonClickEvent, function() self:PickRoom("sleep") end)
         table.insert(self.dragHandlers, { ent = self.tabSleep.Entity, ev = ButtonClickEvent, h = h })
     end
     if isvalid(self.tabGame) then
-        local h = self.tabGame.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("game") end)
+        local h = self.tabGame.Entity:ConnectEvent(ButtonClickEvent, function() self:PickRoom("game") end)
         table.insert(self.dragHandlers, { ent = self.tabGame.Entity, ev = ButtonClickEvent, h = h })
     end
     if isvalid(self.tabShop) then
-        local h = self.tabShop.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("shop") end)
+        local h = self.tabShop.Entity:ConnectEvent(ButtonClickEvent, function() self:PickRoom("shop") end)
         table.insert(self.dragHandlers, { ent = self.tabShop.Entity, ev = ButtonClickEvent, h = h })
     end
     if isvalid(self.btnLight) then
@@ -145,7 +150,14 @@ method void OnBeginPlay()
     local foodCount = self:BuildTray(self.trayFood, "food")
     local bathCount = self:BuildTray(self.trayBath, "bath")
     local shopCount = self:BuildShopTray()
-    self:SelectRoom("food")
+
+    -- 자고 있던 채로 돌아왔으면 **잠방을 열어줍니다**. 밥방을 열면
+    -- "재워놨는데 왜 깨어 있지" 가 되고, 자는 중이라는 것도 안 보입니다.
+    local startRoom = "food"
+    if _SlimeGameLogic ~= nil and _SlimeGameLogic.LightsOff then
+        startRoom = "sleep"
+    end
+    self:SelectRoom(startRoom)
     self:RefreshStock()
 
     log("[VRF] SlimeRoomUI.OnBeginPlay food=" .. foodCount .. " bath=" .. bathCount
@@ -457,6 +469,13 @@ method void WireSlot(Entity slot, string itemId)
 end
 
 @ExecSpace("ClientOnly")
+method void PickRoom(string room)
+    -- 플레이어가 탭을 눌러서 고른 경우. 이후로는 자동 보정이 끼어들지 않습니다.
+    self.userPickedRoom = true
+    self:SelectRoom(room)
+end
+
+@ExecSpace("ClientOnly")
 method void SelectRoom(string room)
     -- 트레이 전환은 로컬이라 즉시 반응합니다. 배경은 서버를 거칩니다
     -- (BackgroundComponent 필드가 @Sync 라 클라에서 쓰면 안 먹습니다).
@@ -533,12 +552,43 @@ method void OnUpdate(number delta)
         end
     end
 
+    -- 접속 직후 **저장 불러오기가 UI 시작보다 늦으면** 자는 펫을 깜깜한 밥방에
+    -- 두고 시작하게 됩니다. 그때만 잠방으로 되돌립니다.
+    --
+    -- ⚠️ 플레이어가 탭을 누른 뒤에는 **절대 건드리면 안 됩니다**. 탭을 눌러
+    -- 깨우는 순간 서버 응답(LightsOff=false)이 한 박자 늦게 오는데, 그 사이에
+    -- 이 규칙이 돌면 방금 나온 잠방으로 도로 끌고 갑니다(경쟁 조건).
+    if not self.userPickedRoom
+        and _SlimeGameLogic.LightsOff and self.currentRoom ~= "sleep"
+        and not _SlimeGameLogic.MiniGameActive then
+        log("[VRF] sleeping -> 잠방으로 되돌림 (was " .. self.currentRoom .. ")")
+        self:SelectRoom("sleep")
+    end
+
     -- 불 스위치 라벨을 실제 상태에 맞춥니다.
     if isvalid(self.lightLabel) then
         if _SlimeGameLogic.LightsOff then
             self.lightLabel.Text = "불 켜기"
         else
             self.lightLabel.Text = "불 끄기"
+        end
+    end
+
+    -- 체력은 **시간당**으로 차서 게이지가 1분을 봐도 안 움직입니다.
+    -- 지금 차고 있다는 걸 글자로 알려주지 않으면 고장난 줄 압니다.
+    if isvalid(self.sleepStatus) then
+        if _SlimeGameLogic.LightsOff then
+            local left = 100 - _SlimeGameLogic.Energy
+            local hours = left / _SlimeConfig.SleepEnergyPerHour
+            if left <= 0.5 then
+                self.sleepStatus.Text = "푹 잤어요\n체력이 꽉 찼습니다"
+            else
+                self.sleepStatus.Text = "자는 중...  체력 +"
+                    .. math.floor(_SlimeConfig.SleepEnergyPerHour) .. "/시간\n"
+                    .. "꽉 차려면 " .. string.format("%.1f", hours) .. "시간"
+            end
+        else
+            self.sleepStatus.Text = "불을 끄면 잠듭니다\n자는 동안 체력이 차요"
         end
     end
 

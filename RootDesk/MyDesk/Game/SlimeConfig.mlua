@@ -36,7 +36,10 @@ property number MoodPenaltyPerHourPerLowMeter = 6.0
 
 -- ---------- 잠 (불 끄기) ----------
 -- 불을 끄면 체력이 깎이는 대신 이만큼 회복됩니다. 배고픔/청결은 계속 떨어집니다.
-property number SleepEnergyPerHour = 14
+-- 14 였다가 35 로 올렸습니다 -- 14 면 0에서 100 까지 **7시간**이라
+-- 낮잠을 재워놓고 와도 숫자가 안 움직여서 "고장 났나" 싶습니다.
+-- 35 면 약 3시간. 체력은 16시간에 걸쳐 빠지므로 여전히 "자고 와야" 찹니다.
+property number SleepEnergyPerHour = 35
 -- 잘 때 몸이 퍼지는 비율. 가로로 조금 퍼지고 세로로 낮아져서 "누운" 느낌이 납니다.
 -- 1, 1 로 두면 모양은 그대로이고 애니메이션만 멈춥니다.
 property number SleepSquashX = 1.10
