@@ -65,12 +65,23 @@ method void OnBeginPlay()
         self.badItems = _SlimeGameLogic:GetDropItems("bad")
     end
 
+    -- 낙하물은 **끄지 않습니다**. 켜고 끄면 켜지는 프레임에 직전에 그려졌던
+    -- 자리(먹히거나 놓친 그 자리)가 한 번 번쩍합니다. 좌표 값 자체는 늘
+    -- 정확한데 그려지는 쪽이 한 프레임 늦습니다 -- 측정으로 확인했습니다.
+    -- 그래서 계속 켜둔 채 투명도로만 숨깁니다.
     if isvalid(self.dropRoot) then
         for _, d in ipairs(self.dropRoot.Children:ToTable()) do
-            d.Enable = false
+            d.Enable = true
+            -- 계속 켜두는 대가로 터치를 가로채면 안 됩니다. 낙하물은 장식이고
+            -- 받기 판정은 좌표 계산으로 합니다.
+            local r = d.SpriteGUIRendererComponent
+            if r ~= nil then
+                r.RaycastTarget = false
+            end
             table.insert(self.drops, { ent = d, alive = false, bad = false, x = 0, y = 0 })
         end
     end
+    self:HideAllDrops()
 
     if isvalid(self.btnStart) then
         local h = self.btnStart.Entity:ConnectEvent(ButtonClickEvent, function() self:StartGame() end)
@@ -103,6 +114,28 @@ method void OnBeginPlay()
 end
 
 @ExecSpace("ClientOnly")
+method void ShowDrop(Entity e, boolean on)
+    -- Enable 대신 투명도. 이유는 OnBeginPlay 주석 참고.
+    local r = e.SpriteGUIRendererComponent
+    if r == nil then
+        return
+    end
+    if on then
+        r.Color = Color(1, 1, 1, 1)
+    else
+        r.Color = Color(1, 1, 1, 0)
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void HideAllDrops()
+    for _, d in ipairs(self.drops) do
+        d.alive = false
+        self:ShowDrop(d.ent, false)
+    end
+end
+
+@ExecSpace("ClientOnly")
 method void StartGame()
     if self.playing or _SlimeGameLogic == nil then
         return
@@ -117,10 +150,7 @@ method void StartGame()
     self.sentAimX = 0
     self.moveAccum = 0
 
-    for _, d in ipairs(self.drops) do
-        d.alive = false
-        d.ent.Enable = false
-    end
+    self:HideAllDrops()
 
     if isvalid(self.gamePanel) then
         self.gamePanel.Enable = false
@@ -143,10 +173,7 @@ end
 @ExecSpace("ClientOnly")
 method void EndGame()
     self.playing = false
-    for _, d in ipairs(self.drops) do
-        d.alive = false
-        d.ent.Enable = false
-    end
+    self:HideAllDrops()
     if isvalid(self.touchArea) then
         self.touchArea.Enable = false
     end
@@ -270,9 +297,10 @@ method void SpawnDrop()
             d.x = _UtilLogic:RandomIntegerRange(-reach, reach)
             d.y = 620
             local item = pool[_UtilLogic:RandomIntegerRange(1, #pool)]
+            -- 그림과 좌표를 **먼저** 맞춘 다음 보이게 합니다.
             d.ent.SpriteGUIRendererComponent.ImageRUID = DataRef(item.ruid)
             d.ent.UITransformComponent.anchoredPosition = Vector2(d.x, d.y)
-            d.ent.Enable = true
+            self:ShowDrop(d.ent, true)
             return
         end
     end
@@ -340,7 +368,7 @@ method void OnUpdate(number delta)
 
             if dy <= _SlimeConfig.MiniGameCatchHalfHeight and dx <= _SlimeConfig.MiniGameCatchHalfWidth then
                 d.alive = false
-                d.ent.Enable = false
+                self:ShowDrop(d.ent, false)
                 if d.bad then
                     self:LoseLife("ate bad")
                 else
@@ -349,7 +377,7 @@ method void OnUpdate(number delta)
                 end
             elseif d.y < slimeY - 320 then
                 d.alive = false
-                d.ent.Enable = false
+                self:ShowDrop(d.ent, false)
                 -- 나쁜 건 놓쳐야 정상입니다. 좋은 것만 놓치면 목숨이 깎입니다.
                 if not d.bad then
                     self:LoseLife("missed food")

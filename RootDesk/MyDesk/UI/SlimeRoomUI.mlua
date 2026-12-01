@@ -62,9 +62,17 @@ method void OnBeginPlay()
     self.scrubTotal = 0
     self.scrubbing = false
 
+    -- 고스트는 **끄지 않습니다**. 켜고 끄면 켜지는 프레임에 이전에 그려졌던
+    -- 자리가 한 번 번쩍합니다 (좌표 값은 멀쩡한데 그려지는 쪽이 한 프레임 늦음).
+    -- 대신 계속 켜둔 채 투명도로만 숨깁니다.
     if isvalid(self.dragGhost) then
-        self.dragGhost.Enable = false
+        self.dragGhost.Enable = true
     end
+    if isvalid(self.ghostImage) then
+        -- 계속 켜두는 대가로 터치를 가로채면 안 됩니다. 고스트는 장식입니다.
+        self.ghostImage.RaycastTarget = false
+    end
+    self:ShowGhost(false)
 
     if isvalid(self.tabFood) then
         local h = self.tabFood.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("food") end)
@@ -97,6 +105,19 @@ method void OnBeginPlay()
 end
 
 @ExecSpace("ClientOnly")
+method void ShowGhost(boolean on)
+    -- Enable 대신 투명도로 숨깁니다. 이유는 OnBeginPlay 주석 참고.
+    if not isvalid(self.ghostImage) then
+        return
+    end
+    if on then
+        self.ghostImage.Color = Color(1, 1, 1, 1)
+    else
+        self.ghostImage.Color = Color(1, 1, 1, 0)
+    end
+end
+
+@ExecSpace("ClientOnly")
 method integer BuildTray(Entity tray, string room)
     -- CSV 의 해당 방 아이템을 슬롯에 채웁니다. 남는 슬롯은 꺼버립니다.
     -- 반환값은 실제로 채운 개수 -- CSV 가 슬롯보다 많으면 로그로 알립니다.
@@ -122,9 +143,11 @@ method integer BuildTray(Entity tray, string room)
         if item == nil then
             slot.Enable = false
         else
-            slot.Enable = true
+            -- 좌표를 **먼저**, 켜는 건 나중. 반대로 하면 켜지는 프레임에
+            -- 예전 자리(.ui 에 저장된 위치)가 한 번 보입니다.
             filled = filled + 1
             slot.UITransformComponent.anchoredPosition = Vector2(startX + (i - 1) * step, 0)
+            slot.Enable = true
             self.itemRuid[item.id] = item.ruid
             self.itemMode[item.id] = item.mode
 
@@ -273,16 +296,12 @@ method void OnDragBegin(string itemId, UITouchBeginDragEvent event)
         self.ghostImage.ImageRUID = DataRef(ruid)
     end
 
-    -- 켜기 **전에** 손가락 위로 옮깁니다. 이 한 줄이 없으면 켜지는 순간
-    -- 직전 드래그가 끝난 자리에 한 프레임 나타납니다 -- 꺼진 엔티티도
-    -- 좌표를 그대로 기억하고 있기 때문입니다(측정 확인: 꺼진 상태로 쓴
-    -- 좌표가 그대로 읽히고, 좌표를 안 주고 켜면 직전 좌표가 그대로 남음).
+    -- 보이게 하기 **전에** 손가락 위로 옮깁니다. 순서가 반대면 직전 드래그가
+    -- 끝난 자리에 한 번 나타납니다.
     if isvalid(self.ghostTransform) then
         self.ghostTransform.anchoredPosition = _UILogic:ScreenToUIPosition(event.TouchPoint)
     end
-    if isvalid(self.dragGhost) then
-        self.dragGhost.Enable = true
-    end
+    self:ShowGhost(true)
     log("[VRF] dragBegin item=" .. itemId)
 end
 
@@ -339,9 +358,7 @@ method void OnDragEnd()
     self.draggingItem = ""
     self.scrubbing = false
     self.scrubAccum = 0
-    if isvalid(self.dragGhost) then
-        self.dragGhost.Enable = false
-    end
+    self:ShowGhost(false)
 
     if wasScrub then
         -- 문지르기는 이미 TickScrub 이 적용을 끝냈습니다. 놓는 순간엔 아무 일도 없습니다.
