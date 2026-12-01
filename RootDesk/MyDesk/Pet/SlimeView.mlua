@@ -1,21 +1,12 @@
 @Component
 script SlimeView extends Component
 
--- Everything you can SEE about the pet: how big it is, what colour it is, and how it
--- reacts when you poke it or give it something.
+-- 펫의 "보이는 것" 전부: 크기, 색, 찌르거나 뭘 줬을 때의 반응.
+-- 모든 숫자는 SlimeConfig 에 있습니다.
 --
--- Visuals are driven from the SERVER so the transform/renderer writes sync to clients
--- and nothing fights over the same fields. The client's only job is to notice the poke
--- and forward it (TouchEvent is input, so it only exists client-side).
-
-property string StandClip = "50faf654ee5d479cb2958edce9feaef0"
-property string JumpClip = "8b89d86b1a9c4c4288650614c6f30e67"
-
--- Base scale authored in BabySlime.model. Age multiplies this; weight widens it.
-property number BaseScale = 3
-property number GrowthFactor = 0.6
-property number FullGrownHours = 72
-property number ReactionSeconds = 0.7
+-- 시각 처리는 서버에서 합니다. transform/renderer 쓰기가 클라로 동기화되고
+-- 같은 필드를 두 쪽에서 다투지 않기 때문입니다.
+-- 클라가 하는 일은 터치를 감지해 넘기는 것뿐입니다 (TouchEvent 는 입력이라 클라에만 존재).
 
 property any touchHandler = nil
 property integer lastReactionTick = 0
@@ -23,7 +14,7 @@ property number reactionLeft = 0
 property number vrfLogTimer = 0
 
 method void OnBeginPlay()
-    -- Runs on both sides: the client listens for pokes, the server owns the visuals.
+    -- 양쪽에서 돕니다: 클라는 터치를 듣고, 서버는 시각을 소유합니다.
     if self:IsClient() then
         self.touchHandler = self.Entity:ConnectEvent(TouchEvent, self.OnTouchSlime)
         log("[VRF] SlimeView client touch wired")
@@ -32,14 +23,13 @@ method void OnBeginPlay()
         self.lastReactionTick = 0
         self.reactionLeft = 0
         self.vrfLogTimer = 0
-        log("[VRF] SlimeView server ready base=" .. self.BaseScale)
+        log("[VRF] SlimeView server ready base=" .. _SlimeConfig.BaseScale)
     end
 end
 
 @ExecSpace("ClientOnly")
 method void OnTouchSlime(TouchEvent event)
-    -- Poking the pet. The reaction itself is server-owned so the bounce, the sound and
-    -- the mood bump all stay in one place.
+    -- 찌르기. 반응 자체는 서버가 소유해서 바운스/소리/기분이 한 군데 모입니다.
     log("[VRF] slimeTouched")
     if _SlimeGameLogic ~= nil then
         _SlimeGameLogic:RequestPet()
@@ -47,62 +37,62 @@ method void OnTouchSlime(TouchEvent event)
 end
 
 method number WeightWidthFactor(number weight)
-    -- Four readable bands instead of a smooth curve: the change has to be noticeable,
-    -- not a slow drift nobody sees.
-    if weight < 20 then
-        return 0.85
+    -- 연속 곡선이 아니라 4구간입니다. 변화가 눈에 띄어야지 서서히 흐르면 아무도 못 봅니다.
+    if weight < _SlimeConfig.WeightBandThin then
+        return _SlimeConfig.WidthThin
     end
-    if weight < 50 then
-        return 1.0
+    if weight < _SlimeConfig.WeightBandNormal then
+        return _SlimeConfig.WidthNormal
     end
-    if weight < 80 then
-        return 1.18
+    if weight < _SlimeConfig.WeightBandChubby then
+        return _SlimeConfig.WidthChubby
     end
-    return 1.35
+    return _SlimeConfig.WidthFat
 end
 
 @ExecSpace("ServerOnly")
 method void ApplyScale()
-    -- Age grows the whole pet; weight only widens it. Multiplying the two is what makes
-    -- a chubby 3-day-old look different from a skinny 3-day-old -- the core of the game.
-    local age = _SlimeGameLogic.AgeHours / self.FullGrownHours
+    -- 나이는 전체를 키우고, 체중은 가로만 늘립니다. 둘을 곱하는 것이 이 게임의 핵심 --
+    -- 같은 3일생이어도 통통이와 홀쭉이가 다르게 보입니다.
+    local age = _SlimeGameLogic.AgeHours / _SlimeConfig.FullGrownHours
     if age > 1 then
         age = 1
     end
-    local sizeScale = self.BaseScale * (1 + age * self.GrowthFactor)
+    local sizeScale = _SlimeConfig.BaseScale * (1 + age * _SlimeConfig.GrowthFactor)
     local width = self:WeightWidthFactor(_SlimeGameLogic.Weight)
     self.Entity.TransformComponent.Scale = Vector3(sizeScale * width, sizeScale, 1)
 
-    -- KinematicbodyComponent's shadow is sized in tiles and does NOT follow Scale, so a
-    -- grown pet would float over a baby-sized shadow. Keep it proportional by hand.
+    -- Kinematicbody 그림자는 타일 단위라 Scale 을 안 따라갑니다. 그냥 두면
+    -- 다 자란 펫이 아기 그림자 위에 떠 있게 됩니다.
     local body = self.Entity.KinematicbodyComponent
     if body ~= nil then
-        local k = sizeScale / self.BaseScale
+        local k = sizeScale / _SlimeConfig.BaseScale
         body.ShadowSize = Vector2(0.7 * k * width, 0.3 * k)
     end
 end
 
 @ExecSpace("ServerOnly")
 method void ApplyTint()
-    -- The pet's colour says what it needs before you read a single gauge.
+    -- 게이지를 안 봐도 색만 보면 뭐가 필요한지 알 수 있게.
     local renderer = self.Entity.SpriteRendererComponent
     if renderer == nil then
         return
     end
+
     local r = 1
     local g = 1
     local b = 1
-    if _SlimeGameLogic.Hygiene < 35 then
+    if _SlimeGameLogic.Hygiene < _SlimeConfig.DirtyTintThreshold then
         r = 0.72
         g = 0.64
         b = 0.45
-    elseif _SlimeGameLogic.Fullness < 25 then
+    elseif _SlimeGameLogic.Fullness < _SlimeConfig.HungryTintThreshold then
         r = 0.80
         g = 0.84
         b = 0.80
     end
 
-    -- Asleep in the dark: dim the pet with the room so it does not glow in a night scene.
+    -- 불 끄고 자는 중이면 펫도 같이 어두워집니다. 밤 장면에서 혼자 빛나면 안 되니까.
     if _SlimeGameLogic.LightsOff then
         r = r * 0.35
         g = g * 0.38
@@ -114,8 +104,8 @@ end
 
 @ExecSpace("ServerOnly")
 method void ApplyReaction(number delta)
-    -- A short hop whenever the pet is petted or handed something. ReactionTick only ever
-    -- increments, so comparing it is enough to catch every reaction without a timestamp.
+    -- 찌르거나 뭘 줄 때마다 짧게 점프. ReactionTick 은 증가만 하므로
+    -- 비교만으로 모든 반응을 놓치지 않고 잡을 수 있습니다 (타임스탬프 불필요).
     local renderer = self.Entity.SpriteRendererComponent
     if renderer == nil then
         return
@@ -123,22 +113,22 @@ method void ApplyReaction(number delta)
 
     if _SlimeGameLogic.ReactionTick ~= self.lastReactionTick then
         self.lastReactionTick = _SlimeGameLogic.ReactionTick
-        self.reactionLeft = self.ReactionSeconds
-        renderer.SpriteRUID = self.JumpClip
+        self.reactionLeft = _SlimeConfig.ReactionSeconds
+        renderer.SpriteRUID = _SlimeConfig.SlimeJumpClip
     end
 
     if self.reactionLeft > 0 then
         self.reactionLeft = self.reactionLeft - delta
         if self.reactionLeft <= 0 then
             self.reactionLeft = 0
-            renderer.SpriteRUID = self.StandClip
+            renderer.SpriteRUID = _SlimeConfig.SlimeStandClip
         end
     end
 end
 
 @ExecSpace("ServerOnly")
 method void OnUpdate(number delta)
-    -- Redraws the pet from the authoritative pet state every frame.
+    -- 펫 상태를 매 프레임 그림으로 옮깁니다.
     if _SlimeGameLogic == nil then
         return
     end
@@ -151,14 +141,12 @@ method void OnUpdate(number delta)
     if self.vrfLogTimer >= 2 then
         self.vrfLogTimer = 0
         local s = self.Entity.TransformComponent.Scale
-        log("[VRF] slimeView weight=" .. _SlimeGameLogic.Weight
-            .. " ageH=" .. _SlimeGameLogic.AgeHours
-            .. " scale=" .. s.x .. "," .. s.y)
+        log("[VRF] slimeView scale=" .. s.x .. "," .. s.y)
     end
 end
 
 method void OnEndPlay()
-    -- Releases the touch handler connected on the client.
+    -- 클라에서 연결한 터치 핸들러 해제.
     if self.touchHandler ~= nil then
         self.Entity:DisconnectEvent(TouchEvent, self.touchHandler)
         self.touchHandler = nil

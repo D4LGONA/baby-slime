@@ -7,16 +7,16 @@ script SlimeHUD extends Component
 -- server, and a script-level annotation does NOT propagate to lifecycle callbacks.
 
 -- Gauge fills. Bound to the Fill entity under each row's Bar; width carries the ratio.
-property UITransformComponent fillFullness = "82976393-9168-46eb-b73a-b58ba6d68e60"
-property UITransformComponent fillHygiene = "e304d33e-3840-4112-8c60-3c4d33de8bbc"
-property UITransformComponent fillMood = "af4b5a06-65f6-499e-891a-cf9e2bf77298"
-property UITransformComponent fillEnergy = "421b1eae-9d3b-4dca-98aa-c6a6b3c6c3d8"
+property UITransformComponent fillFullness = "2eb3d142-f670-4a5d-9a5e-f12125c9d08b"
+property UITransformComponent fillHygiene = "1716b2e7-af9a-40d5-aa6c-168e0ed8f493"
+property UITransformComponent fillMood = "9d96863d-8e2a-4df8-9ad3-83d537f03493"
+property UITransformComponent fillEnergy = "27982d06-6a99-40d1-935f-539fec8362a9"
 
 -- Numeric readouts beside each bar.
-property TextGUIRendererComponent valFullness = "8e706043-1e01-49e6-849d-d1a003207936"
-property TextGUIRendererComponent valHygiene = "7cc1ea7f-7e39-44e3-a5e4-a8a3709990fe"
-property TextGUIRendererComponent valMood = "44bccd4b-8289-460f-8726-e40bb302b942"
-property TextGUIRendererComponent valEnergy = "b9bb77e0-d4f0-411a-8e6c-21cf1d517e6c"
+property TextGUIRendererComponent valFullness = "bcedac75-ef50-4bc1-9d4d-e351d05ba7ae"
+property TextGUIRendererComponent valHygiene = "a9f22d71-2d54-4913-a37c-de2e0842e0d6"
+property TextGUIRendererComponent valMood = "6723beeb-7b98-41ed-88c7-8b18eebed46b"
+property TextGUIRendererComponent valEnergy = "699e5d4b-3ff8-4e16-8666-20a71dfe13ff"
 
 -- Must match the Bar rect authored in ui/SlimeHUD.ui.
 property number barFullWidth = 320

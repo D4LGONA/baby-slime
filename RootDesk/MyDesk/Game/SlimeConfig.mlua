@@ -1,0 +1,103 @@
+@Logic
+script SlimeConfig extends Logic
+
+-- ============================================================================
+--  게임 전체 튜닝 값. 숫자를 바꾸고 싶으면 전부 여기만 고치면 됩니다.
+--  다른 스크립트는 이 값을 _SlimeConfig.XXX 로 읽기만 합니다.
+--
+--  아이템(음식/세정) 수치는 여기가 아니라 Data/ItemTable.csv 에 있습니다.
+--  (가격 / 포만감 / 청결 / 기분 / 체력 / 체중 / 아이콘 / 이름)
+-- ============================================================================
+
+
+-- ---------- 시간 ----------
+-- 1 = 실시간. 테스트할 때 올리세요.
+--   60   -> 1분이 1시간 (미터가 눈에 띄게 줄어듦)
+--   3600 -> 1초가 1시간 (하루가 24초, 성장까지 금방 확인)
+property number TimeScale = 1
+
+
+-- ---------- 미터 하락 (시간당) ----------
+-- 기본값 기준: 포만감 12시간, 체력 16시간, 기분 18시간, 청결 24시간이면 0이 됨
+property number DecayFullnessPerHour = 8.33
+property number DecayHygienePerHour = 4.17
+property number DecayMoodPerHour = 5.56
+property number DecayEnergyPerHour = 6.25
+
+-- 다른 미터가 이 값보다 낮으면 기분이 추가로 빨리 떨어집니다 (미터 1개당)
+property number LowMeterThreshold = 30
+property number MoodPenaltyPerHourPerLowMeter = 6.0
+
+
+-- ---------- 잠 (불 끄기) ----------
+-- 불을 끄면 체력이 깎이는 대신 이만큼 회복됩니다. 배고픔/청결은 계속 떨어집니다.
+property number SleepEnergyPerHour = 14
+
+
+-- ---------- 체중 ----------
+property number StartWeight = 30
+-- 아무것도 안 먹어도 시간당 이만큼 빠집니다 (기초대사)
+property number BasalWeightLossPerHour = 1.2
+
+-- 체중 구간 경계. 이 값 미만이면 해당 구간입니다.
+property number WeightBandThin = 20
+property number WeightBandNormal = 50
+property number WeightBandChubby = 80
+
+-- 구간별 가로 배율. 세로는 안 변하고 가로만 퍼집니다.
+property number WidthThin = 0.85
+property number WidthNormal = 1.0
+property number WidthChubby = 1.18
+property number WidthFat = 1.35
+
+
+-- ---------- 성장 (나이) ----------
+property number BaseScale = 3
+-- 다 자라면 BaseScale 의 (1 + GrowthFactor) 배가 됩니다. 0.6 -> 3.0에서 4.8로
+property number GrowthFactor = 0.6
+-- 몇 시간이면 다 자라는지
+property number FullGrownHours = 72
+
+
+-- ---------- 쓰다듬기 (슬라임 터치) ----------
+property number PetMoodGain = 1
+-- 연타 방지. 바운스는 계속 나오지만 기분은 이 간격으로만 오릅니다 (초)
+property number PetMoodCooldown = 1.5
+
+
+-- ---------- 연출 ----------
+-- 반응(점프) 애니메이션 길이 (초)
+property number ReactionSeconds = 0.7
+-- 청결이 이 값 미만이면 꼬질꼬질한 색
+property number DirtyTintThreshold = 35
+-- 포만감이 이 값 미만이면 창백한 색
+property number HungryTintThreshold = 25
+
+
+-- ---------- 트레이 ----------
+-- 아이템 슬롯 사이 간격(UI 픽셀). 개수는 CSV 가 정하고, 가운데 정렬은 자동입니다.
+property number TraySlotStep = 170
+
+
+-- ---------- 드래그 드롭 판정 ----------
+-- 슬라임 중심에서 이 범위(UI 픽셀) 안에 놓으면 적용됩니다. 넉넉할수록 관대합니다.
+property number DropHalfWidth = 200
+property number DropHalfHeight = 170
+
+
+-- ---------- 리소스 ----------
+property string ItemTableName = "ItemTable"
+property string SlimeStandClip = "50faf654ee5d479cb2958edce9feaef0"
+property string SlimeJumpClip = "8b89d86b1a9c4c4288650614c6f30e67"
+property string PetSoundRuid = "c6165c16aedb4b90bba6685556ef6290"
+property string CareSoundRuid = "b31ec46193ab4a18a1616902969154b8"
+property string SlimePath = "/maps/slimeroom/BabySlime"
+property string BackgroundPath = "/maps/slimeroom/Background"
+
+@ExecSpace("ServerOnly")
+method void OnBeginPlay()
+    -- 값이 실제로 적용됐는지 확인용. TimeScale 을 바꿨는데 로그가 1이면 Refresh 안 된 것.
+    log("[VRF] SlimeConfig loaded timeScale=" .. self.TimeScale .. " fullGrownHours=" .. self.FullGrownHours)
+end
+
+end

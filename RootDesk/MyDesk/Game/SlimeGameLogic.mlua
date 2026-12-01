@@ -1,107 +1,88 @@
 @Logic
 script SlimeGameLogic extends Logic
 
--- ===== Tunable constants =====
--- Every decay rate is expressed per REAL HOUR. Phase 5 runs the balance pass, and keeping
--- all tunables here (and nowhere else) is what makes that pass a one-file edit.
--- Rough intent: fullness empties in ~12h, energy ~16h, mood ~18h, hygiene ~24h.
-property number DecayFullnessPerHour = 8.33
-property number DecayHygienePerHour = 4.17
-property number DecayMoodPerHour = 5.56
-property number DecayEnergyPerHour = 6.25
+-- 펫의 상태를 소유하는 서버 권위 로직.
+--
+--  * 튜닝 숫자는 여기 없습니다 -> SlimeConfig.mlua
+--  * 아이템 수치도 여기 없습니다 -> Data/ItemTable.csv
+--  이 파일은 "규칙"만 담습니다.
 
--- Mood drains faster for every OTHER meter sitting below LowMeterThreshold (GDD 4.1).
-property number MoodPenaltyPerHourPerLowMeter = 6.0
-property number LowMeterThreshold = 30
-
--- Dev-only accelerator. 1 = real time. A verification probe raises it to compress
--- hours into seconds; it has no gameplay effect at the default value.
-property number DebugTimeScale = 1
-
--- ===== Synced pet state =====
--- Server owns these; @Sync pushes them to clients for the HUD. Persistence is Phase 3.
+-- ===== 펫 상태 (서버 소유, @Sync 로 클라에 전달) =====
 @Sync property number Fullness = 100
 @Sync property number Hygiene = 100
 @Sync property number Mood = 100
 @Sync property number Energy = 100
 
--- Body state. Weight widens the pet, age grows it -- SlimeView turns both into scale.
--- Weight starts mid-band ("보통") so the first few feeds visibly move it.
+-- 몸 상태. Weight 는 가로로, AgeHours 는 전체 크기로 반영됩니다 (SlimeView).
 @Sync property number Weight = 30
 @Sync property number AgeHours = 0
-property number BasalWeightLossPerHour = 1.2
 
--- Reaction channel. A monotonically increasing tick is all SlimeView needs to notice
--- "something just happened" -- no timestamps, no event plumbing, survives being missed.
+-- 불은 전역 상태입니다. 끄고 다른 방에 가도 계속 잡니다.
+@Sync property boolean LightsOff = false
+@Sync property string CurrentRoom = "food"
+
+-- 반응 채널. 단조 증가하는 tick 하나로 SlimeView 가 "방금 뭔가 일어났다"를 감지합니다.
 @Sync property integer ReactionTick = 0
 @Sync property string ReactionKind = ""
 
--- Petting: unlimited bounces, but mood only pays out on a cooldown so mashing the pet
--- cannot replace actually caring for it.
-property number PetMoodGain = 1
-property number PetMoodCooldown = 1.5
 property number petCooldownLeft = 0
-
-property string PetSoundRuid = "c6165c16aedb4b90bba6685556ef6290"
-property string CareSoundRuid = "b31ec46193ab4a18a1616902969154b8"
-
--- Lights are a GLOBAL pet state, not a sleep-room-only toggle: turn them off and the pet
--- keeps sleeping wherever you go, which is what makes "tuck it in and leave" work (and
--- what Phase 3's offline settlement will read).
-@Sync property boolean LightsOff = false
-@Sync property string CurrentRoom = "food"
-property number SleepEnergyPerHour = 14
-property table roomPalette = {}
-
--- Item effect table (GDD 4.8). Server-authoritative: the client only ever sends an item id.
--- `weight` is deliberately stored but NOT applied yet -- Phase 2 owns the weight system and
--- reads these same numbers, so the balance lives in one place from the start.
-property table itemTable = {}
-
 property number vrfLogTimer = 0
+property table roomPalette = {}
 
 @ExecSpace("ServerOnly")
 method void OnBeginPlay()
-    -- Starts the pet full. Loading a saved state replaces this in Phase 3.
+    -- 새 월드는 꽉 찬 상태로 시작합니다. 저장 불러오기는 Phase 3.
     self.Fullness = 100
     self.Hygiene = 100
     self.Mood = 100
     self.Energy = 100
-    self.Weight = 30
+    self.Weight = _SlimeConfig.StartWeight
     self.AgeHours = 0
     self.ReactionTick = 0
     self.ReactionKind = ""
-    self.petCooldownLeft = 0
     self.LightsOff = false
     self.CurrentRoom = "food"
+    self.petCooldownLeft = 0
     self.vrfLogTimer = 0
 
-    -- Per-room gradient (top -> bottom). Lights-off multiplies these down instead of
-    -- needing a second palette, so a new room only ever needs one entry here.
+    -- 방별 배경 그라데이션 (위 -> 아래). 불을 끄면 이 값에 야간 감광을 곱합니다.
+    -- 방을 추가하려면 여기에 한 줄만 추가하면 됩니다.
     self.roomPalette = {
         food = { { 1.00, 0.93, 0.78 }, { 1.00, 0.84, 0.60 }, { 0.97, 0.72, 0.47 }, { 0.80, 0.52, 0.33 } },
         bath = { { 0.80, 0.95, 1.00 }, { 0.58, 0.86, 1.00 }, { 0.38, 0.74, 0.97 }, { 0.22, 0.55, 0.85 } },
         sleep = { { 0.80, 0.76, 0.96 }, { 0.62, 0.58, 0.88 }, { 0.45, 0.42, 0.72 }, { 0.28, 0.26, 0.50 } },
     }
 
-    -- Food: a trade-off spread, not a strict ladder. Apple barely fattens but barely fills;
-    -- cake is the mood spike that costs the most weight; meat is the real meal.
-    -- Bath: soap is the efficient clean, water is refreshing, brushing is mostly affection.
-    self.itemTable = {
-        food_apple = { fullness = 15, hygiene = 0, mood = 2, energy = 0, weight = 1 },
-        food_bun = { fullness = 30, hygiene = 0, mood = 4, energy = 0, weight = 3 },
-        food_cake = { fullness = 20, hygiene = 0, mood = 12, energy = 0, weight = 6 },
-        food_meat = { fullness = 40, hygiene = 0, mood = 6, energy = 0, weight = 8 },
-        bath_soap = { fullness = 0, hygiene = 25, mood = 3, energy = 0, weight = 0 },
-        bath_water = { fullness = 0, hygiene = 15, mood = 6, energy = 0, weight = 0 },
-        bath_brush = { fullness = 0, hygiene = 10, mood = 12, energy = 0, weight = 0 },
-    }
+    log("[VRF] SlimeGameLogic.OnBeginPlay items=" .. _DataService:GetRowCount(_SlimeConfig.ItemTableName)
+        .. " startWeight=" .. self.Weight)
+end
 
-    log("[VRF] SlimeGameLogic.OnBeginPlay meters=100/100/100/100 timeScale=" .. self.DebugTimeScale)
+method table GetRoomItems(string room)
+    -- ItemTable.csv 에서 해당 방 아이템만 순서대로 뽑아옵니다.
+    -- ExecSpace 를 안 달았으므로 호출한 쪽(서버/클라)에서 그대로 실행됩니다 --
+    -- 덕분에 CSV 파싱 코드가 한 벌만 존재합니다.
+    local result = {}
+    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    if ds == nil then
+        log_error("[VRF] GetRoomItems: ItemTable not found")
+        return result
+    end
+
+    for _, row in ipairs(ds:GetAllRow()) do
+        if row:GetItem("room") == room then
+            table.insert(result, {
+                id = row:GetItem("id"),
+                name = row:GetItem("name"),
+                ruid = row:GetItem("ruid"),
+                price = tonumber(row:GetItem("price")) or 0,
+            })
+        end
+    end
+    return result
 end
 
 method number ClampMeter(number value)
-    -- Meters saturate at 0 and 100. There is no death state by design (GDD 2).
+    -- 미터는 0과 100에서 멈춥니다. 죽는 상태는 설계상 없습니다.
     if value < 0 then
         return 0
     end
@@ -112,15 +93,15 @@ method number ClampMeter(number value)
 end
 
 method integer CountLowMeters()
-    -- How many non-mood meters are low enough to drag mood down.
+    -- 기분을 끌어내릴 만큼 낮은 미터가 몇 개인지.
     local count = 0
-    if self.Fullness < self.LowMeterThreshold then
+    if self.Fullness < _SlimeConfig.LowMeterThreshold then
         count = count + 1
     end
-    if self.Hygiene < self.LowMeterThreshold then
+    if self.Hygiene < _SlimeConfig.LowMeterThreshold then
         count = count + 1
     end
-    if self.Energy < self.LowMeterThreshold then
+    if self.Energy < _SlimeConfig.LowMeterThreshold then
         count = count + 1
     end
     return count
@@ -128,26 +109,26 @@ end
 
 @ExecSpace("ServerOnly")
 method void OnUpdate(number delta)
-    -- Drains the four meters in real time, server-side only.
-    local hours = (delta * self.DebugTimeScale) / 3600
+    -- 미터를 실시간으로 깎습니다. TimeScale 을 올리면 전부 같이 빨라집니다.
+    local hours = (delta * _SlimeConfig.TimeScale) / 3600
 
-    self.Fullness = self:ClampMeter(self.Fullness - self.DecayFullnessPerHour * hours)
-    self.Hygiene = self:ClampMeter(self.Hygiene - self.DecayHygienePerHour * hours)
-    -- Lights off = sleeping: energy climbs back instead of draining. Hunger and hygiene
-    -- keep ticking, so you still wake up to a pet that needs breakfast.
+    self.Fullness = self:ClampMeter(self.Fullness - _SlimeConfig.DecayFullnessPerHour * hours)
+    self.Hygiene = self:ClampMeter(self.Hygiene - _SlimeConfig.DecayHygienePerHour * hours)
+
+    -- 불이 꺼져 있으면 자는 중: 체력이 깎이는 대신 회복됩니다.
     if self.LightsOff then
-        self.Energy = self:ClampMeter(self.Energy + self.SleepEnergyPerHour * hours)
+        self.Energy = self:ClampMeter(self.Energy + _SlimeConfig.SleepEnergyPerHour * hours)
     else
-        self.Energy = self:ClampMeter(self.Energy - self.DecayEnergyPerHour * hours)
+        self.Energy = self:ClampMeter(self.Energy - _SlimeConfig.DecayEnergyPerHour * hours)
     end
 
-    local moodRate = self.DecayMoodPerHour + self.MoodPenaltyPerHourPerLowMeter * self:CountLowMeters()
+    local moodRate = _SlimeConfig.DecayMoodPerHour
+        + _SlimeConfig.MoodPenaltyPerHourPerLowMeter * self:CountLowMeters()
     self.Mood = self:ClampMeter(self.Mood - moodRate * hours)
 
-    -- The pet ages on the same clock as its meters, so DebugTimeScale fast-forwards
-    -- growth too -- which is the only practical way to test a 3-day growth curve.
+    -- 나이도 같은 시계를 씁니다 -> TimeScale 로 성장 곡선까지 테스트할 수 있습니다.
     self.AgeHours = self.AgeHours + hours
-    self.Weight = self:ClampMeter(self.Weight - self.BasalWeightLossPerHour * hours)
+    self.Weight = self:ClampMeter(self.Weight - _SlimeConfig.BasalWeightLossPerHour * hours)
 
     if self.petCooldownLeft > 0 then
         self.petCooldownLeft = self.petCooldownLeft - delta
@@ -156,72 +137,16 @@ method void OnUpdate(number delta)
     self.vrfLogTimer = self.vrfLogTimer + delta
     if self.vrfLogTimer >= 2 then
         self.vrfLogTimer = 0
-        log("[VRF] meters full=" .. self.Fullness .. " hyg=" .. self.Hygiene .. " mood=" .. self.Mood .. " energy=" .. self.Energy)
-    end
-end
-
-@ExecSpace("Server")
-method void RequestUseItem(string itemId)
-    -- Client drops a tray item on the pet -> server applies that item's effects.
-    -- The client never sends numbers, only an id, so effects cannot be tampered with.
-    local entry = self.itemTable[itemId]
-    if entry == nil then
-        log("[VRF] RequestUseItem REJECTED unknown id=" .. itemId)
-        return
-    end
-
-    local beforeF = self.Fullness
-    local beforeH = self.Hygiene
-    local beforeW = self.Weight
-    self.Fullness = self:ClampMeter(self.Fullness + entry.fullness)
-    self.Hygiene = self:ClampMeter(self.Hygiene + entry.hygiene)
-    self.Mood = self:ClampMeter(self.Mood + entry.mood)
-    self.Energy = self:ClampMeter(self.Energy + entry.energy)
-    self.Weight = self:ClampMeter(self.Weight + entry.weight)
-
-    if entry.fullness > 0 then
-        self:React("feed")
-    else
-        self:React("bath")
-    end
-
-    log("[VRF] RequestUseItem ok id=" .. itemId
-        .. " full " .. beforeF .. " -> " .. self.Fullness
-        .. " hyg " .. beforeH .. " -> " .. self.Hygiene
-        .. " weight " .. beforeW .. " -> " .. self.Weight
-        .. " mood=" .. self.Mood)
-end
-
-method void React(string kind)
-    -- Bumps the reaction channel SlimeView watches, and plays the matching sound.
-    -- PlaySound is @ExecSpace("Client"), so calling it here fans out to every client.
-    self.ReactionTick = self.ReactionTick + 1
-    self.ReactionKind = kind
-    if kind == "pet" then
-        _SoundService:PlaySound(self.PetSoundRuid, 0.7)
-    else
-        _SoundService:PlaySound(self.CareSoundRuid, 0.7)
-    end
-end
-
-@ExecSpace("Server")
-method void RequestPet()
-    -- Poking the pet always bounces it; the mood payout is rate-limited so mashing
-    -- cannot substitute for feeding and washing.
-    self:React("pet")
-    if self.petCooldownLeft <= 0 then
-        self.Mood = self:ClampMeter(self.Mood + self.PetMoodGain)
-        self.petCooldownLeft = self.PetMoodCooldown
-        log("[VRF] RequestPet ok mood=" .. self.Mood .. " tick=" .. self.ReactionTick)
-    else
-        log("[VRF] RequestPet bounce-only (mood on cooldown) tick=" .. self.ReactionTick)
+        log("[VRF] meters full=" .. self.Fullness .. " hyg=" .. self.Hygiene
+            .. " mood=" .. self.Mood .. " energy=" .. self.Energy
+            .. " weight=" .. self.Weight .. " ageH=" .. self.AgeHours)
     end
 end
 
 method void PaintBackground()
-    -- Repaints the map background from (current room x lights). Driven from the server
-    -- because BackgroundComponent's fields are @Sync -- a client write would not propagate.
-    local bgEntity = _EntityService:GetEntityByPath("/maps/slimeroom/Background")
+    -- (현재 방 x 불) 조합으로 맵 배경을 다시 칠합니다.
+    -- BackgroundComponent 의 필드가 @Sync 라서 반드시 서버에서 호출해야 합니다.
+    local bgEntity = _EntityService:GetEntityByPath(_SlimeConfig.BackgroundPath)
     if bgEntity == nil then
         log("[VRF] PaintBackground FAILED: background entity not found")
         return
@@ -237,7 +162,7 @@ method void PaintBackground()
         p = self.roomPalette["food"]
     end
 
-    -- Night keeps more blue than red/green so it reads as moonlight, not just "darker".
+    -- 밤은 적/녹보다 청을 덜 깎습니다. 그냥 어두운 게 아니라 달빛처럼 보이게.
     local dr = 1
     local dg = 1
     local db = 1
@@ -255,9 +180,55 @@ method void PaintBackground()
         0.62, 0.34)
 end
 
+method void React(string kind)
+    -- SlimeView 가 보고 있는 반응 채널을 올리고 소리를 냅니다.
+    -- PlaySound 는 @ExecSpace("Client") 라서 서버에서 부르면 클라로 퍼집니다.
+    self.ReactionTick = self.ReactionTick + 1
+    self.ReactionKind = kind
+    if kind == "pet" then
+        _SoundService:PlaySound(_SlimeConfig.PetSoundRuid, 0.7)
+    else
+        _SoundService:PlaySound(_SlimeConfig.CareSoundRuid, 0.7)
+    end
+end
+
+@ExecSpace("Server")
+method void RequestUseItem(string itemId)
+    -- 클라가 아이템을 펫 위에 떨어뜨림 -> 서버가 CSV 를 보고 효과를 적용합니다.
+    -- 클라는 숫자를 보내지 않고 id 만 보내므로 수치 조작이 불가능합니다.
+    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    if ds == nil then
+        log_error("[VRF] RequestUseItem: ItemTable not found")
+        return
+    end
+
+    local row = ds:FindRow("id", itemId)
+    if row == nil then
+        log("[VRF] RequestUseItem REJECTED unknown id=" .. itemId)
+        return
+    end
+
+    local beforeF = self.Fullness
+    local beforeH = self.Hygiene
+    local beforeW = self.Weight
+
+    self.Fullness = self:ClampMeter(self.Fullness + (tonumber(row:GetItem("fullness")) or 0))
+    self.Hygiene = self:ClampMeter(self.Hygiene + (tonumber(row:GetItem("hygiene")) or 0))
+    self.Mood = self:ClampMeter(self.Mood + (tonumber(row:GetItem("mood")) or 0))
+    self.Energy = self:ClampMeter(self.Energy + (tonumber(row:GetItem("energy")) or 0))
+    self.Weight = self:ClampMeter(self.Weight + (tonumber(row:GetItem("weight")) or 0))
+
+    self:React(row:GetItem("room"))
+
+    log("[VRF] RequestUseItem ok id=" .. itemId .. " (" .. row:GetItem("name") .. ")"
+        .. " full " .. beforeF .. " -> " .. self.Fullness
+        .. " hyg " .. beforeH .. " -> " .. self.Hygiene
+        .. " weight " .. beforeW .. " -> " .. self.Weight)
+end
+
 @ExecSpace("Server")
 method void RequestSetRoom(string room)
-    -- Switches rooms. Lights are global, so they survive the move.
+    -- 방 전환. 불은 전역이라 방을 옮겨도 유지됩니다.
     self.CurrentRoom = room
     self:PaintBackground()
     log("[VRF] RequestSetRoom ok room=" .. room .. " lightsOff=" .. tostring(self.LightsOff))
@@ -265,18 +236,24 @@ end
 
 @ExecSpace("Server")
 method void RequestSetLights(boolean off)
-    -- The sleep-room light switch. Off = the pet sleeps and recovers energy anywhere.
+    -- 잠방의 불 스위치. 끄면 어디서든 자면서 체력이 회복됩니다.
     self.LightsOff = off
     self:PaintBackground()
-    _SoundService:PlaySound(self.PetSoundRuid, 0.5)
+    _SoundService:PlaySound(_SlimeConfig.PetSoundRuid, 0.5)
     log("[VRF] RequestSetLights off=" .. tostring(self.LightsOff) .. " energy=" .. self.Energy)
 end
 
-@ExecSpace("ServerOnly")
-method void DebugSetTimeScale(number scale)
-    -- Dev tool for verification and the Phase 5 balance pass: compresses hours into seconds.
-    self.DebugTimeScale = scale
-    log("[VRF] DebugSetTimeScale=" .. self.DebugTimeScale)
+@ExecSpace("Server")
+method void RequestPet()
+    -- 찌르면 항상 바운스. 기분은 쿨다운이 있어서 연타가 돌보기를 대체하지 못합니다.
+    self:React("pet")
+    if self.petCooldownLeft <= 0 then
+        self.Mood = self:ClampMeter(self.Mood + _SlimeConfig.PetMoodGain)
+        self.petCooldownLeft = _SlimeConfig.PetMoodCooldown
+        log("[VRF] RequestPet ok mood=" .. self.Mood .. " tick=" .. self.ReactionTick)
+    else
+        log("[VRF] RequestPet bounce-only (mood on cooldown) tick=" .. self.ReactionTick)
+    end
 end
 
 end

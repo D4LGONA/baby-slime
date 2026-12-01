@@ -1,39 +1,33 @@
 @Component
 script SlimeRoomUI extends Component
 
--- Pou-style rooms: a tab bar switches between the food room and the bath room, each with
--- its own item tray along the bottom. Items are DRAGGED onto the pet rather than applied
--- by a button, so the whole care loop is "pick it up and bring it over".
--- Every method is individually @ExecSpace("ClientOnly") -- UI refs are nil on the server.
+-- Pou 식 방 구조: 하단 탭으로 밥방 / 샤워방 / 잠방을 오가고, 방마다 아이템 트레이가
+-- 화면 아래에 깔립니다. 아이템은 버튼이 아니라 슬라임 위로 "끌어다 놓아" 사용합니다.
+--
+-- 트레이 내용은 전부 Data/ItemTable.csv 에서 만들어집니다. .ui 의 슬롯은 빈 껍데기라
+-- CSV 에 줄을 추가하면 그대로 게임에 나타납니다 (슬롯 개수 한도까지).
+--
+-- 모든 메서드에 개별로 @ExecSpace("ClientOnly") -- 서버에서는 UI 참조가 nil 입니다.
 
-property ButtonComponent tabFood = "ab83b0f2-5d96-431b-b40b-7a626c25124c"
-property ButtonComponent tabBath = "3dae4e90-d469-442c-83e2-0bcce17310f6"
-property ButtonComponent tabSleep = "e48955d7-0f0a-4b21-a7ef-99aed316c04a"
-property Entity trayFood = "bfdb5063-8842-418d-b8ad-662bb59a5fea"
-property Entity trayBath = "08444bf9-1715-4a6d-aab0-93b03e21e4a6"
+property ButtonComponent tabFood = "c7dc64af-11bd-42f2-92f4-9b2b45698b58"
+property ButtonComponent tabBath = "4cb8de95-104c-46b3-a7a4-c8ffe3d7ee38"
+property ButtonComponent tabSleep = "f3212846-d985-48ba-a446-ba315df4a9ae"
+property Entity trayFood = "53e364d1-8751-4bc2-ad8d-d7c93c388865"
+property Entity trayBath = "00e1b707-0f05-47aa-b74f-fcf5f4a5942a"
 
--- The sleep room has no tray: it has a light switch. Lights are a global pet state,
--- so the label always mirrors the server rather than a local flag.
-property Entity sleepPanel = "9f74aa81-f572-40d0-9ff3-4c48a01647af"
-property ButtonComponent btnLight = "21c63d9f-98e0-4726-bacb-93c839def41b"
-property TextGUIRendererComponent lightLabel = "21c63d9f-98e0-4726-bacb-93c839def41b"
+-- 잠방에는 트레이 대신 불 스위치가 있습니다. 불은 전역 상태라
+-- 라벨은 로컬 플래그가 아니라 서버 값을 따라갑니다.
+property Entity sleepPanel = "8e25d06e-6834-40d1-a6ba-5661d61abd92"
+property ButtonComponent btnLight = "8b35d457-d28b-4da4-b34f-e81be5f68f32"
+property TextGUIRendererComponent lightLabel = "8b35d457-d28b-4da4-b34f-e81be5f68f32"
 
--- One reusable ghost follows the finger; the tray itself never moves.
-property Entity dragGhost = "fd0fcc17-0324-4990-9e6f-da21a92df6d6"
-property UITransformComponent ghostTransform = "fd0fcc17-0324-4990-9e6f-da21a92df6d6"
-property SpriteGUIRendererComponent ghostImage = "fd0fcc17-0324-4990-9e6f-da21a92df6d6"
+-- 손가락을 따라다니는 고스트 하나를 재사용합니다. 트레이 자체는 움직이지 않습니다.
+property Entity dragGhost = "61770794-b146-4e75-aaf0-f5b569b70c1b"
+property UITransformComponent ghostTransform = "61770794-b146-4e75-aaf0-f5b569b70c1b"
+property SpriteGUIRendererComponent ghostImage = "61770794-b146-4e75-aaf0-f5b569b70c1b"
 
--- Where the pet lives, and how far above its Position its visual centre sits
--- (sprite pivot is at the bottom, so the body is above the transform origin).
-property string slimePath = "/maps/slimeroom/BabySlime"
-property number slimeCenterOffsetY = 0.78
-
--- Drop tolerance in UI pixels. The pet is ~300x234 px on screen (150 px per world unit);
--- a generous box makes dropping forgiving, which is the whole point of drag-to-feed.
-property number dropHalfWidth = 200
-property number dropHalfHeight = 170
-
-property table iconRuid = {}
+-- CSV 에서 만들어지는 조회표 (하드코딩 아님)
+property table itemRuid = {}
 property table dragHandlers = {}
 property string draggingItem = ""
 property boolean dragMoved = false
@@ -41,22 +35,11 @@ property string currentRoom = "food"
 
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
-    -- Wires the tabs and every tray slot, then opens the food room.
+    -- 탭과 스위치를 연결하고, CSV 로 트레이를 채운 뒤 밥방을 엽니다.
     self.dragHandlers = {}
+    self.itemRuid = {}
     self.draggingItem = ""
     self.dragMoved = false
-
-    -- Icon art for the drag ghost. The tray slots carry the same RUIDs in the .ui;
-    -- this table is what lets the ghost become the item that was picked up.
-    self.iconRuid = {
-        food_apple = "263b7db3067545a7acf7bbe5c3b61a4c",
-        food_bun = "15baa6d07f77442ab47a1526b26b5cd6",
-        food_cake = "becb96b1defc4053aac42f9432c6c48f",
-        food_meat = "07c1f08dfcb04c518161cdb3f0f55cb9",
-        bath_soap = "cd5214688056470eb9608de111f9e9e4",
-        bath_water = "59aacc90e5354e9ba6bf45d5bee51942",
-        bath_brush = "b79a7cc39b084609bc94911ba062645a",
-    }
 
     if isvalid(self.dragGhost) then
         self.dragGhost.Enable = false
@@ -79,37 +62,81 @@ method void OnBeginPlay()
         table.insert(self.dragHandlers, { ent = self.btnLight.Entity, ev = ButtonClickEvent, h = h })
     end
 
-    self:WireTray(self.trayFood)
-    self:WireTray(self.trayBath)
+    local foodCount = self:BuildTray(self.trayFood, "food")
+    local bathCount = self:BuildTray(self.trayBath, "bath")
     self:SelectRoom("food")
 
-    log("[VRF] SlimeRoomUI.OnBeginPlay handlers=" .. #self.dragHandlers
-        .. " ghost=" .. tostring(isvalid(self.dragGhost))
-        .. " trays=" .. tostring(isvalid(self.trayFood)) .. tostring(isvalid(self.trayBath)))
+    log("[VRF] SlimeRoomUI.OnBeginPlay food=" .. foodCount .. " bath=" .. bathCount
+        .. " handlers=" .. #self.dragHandlers
+        .. " ghost=" .. tostring(isvalid(self.dragGhost)))
 end
 
 @ExecSpace("ClientOnly")
-method void WireTray(Entity tray)
-    -- Each slot entity is NAMED after its item id, so the slot needs no extra binding.
-    if not isvalid(tray) then
-        return
+method integer BuildTray(Entity tray, string room)
+    -- CSV 의 해당 방 아이템을 슬롯에 채웁니다. 남는 슬롯은 꺼버립니다.
+    -- 반환값은 실제로 채운 개수 -- CSV 가 슬롯보다 많으면 로그로 알립니다.
+    if not isvalid(tray) or _SlimeGameLogic == nil then
+        return 0
     end
-    for _, slot in ipairs(tray.Children:ToTable()) do
-        local itemId = slot.Name
-        local slotEntity = slot
-        local h1 = slot:ConnectEvent(UITouchBeginDragEvent, function() self:OnDragBegin(itemId) end)
-        local h2 = slot:ConnectEvent(UITouchDragEvent, function(event) self:OnDragMove(event) end)
-        local h3 = slot:ConnectEvent(UITouchEndDragEvent, function() self:OnDragEnd() end)
-        table.insert(self.dragHandlers, { ent = slotEntity, ev = UITouchBeginDragEvent, h = h1 })
-        table.insert(self.dragHandlers, { ent = slotEntity, ev = UITouchDragEvent, h = h2 })
-        table.insert(self.dragHandlers, { ent = slotEntity, ev = UITouchEndDragEvent, h = h3 })
+
+    local items = _SlimeGameLogic:GetRoomItems(room)
+    local slots = tray.Children:ToTable()
+    local filled = 0
+
+    -- 실제로 쓰는 슬롯 개수에 맞춰 가운데 정렬합니다. CSV 에 3개를 넣든 6개를 넣든
+    -- 트레이가 치우치지 않습니다.
+    local count = #items
+    if count > #slots then
+        count = #slots
     end
+    local step = _SlimeConfig.TraySlotStep
+    local startX = -((count - 1) * step) / 2
+
+    for i, slot in ipairs(slots) do
+        local item = items[i]
+        if item == nil then
+            slot.Enable = false
+        else
+            slot.Enable = true
+            filled = filled + 1
+            slot.UITransformComponent.anchoredPosition = Vector2(startX + (i - 1) * step, 0)
+            self.itemRuid[item.id] = item.ruid
+
+            local icon = slot:GetChildByName("Icon", false)
+            if icon ~= nil then
+                icon.SpriteGUIRendererComponent.ImageRUID = DataRef(item.ruid)
+            end
+            local label = slot:GetChildByName("Label", false)
+            if label ~= nil then
+                label.TextGUIRendererComponent.Text = item.name
+            end
+
+            self:WireSlot(slot, item.id)
+        end
+    end
+
+    if #items > #slots then
+        log_warning("[VRF] BuildTray " .. room .. ": CSV has " .. #items
+            .. " items but only " .. #slots .. " slots exist. Add slots in ui/SlimeHUD.ui.")
+    end
+    return filled
+end
+
+@ExecSpace("ClientOnly")
+method void WireSlot(Entity slot, string itemId)
+    -- 슬롯 하나에 드래그 3종 이벤트를 붙입니다. itemId 는 클로저로 잡아둡니다.
+    local h1 = slot:ConnectEvent(UITouchBeginDragEvent, function() self:OnDragBegin(itemId) end)
+    local h2 = slot:ConnectEvent(UITouchDragEvent, function(event) self:OnDragMove(event) end)
+    local h3 = slot:ConnectEvent(UITouchEndDragEvent, function() self:OnDragEnd() end)
+    table.insert(self.dragHandlers, { ent = slot, ev = UITouchBeginDragEvent, h = h1 })
+    table.insert(self.dragHandlers, { ent = slot, ev = UITouchDragEvent, h = h2 })
+    table.insert(self.dragHandlers, { ent = slot, ev = UITouchEndDragEvent, h = h3 })
 end
 
 @ExecSpace("ClientOnly")
 method void SelectRoom(string room)
-    -- Tray swap is local and instant. The background repaint goes through the server
-    -- because BackgroundComponent's fields are @Sync and a client write would not stick.
+    -- 트레이 전환은 로컬이라 즉시 반응합니다. 배경은 서버를 거칩니다
+    -- (BackgroundComponent 필드가 @Sync 라 클라에서 쓰면 안 먹습니다).
     self.currentRoom = room
     if isvalid(self.trayFood) then
         self.trayFood.Enable = (room == "food")
@@ -128,8 +155,8 @@ end
 
 @ExecSpace("ClientOnly")
 method void ToggleLights()
-    -- Flips the global lights state. The label follows the server in OnUpdate rather
-    -- than being set here, so it stays right even if the request is rejected or delayed.
+    -- 전역 불 상태를 뒤집습니다. 라벨은 여기서 바꾸지 않고 OnUpdate 가 서버를 따라가므로
+    -- 요청이 거부되거나 늦어도 표시가 틀어지지 않습니다.
     if _SlimeGameLogic == nil then
         return
     end
@@ -139,7 +166,7 @@ end
 
 @ExecSpace("ClientOnly")
 method void OnUpdate(number delta)
-    -- Keeps the light-switch label in sync with the authoritative lights state.
+    -- 불 스위치 라벨을 실제 상태에 맞춥니다.
     if _SlimeGameLogic == nil or not isvalid(self.lightLabel) then
         return
     end
@@ -152,10 +179,10 @@ end
 
 @ExecSpace("ClientOnly")
 method void OnDragBegin(string itemId)
-    -- Picks the item up: the ghost becomes the thing under the finger.
+    -- 집어 올리기: 고스트가 방금 집은 아이템이 됩니다.
     self.draggingItem = itemId
     self.dragMoved = false
-    local ruid = self.iconRuid[itemId]
+    local ruid = self.itemRuid[itemId]
     if isvalid(self.ghostImage) and ruid ~= nil then
         self.ghostImage.ImageRUID = DataRef(ruid)
     end
@@ -167,8 +194,8 @@ end
 
 @ExecSpace("ClientOnly")
 method void OnDragMove(UITouchDragEvent event)
-    -- Positions the ghost absolutely from the touch point rather than accumulating
-    -- deltas, so the icon cannot drift away from the finger over a long drag.
+    -- 델타를 누적하지 않고 터치 좌표로 절대 위치를 잡습니다.
+    -- 길게 끌어도 아이콘이 손가락에서 밀리지 않습니다.
     if self.draggingItem == "" then
         return
     end
@@ -180,15 +207,16 @@ end
 
 @ExecSpace("ClientOnly")
 method boolean IsOverSlime()
-    -- The pet is a WORLD entity while the ghost is UI, so the pet's world position has to
-    -- be projected into UI space before the two can be compared.
-    local slime = _EntityService:GetEntityByPath(self.slimePath)
+    -- 펫은 월드 엔티티, 고스트는 UI. 비교하려면 펫의 월드 좌표를 UI 로 투영해야 합니다.
+    local slime = _EntityService:GetEntityByPath(_SlimeConfig.SlimePath)
     if slime == nil or not isvalid(self.ghostTransform) then
         return false
     end
 
+    -- 스프라이트 pivot 이 바닥이라 몸통 중심은 Position 보다 위에 있습니다.
+    local centerOffsetY = 0.26 * _SlimeConfig.BaseScale
     local wp = slime.TransformComponent.WorldPosition
-    local screenPos = _UILogic:WorldToScreenPosition(Vector2(wp.x, wp.y + self.slimeCenterOffsetY))
+    local screenPos = _UILogic:WorldToScreenPosition(Vector2(wp.x, wp.y + centerOffsetY))
     local uiPos = _UILogic:ScreenToUIPosition(screenPos)
     local gp = self.ghostTransform.anchoredPosition
 
@@ -201,13 +229,13 @@ method boolean IsOverSlime()
         dy = -dy
     end
 
-    log("[VRF] dropTest dx=" .. dx .. " dy=" .. dy .. " slimeUI=" .. uiPos.x .. "," .. uiPos.y)
-    return dx <= self.dropHalfWidth and dy <= self.dropHalfHeight
+    log("[VRF] dropTest dx=" .. dx .. " dy=" .. dy)
+    return dx <= _SlimeConfig.DropHalfWidth and dy <= _SlimeConfig.DropHalfHeight
 end
 
 @ExecSpace("ClientOnly")
 method void OnDragEnd()
-    -- Drops the item: applies it only when it actually landed on the pet.
+    -- 내려놓기: 펫 위에 떨어졌을 때만 적용합니다.
     if self.draggingItem == "" then
         return
     end
@@ -231,7 +259,7 @@ end
 
 @ExecSpace("ClientOnly")
 method void OnEndPlay()
-    -- Releases every handler connected in OnBeginPlay / WireTray.
+    -- OnBeginPlay / BuildTray 에서 연결한 핸들러를 전부 해제합니다.
     for _, rec in ipairs(self.dragHandlers) do
         if isvalid(rec.ent) then
             rec.ent:DisconnectEvent(rec.ev, rec.h)
