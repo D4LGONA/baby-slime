@@ -39,9 +39,15 @@ script SlimeGameLogic extends Logic
 @Sync property integer LastCoins = 0
 @Sync property number LastSurvived = 0
 
--- 코인. 지금은 미니게임으로만 벌고, 쓰는 곳은 M2 상점입니다.
+-- 코인. 미니게임으로 벌고 상점에서 씁니다.
 @Sync property integer Coins = 0
 
+-- 보유 재고. MSW 에는 SyncTable 이 없고 table 은 동기화가 안 되므로
+-- 서버가 JSON 한 줄로 직렬화해 내려보냅니다. 클라는 **표시만** 하고,
+-- 쓸 때는 id 만 올려보냅니다 (수치 조작 경로를 안 엽니다).
+@Sync property string StockJson = "{}"
+
+property table stock = {}
 property number petCooldownLeft = 0
 property number vrfLogTimer = 0
 property table roomPalette = {}
@@ -62,6 +68,8 @@ method void OnBeginPlay()
     self.CurrentRoom = "food"
     self.petCooldownLeft = 0
     self.vrfLogTimer = 0
+    -- 시작 지급. 저장이 있으면 SlimeSave 가 이 위에 덮어씁니다.
+    self:GrantStartingItems()
 
     -- 방별 배경 그라데이션 (위 -> 아래). 불을 끄면 이 값에 야간 감광을 곱합니다.
     -- 방을 추가하려면 여기에 한 줄만 추가하면 됩니다.
@@ -74,6 +82,122 @@ method void OnBeginPlay()
 
     log("[VRF] SlimeGameLogic.OnBeginPlay items=" .. _DataService:GetRowCount(_SlimeConfig.ItemTableName)
         .. " startWeight=" .. self.Weight)
+end
+
+-- ===== 재고 =====
+-- 소모품(mode=drop)은 쓸 때마다 1 줄고, 도구(mode=scrub)는 안 닳습니다.
+-- 둘의 구분은 CSV 의 mode 열에서 **파생**합니다 -- 열을 새로 만들면 mode 와
+-- 어긋날 수 있고, 어긋났을 때 어느 쪽이 맞는지 알 수 없습니다.
+
+@ExecSpace("ServerOnly")
+method void PushStock()
+    -- 서버 테이블 -> 클라로. 바뀌었을 때만 부릅니다.
+    self.StockJson = _HttpService:JSONEncode(self.stock)
+end
+
+@ExecSpace("ServerOnly")
+method void GrantStartingItems()
+    -- 코인 0 + 재고 0 이면 아무것도 못 합니다. 첫 시작에만 들어갑니다.
+    self.stock = {}
+    for _, it in ipairs(self:GetAllItems()) do
+        if it.mode == "scrub" then
+            self.stock[it.id] = _SlimeConfig.ToolOwnedCount
+        end
+    end
+    self.stock[_SlimeConfig.StartFoodId] = _SlimeConfig.StartFoodCount
+    self.Coins = _SlimeConfig.StartCoins
+    self:PushStock()
+    log("[VRF] stock GRANTED start coins=" .. self.Coins
+        .. " " .. _SlimeConfig.StartFoodId .. "=" .. _SlimeConfig.StartFoodCount)
+end
+
+method integer GetStock(string itemId)
+    -- 서버/클라 공용. 클라는 동기화된 JSON 을 보고, 서버는 자기 테이블을 봅니다.
+    if self:IsServer() then
+        return self.stock[itemId] or 0
+    end
+    local t = _HttpService:JSONDecode(self.StockJson)
+    if t == nil then
+        return 0
+    end
+    return t[itemId] or 0
+end
+
+@ExecSpace("Server")
+method void RequestBuy(string itemId)
+    -- 상점 구매. 가격은 **서버가 CSV 에서 읽습니다** -- 클라는 id 만 보냅니다.
+    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    if ds == nil then
+        return
+    end
+    local row = ds:FindRow("id", itemId)
+    if row == nil then
+        log("[VRF] buy REJECTED unknown id=" .. itemId)
+        return
+    end
+
+    local price = tonumber(row:GetItem("price")) or 0
+    local isTool = (row:GetItem("mode") == "scrub")
+
+    if isTool and (self.stock[itemId] or 0) > 0 then
+        log("[VRF] buy REJECTED already own tool id=" .. itemId)
+        return
+    end
+    if price > self.Coins then
+        log("[VRF] buy REJECTED no coins id=" .. itemId
+            .. " price=" .. price .. " coins=" .. self.Coins)
+        return
+    end
+
+    self.Coins = self.Coins - price
+    if isTool then
+        self.stock[itemId] = _SlimeConfig.ToolOwnedCount
+    else
+        self.stock[itemId] = (self.stock[itemId] or 0) + _SlimeConfig.ShopBuyCount
+    end
+    self:PushStock()
+    self:React("pet")
+    log("[VRF] buy OK id=" .. itemId .. " price=" .. price
+        .. " coins=" .. self.Coins .. " have=" .. self.stock[itemId])
+end
+
+@ExecSpace("ServerOnly")
+method boolean ConsumeOne(string itemId, string mode)
+    -- 쓸 수 있으면 true. 소모품이면 재고를 1 줄입니다. 도구는 보유 여부만 봅니다.
+    local have = self.stock[itemId] or 0
+    if have <= 0 then
+        log("[VRF] use REJECTED out of stock id=" .. itemId)
+        return false
+    end
+    if mode == "scrub" then
+        return true
+    end
+    self.stock[itemId] = have - 1
+    self:PushStock()
+    return true
+end
+
+method table GetAllItems()
+    -- CSV 전체. 상점 목록과 시작 지급이 씁니다.
+    local result = {}
+    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    if ds == nil then
+        return result
+    end
+    for _, row in ipairs(ds:GetAllRow()) do
+        local mode = row:GetItem("mode")
+        if mode == "drop" or mode == "scrub" then
+            table.insert(result, {
+                id = row:GetItem("id"),
+                name = row:GetItem("name"),
+                ruid = row:GetItem("ruid"),
+                price = tonumber(row:GetItem("price")) or 0,
+                mode = mode,
+                room = row:GetItem("room"),
+            })
+        end
+    end
+    return result
 end
 
 method table GetRoomItems(string room)
@@ -271,6 +395,11 @@ method void RequestUseItem(string itemId)
         return
     end
 
+    -- 재고 검사 + 차감. 없으면 효과도 없습니다.
+    if not self:ConsumeOne(itemId, "drop") then
+        return
+    end
+
     local beforeF = self.Fullness
     local beforeH = self.Hygiene
     local beforeW = self.Weight
@@ -321,6 +450,11 @@ method void RequestScrub(string itemId, number seconds)
     local row = ds:FindRow("id", itemId)
     if row == nil or row:GetItem("mode") ~= "scrub" then
         log("[VRF] RequestScrub REJECTED id=" .. itemId)
+        return
+    end
+
+    -- 도구는 닳지 않지만 **가지고 있어야** 씁니다.
+    if (self.stock[itemId] or 0) <= 0 then
         return
     end
 

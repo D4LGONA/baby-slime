@@ -159,6 +159,19 @@ property string MiniGameSlimePath = "/maps/minigame/BabySlime"
 property string MiniGameBackgroundPath = "/maps/minigame/Background"
 
 
+-- ---------- 상점 / 재고 ----------
+-- 아무것도 못 하는 상태를 막는 시작 지급. 처음 시작할 때 한 번만 들어갑니다.
+-- 코인 0 + 재고 0 이면 사망이 없는 게임에서 사실상 사망입니다.
+property integer StartCoins = 60
+property string StartFoodId = "food_apple"
+property integer StartFoodCount = 3
+-- 상점에서 한 번 탭할 때 사는 개수
+property integer ShopBuyCount = 1
+-- 도구(mode=scrub)는 1회 구매로 영구 보유합니다. 문지를 때마다 닳으면 짜증만 납니다.
+-- 보유 표시용 내부 값 -- 화면에 숫자로 보여주지 않습니다.
+property integer ToolOwnedCount = 999
+
+
 -- ---------- 저장 / 오프라인 ----------
 -- 저장 칸 이름. 바꾸면 기존 저장을 못 찾습니다 (새 저장으로 시작).
 property string SaveStorageKey = "SlimePet"

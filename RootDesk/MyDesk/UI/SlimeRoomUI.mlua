@@ -24,6 +24,12 @@ property TextGUIRendererComponent lightLabel = "cb4c205d-f667-4a50-bf54-6fac2399
 -- 게임방. 패널 안쪽은 SlimeMiniGame 이 담당하고 여기서는 켜고 끄기만 합니다.
 property ButtonComponent tabGame = "840c6338-09ef-4cb4-8dd8-308a9c74ffc0"
 property Entity gamePanel = "eeb8dfcf-d6e1-4f96-8174-b362978a22e1"
+
+-- 상점. 트레이와 같은 슬롯 구조·같은 좌우 스크롤을 재사용하되,
+-- 여기서는 **끌기가 아니라 탭이 구매**입니다 (손가락 동작이 안 겹침).
+property ButtonComponent tabShop = "046fd617-8e45-4a77-9737-cec183927088"
+property Entity trayShop = "a2572a32-d86f-489a-9585-fb40c01a1516"
+property TextGUIRendererComponent shopCoinText = "2b21f558-d7ec-4a82-925a-3d731c0a8ea1"
 property SlimeMiniGame miniGame = "23ced45c-65fe-4fa8-9d62-289a742309a5"
 
 -- 미니게임 중에는 집 UI 를 통째로 가립니다 (전용 맵으로 넘어가 있으므로).
@@ -38,6 +44,13 @@ property SpriteGUIRendererComponent ghostImage = "ca3c9115-0bea-48ed-903f-7b4687
 -- CSV 에서 만들어지는 조회표 (하드코딩 아님)
 property table itemRuid = {}
 property table itemMode = {}
+property table itemName = {}
+property table itemPrice = {}
+-- 방별로 "슬롯 i 에 어느 아이템이 올라갔는가". 뱃지를 칠할 때 씁니다.
+property table roomItemIds = {}
+-- 마지막으로 화면에 반영한 재고/코인 (바뀔 때만 다시 칠하려고)
+property string shownStock = ""
+property integer shownCoins = -1
 property table dragHandlers = {}
 property string draggingItem = ""
 property boolean dragMoved = false
@@ -115,6 +128,10 @@ method void OnBeginPlay()
         local h = self.tabGame.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("game") end)
         table.insert(self.dragHandlers, { ent = self.tabGame.Entity, ev = ButtonClickEvent, h = h })
     end
+    if isvalid(self.tabShop) then
+        local h = self.tabShop.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("shop") end)
+        table.insert(self.dragHandlers, { ent = self.tabShop.Entity, ev = ButtonClickEvent, h = h })
+    end
     if isvalid(self.btnLight) then
         local h = self.btnLight.Entity:ConnectEvent(ButtonClickEvent, function() self:ToggleLights() end)
         table.insert(self.dragHandlers, { ent = self.btnLight.Entity, ev = ButtonClickEvent, h = h })
@@ -122,11 +139,139 @@ method void OnBeginPlay()
 
     local foodCount = self:BuildTray(self.trayFood, "food")
     local bathCount = self:BuildTray(self.trayBath, "bath")
+    local shopCount = self:BuildShopTray()
     self:SelectRoom("food")
+    self:RefreshStock()
 
     log("[VRF] SlimeRoomUI.OnBeginPlay food=" .. foodCount .. " bath=" .. bathCount
+        .. " shop=" .. shopCount
         .. " handlers=" .. #self.dragHandlers
         .. " ghost=" .. tostring(isvalid(self.dragGhost)))
+end
+
+@ExecSpace("ClientOnly")
+method integer BuildShopTray()
+    -- 상점은 CSV **전체**를 늘어놓습니다. 라벨에 "이름 가격"을 같이 적어
+    -- 130px 슬롯 안에서 가격까지 읽히게 합니다.
+    if not isvalid(self.trayShop) or _SlimeGameLogic == nil then
+        return 0
+    end
+
+    local items = _SlimeGameLogic:GetAllItems()
+    local slots = self.trayShop.Children:ToTable()
+    local count = #items
+    if count > #slots then
+        count = #slots
+    end
+    self.trayCount["shop"] = count
+    self.trayScroll["shop"] = 0
+    self.roomItemIds["shop"] = {}
+
+    for i, slot in ipairs(slots) do
+        local item = items[i]
+        if item == nil then
+            slot.Enable = false
+        else
+            slot.Enable = true
+            self.roomItemIds["shop"][i] = item.id
+            self.itemRuid[item.id] = item.ruid
+            self.itemMode[item.id] = item.mode
+            self.itemName[item.id] = item.name
+            self.itemPrice[item.id] = item.price
+
+            local icon = slot:GetChildByName("Icon", false)
+            if icon ~= nil then
+                icon.SpriteGUIRendererComponent.ImageRUID = DataRef(item.ruid)
+            end
+            self:WireSlot(slot, item.id)
+        end
+    end
+
+    self:LayoutTray("shop")
+
+    if #items > #slots then
+        log_warning("[VRF] BuildShopTray: CSV has " .. #items
+            .. " items but only " .. #slots .. " shop slots exist.")
+    end
+    return count
+end
+
+@ExecSpace("ClientOnly")
+method void RefreshStock()
+    -- 보유 개수를 화면에 반영합니다. 서버가 내려준 JSON 이 바뀔 때만 부릅니다.
+    if _SlimeGameLogic == nil then
+        return
+    end
+    self.shownStock = _SlimeGameLogic.StockJson
+    self.shownCoins = _SlimeGameLogic.Coins
+
+    self:PaintBadges(self.trayFood, "food", false)
+    self:PaintBadges(self.trayBath, "bath", false)
+    self:PaintBadges(self.trayShop, "shop", true)
+
+    if isvalid(self.shopCoinText) then
+        self.shopCoinText.Text = "코인  " .. _SlimeGameLogic.Coins
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void PaintBadges(Entity tray, string room, boolean isShop)
+    -- 슬롯마다 보유 개수를 적고, 없으면 흐리게 만듭니다.
+    -- 도구는 숫자를 안 보여줍니다 (안 닳으므로 "보유/미보유"만 의미가 있음).
+    if not isvalid(tray) then
+        return
+    end
+    local ids = self.roomItemIds[room]
+    if ids == nil then
+        return
+    end
+    for i, slot in ipairs(tray.Children:ToTable()) do
+        local itemId = ids[i]
+        if itemId ~= nil then
+            local have = _SlimeGameLogic:GetStock(itemId)
+            local isTool = (self.itemMode[itemId] == "scrub")
+
+            local badge = slot:GetChildByName("Badge", false)
+            if badge ~= nil then
+                local text = ""
+                if isTool then
+                    if have <= 0 then
+                        text = "잠김"
+                    end
+                else
+                    text = "x" .. have
+                end
+                badge.TextGUIRendererComponent.Text = text
+            end
+
+            -- 가진 게 없으면 흐리게. 상점에서는 살 수 있으니 흐리게 하지 않습니다.
+            local icon = slot:GetChildByName("Icon", false)
+            if icon ~= nil then
+                local a = 1
+                if have <= 0 and not isShop then
+                    a = 0.3
+                end
+                icon.SpriteGUIRendererComponent.Color = Color(1, 1, 1, a)
+            end
+
+            local label = slot:GetChildByName("Label", false)
+            if label ~= nil and isShop then
+                local nm = self.itemName[itemId] or ""
+                local pr = self.itemPrice[itemId] or 0
+                if isTool and have > 0 then
+                    label.TextGUIRendererComponent.Text = nm .. " 보유"
+                else
+                    label.TextGUIRendererComponent.Text = nm .. " " .. pr
+                end
+                -- 살 수 없으면 빨갛게
+                if pr > _SlimeGameLogic.Coins and not (isTool and have > 0) then
+                    label.TextGUIRendererComponent.FontColor = Color(1, 0.45, 0.45, 1)
+                else
+                    label.TextGUIRendererComponent.FontColor = Color(1, 1, 1, 1)
+                end
+            end
+        end
+    end
 end
 
 @ExecSpace("ClientOnly")
@@ -160,6 +305,7 @@ method integer BuildTray(Entity tray, string room)
     end
     self.trayCount[room] = count
     self.trayScroll[room] = 0
+    self.roomItemIds[room] = {}
 
     for i, slot in ipairs(slots) do
         local item = items[i]
@@ -170,8 +316,11 @@ method integer BuildTray(Entity tray, string room)
             -- 예전 자리(.ui 에 저장된 위치)가 한 번 보입니다.
             filled = filled + 1
             slot.Enable = true
+            self.roomItemIds[room][i] = item.id
             self.itemRuid[item.id] = item.ruid
             self.itemMode[item.id] = item.mode
+            self.itemName[item.id] = item.name
+            self.itemPrice[item.id] = item.price
 
             local icon = slot:GetChildByName("Icon", false)
             if icon ~= nil then
@@ -198,8 +347,13 @@ end
 @ExecSpace("ClientOnly")
 method Entity TrayOf(string room)
     -- 방 이름으로 트레이 엔티티를 고릅니다.
+    -- ⚠️ 방을 추가하면 **여기에도** 추가해야 합니다. 안 그러면 조용히 밥 트레이가
+    -- 돌아와서, 새 방의 슬롯이 전부 (0,0) 에 겹쳐 쌓입니다(에러 없음).
     if room == "bath" then
         return self.trayBath
+    end
+    if room == "shop" then
+        return self.trayShop
     end
     return self.trayFood
 end
@@ -274,6 +428,12 @@ method void SelectRoom(string room)
     if isvalid(self.trayBath) then
         self.trayBath.Enable = (room == "bath")
     end
+    if isvalid(self.trayShop) then
+        self.trayShop.Enable = (room == "shop")
+    end
+    if isvalid(self.shopCoinText) then
+        self.shopCoinText.Entity.Enable = (room == "shop")
+    end
     if isvalid(self.sleepPanel) then
         self.sleepPanel.Enable = (room == "sleep")
     end
@@ -337,6 +497,11 @@ method void OnUpdate(number delta)
         end
     end
 
+    -- 재고/코인이 바뀌었을 때만 다시 칠합니다 (매 프레임 칠하면 낭비).
+    if self.shownStock ~= _SlimeGameLogic.StockJson or self.shownCoins ~= _SlimeGameLogic.Coins then
+        self:RefreshStock()
+    end
+
     self:TickGhostFollow()
     self:TickScrub(delta)
 end
@@ -391,6 +556,15 @@ end
 method void BeginCarry(Vector2 p)
     -- 세로로 끌었다고 판정됐을 때만 실제로 집어 올립니다.
     local itemId = self.pressItem
+
+    -- 없는 건 못 집습니다. 집혔다가 서버에서 거절당하면 집은 줄 알았다가
+    -- 아무 일도 안 일어나서 더 헷갈립니다 -- 아예 안 들리게 합니다.
+    if _SlimeGameLogic ~= nil and _SlimeGameLogic:GetStock(itemId) <= 0 then
+        self.pressItem = ""
+        self.gesture = ""
+        log("[VRF] carry BLOCKED no stock id=" .. itemId)
+        return
+    end
     self.draggingItem = itemId
     self.dragMoved = true
     self.scrubAccum = 0
@@ -450,6 +624,13 @@ method void HandlePointer(Vector2 p)
         end
         local th = _SlimeConfig.TrayGestureThreshold
         if dx < th and dy < th then
+            return
+        end
+        -- 상점에서는 끌기가 전부 스크롤입니다. 사는 건 **탭**이라
+        -- 집어 올릴 일이 없습니다 (손가락 동작이 안 겹침).
+        if self.currentRoom == "shop" then
+            self.gesture = "scroll"
+            self.lastPointerX = p.x
             return
         end
         if dx > dy then
@@ -521,11 +702,19 @@ end
 method void OnReleaseSlot()
     -- 내려놓기: 펫 위에 떨어졌을 때만 적용합니다.
     local wasGesture = self.gesture
+    local wasPress = self.pressItem
     self.pressItem = ""
     self.pressSlot = nil
     self.gesture = ""
 
     if self.draggingItem == "" then
+        -- 상점에서 **움직이지 않고 떼면** 구매입니다.
+        if self.currentRoom == "shop" and wasGesture == "" and wasPress ~= "" then
+            if _SlimeGameLogic ~= nil then
+                _SlimeGameLogic:RequestBuy(wasPress)
+            end
+            return
+        end
         -- 스크롤만 했거나 그냥 탭한 경우 -- 아무 일도 없습니다.
         if wasGesture == "scroll" then
             log("[VRF] trayScroll end room=" .. self.currentRoom

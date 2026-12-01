@@ -64,6 +64,8 @@ method table BuildPayload()
     t["lights"] = g.LightsOff
     t["best"] = g.BestScore
     t["coins"] = g.Coins
+    -- 보유 재고. 서버 테이블을 그대로 넣습니다 (JSONEncode 가 중첩을 처리).
+    t["stock"] = g.stock
     t["at"] = DateTime.UtcNow.Elapsed
     return t
 end
@@ -130,6 +132,17 @@ method void LoadFor(string profileCode)
     g.LightsOff = t["lights"] or false
     g.BestScore = t["best"] or 0
     g.Coins = t["coins"] or 0
+    -- 재고를 되돌립니다. 저장 이전 버전에는 이 키가 없으므로, 없으면
+    -- 시작 지급을 한 번 해줍니다 (빈손으로 복귀해서 막히는 걸 막음).
+    local savedStock = t["stock"]
+    if savedStock == nil then
+        g:GrantStartingItems()
+        g.Coins = t["coins"] or 0
+        log("[VRF] save LOAD old payload (no stock) -> granted starting items")
+    else
+        g.stock = savedStock
+        g:PushStock()
+    end
     g:PaintBackground()
 
     -- 꺼놨던 시간 = 지금 - 마지막 저장 시각. DateTime.UtcNow.Elapsed 는 밀리초이고

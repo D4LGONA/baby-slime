@@ -15,7 +15,8 @@
 | 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 나이=전체배율 × 체중=가로배율 |
 | 펫 모델 | `.model` + 자식 `Foam` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품은 자식이라 부모 Scale 추종 |
 | HUD 게이지 | `@Component` | `MyDesk/UI/SlimeHUD.mlua` + `ui/SlimeHUD.ui` | 읽기 전용. Sliced 채움의 **폭**을 바꿔 표현 |
-| 방·트레이·드래그 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 4개(밥/샤워/잠/게임). 슬롯은 빈 껍데기 12칸 — CSV가 채움. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px) |
+| 방·트레이·드래그·상점 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 5개(밥/샤워/잠/게임/상점). 슬롯은 빈 껍데기(트레이 12칸·상점 18칸) — CSV가 채움. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px), **상점은 탭=구매**. ⚠️ 방을 추가하면 `TrayOf`에도 넣어야 함 — 빠지면 조용히 밥 트레이가 와서 슬롯이 전부 (0,0)에 겹침 |
+| 재고·구매 | `@Logic` (SlimeGameLogic 내) | `MyDesk/Game/SlimeGameLogic.mlua` | `@Sync string StockJson`(JSON 한 줄). `SyncTable`이 없어서 이렇게. 소모품/도구는 CSV `mode`에서 파생 |
 | 저장·오프라인 정산 | `@Logic` | `MyDesk/Game/SlimeSave.mlua` | `_DataStorageService`. 입장 시 로드 / 2분 자동저장 / 퇴장 시 블로킹. **첫 방문은 errorCode 0 + 값 nil 로도 옴** — 둘 다 막아야 저장이 영구히 꺼지지 않음 |
 | 미니게임 | `@Component` (UI) | `MyDesk/UI/SlimeMiniGame.mlua` | 목숨 3개·시간 무제한·코인. 낙하물은 UI 스프라이트 풀 10개, **끄지 않고 투명도로** 숨김 |
 | 플레이어 | `Global/DefaultPlayer.model` 값 override | — | 아바타·조작 비활성, 카메라 정중앙(`cameraScreen 0.5,0.5`) |
@@ -31,6 +32,16 @@
 | **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그
+
+### 2026-12-01 M2 Phase 1 — 상점·재고 (경제 루프를 닫음)
+
+- 공짜·무제한 → **코인으로 사서 쓰는** 구조. 미니게임이 주던 코인에 드디어 쓸 곳이 생김.
+- 재고는 `아이템 id → 개수`. **소모품/도구 구분은 CSV `mode` 열에서 파생** — 열을 새로 만들면 `mode`와 어긋날 수 있고 어긋나면 어느 쪽이 맞는지 알 수 없음. 도구(비누·물·빗)는 1회 구매 영구.
+- **MSW에 `SyncTable`이 없다.** `table`은 동기화 불가 → 서버가 JSON 문자열 한 줄(`StockJson`)로 내려보내고 클라는 표시만. 쓸 때는 id만 올려보냄(M1 규약 유지).
+- 상점은 트레이와 **같은 슬롯·같은 좌우 스크롤**을 재사용. 다만 **상점은 탭=구매, 트레이는 끌기=사용** — 손가락 동작이 안 겹치게 갈라둠.
+- 공식 패키지 안 씀: `shop-package`는 실제로 WorldShop(상품ID·기간·패스)이고 `PlayerDBManager`를 요구해 **저장 시스템이 둘이 됨**. `inventory-package`는 직업·장비까지 딸려옴.
+- 막힘 방지: 시작 지급(도구 3종 + 사과 3 + 코인 60) + 미니게임은 언제나 공짜.
+- ⚠️ **M1 Phase 5가 열린 채로 M2를 시작**했습니다(사용자 선택). `TimeScale`이 아직 **100**이라 상점 밸런스를 볼 때는 1로 내려야 감이 맞습니다.
 
 ### 2026-12-01 Phase 2 완료 — 몸 변화 + 반응
 
