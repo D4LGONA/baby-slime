@@ -167,6 +167,20 @@ property string StartFoodId = "food_apple"
 property integer StartFoodCount = 3
 -- 상점에서 한 번 탭할 때 사는 개수
 property integer ShopBuyCount = 1
+-- 구매 성공 / 실패 효과음. 귀로 확인하지 않은 리소스라 마음에 안 들면 바꾸세요.
+property string BuySoundRuid = "718526843e9841ccb649cb4b45583c0a"
+property string BuyFailSoundRuid = "c7956414a0054d2fb44a8b653429a7da"
+-- 구매 실패 시 코인 숫자가 빨갛게 머무는 시간(초)
+property number BuyFailFlashSeconds = 0.7
+
+-- ── 가격 밸런스 메모 (TimeScale = 1 기준) ─────────────────────────────
+--  미니게임 1판 수입 = 버틴 초 × CoinPerSecond + 받은 개수 × CoinPerCatch
+--    20초 버티고 10개 받으면  20 + 20 = 40 코인
+--  포만감은 시간당 8.33 씩 빠지므로 하루에 200 만큼 채워야 합니다.
+--  코인당 포만감 효율: 사과 0.67 < 호빵·바나나 0.83 < 생선 1.4 < 고기 1.5
+--    -> 싸게 배만 채우려면 사과, 한 번에 해결하려면 고기. 하루 약 3~5판.
+--  쿠키·주스·사탕은 포만감 효율이 일부러 나쁩니다 (기분·체력 담당).
+-- ──────────────────────────────────────────────────────────────────
 -- 도구(mode=scrub)는 1회 구매로 영구 보유합니다. 문지를 때마다 닳으면 짜증만 납니다.
 -- 보유 표시용 내부 값 -- 화면에 숫자로 보여주지 않습니다.
 property integer ToolOwnedCount = 999

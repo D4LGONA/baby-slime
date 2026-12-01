@@ -9,9 +9,9 @@ food_fish,food,생선,b75bd297a9fe40749ad6347a37f5ed6f,drop,good,45,32,0,5,0,5,0
 food_cookie,food,쿠키,6004739e269f49a385a53d08dee652bc,drop,good,30,10,0,10,0,4,0,0,간식 - 배는 안 차는데 기분이 오름
 food_juice,food,주스,85c4cfba742a47ee8105e0a26653ca9c,drop,good,25,8,0,6,8,1,0,0,마시는 것 - 체력과 기분 위주 거의 안 찜
 food_candy,food,사탕,c2c30a0ee6054a688983e481b729c1db,drop,good,35,5,0,15,0,5,0,0,기분 폭발 - 배는 거의 안 차고 잘 찜
-bath_soap,bath,비누,cd5214688056470eb9608de111f9e9e4,scrub,none,15,0,0,3,0,0,70,0,문지르는 동안 초당 거품 70 - 청결은 안 오름
-bath_water,bath,물,59aacc90e5354e9ba6bf45d5bee51942,scrub,none,10,0,2,6,0,0,0,80,문지르는 동안 초당 거품 80 헹굼 - 헹군 만큼 청결
-bath_brush,bath,빗질,b79a7cc39b084609bc94911ba062645a,scrub,none,20,0,6,14,0,0,0,0,문지르는 동안 초당 청결 6 기분 14 - 거품과 무관
+bath_soap,bath,비누,cd5214688056470eb9608de111f9e9e4,scrub,none,15,0,0,2,0,0,70,0,문지르는 동안 초당 거품 70 - 청결은 안 오름
+bath_water,bath,물,59aacc90e5354e9ba6bf45d5bee51942,scrub,none,10,0,2,3,0,0,0,80,문지르는 동안 초당 거품 80 헹굼 - 헹군 만큼 청결
+bath_brush,bath,빗질,b79a7cc39b084609bc94911ba062645a,scrub,none,20,0,5,6,0,0,0,0,문지르는 동안 초당 청결 5 기분 6 - 거품과 무관. 기분을 채우려면 17초쯤 계속 문질러야 함
 bad_rock,hazard,돌멩이,14f2ab9e2adc4388a10b21717cdaacf8,none,bad,0,0,0,0,0,0,0,0,미니게임 전용 - 먹으면 목숨 하나
 bad_bomb,hazard,폭탄,0d30bb22bc684715849dfdf06a9e87f9,none,bad,0,0,0,0,0,0,0,0,미니게임 전용 - 먹으면 목숨 하나
 bad_skull,hazard,해골,6c443cb8f12e45d28b8a7947b431db40,none,bad,0,0,0,0,0,0,0,0,미니게임 전용 - 먹으면 목숨 하나

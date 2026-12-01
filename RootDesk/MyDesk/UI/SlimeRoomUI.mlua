@@ -29,7 +29,12 @@ property Entity gamePanel = "eeb8dfcf-d6e1-4f96-8174-b362978a22e1"
 -- 여기서는 **끌기가 아니라 탭이 구매**입니다 (손가락 동작이 안 겹침).
 property ButtonComponent tabShop = "046fd617-8e45-4a77-9737-cec183927088"
 property Entity trayShop = "a2572a32-d86f-489a-9585-fb40c01a1516"
-property TextGUIRendererComponent shopCoinText = "2b21f558-d7ec-4a82-925a-3d731c0a8ea1"
+-- 코인은 **상시 표시**입니다. 상점에서만 보이면 "벌고 있다"는 감각이 안 생깁니다.
+property TextGUIRendererComponent coinText = "4f0f0015-1309-4c5d-9d97-64937e56276a"
+
+-- 구매 결과 피드백 (BuyTick 이 올라갈 때 한 번)
+property integer lastBuyTick = -1
+property number buyFlashLeft = 0
 property SlimeMiniGame miniGame = "23ced45c-65fe-4fa8-9d62-289a742309a5"
 
 -- 미니게임 중에는 집 UI 를 통째로 가립니다 (전용 맵으로 넘어가 있으므로).
@@ -209,8 +214,42 @@ method void RefreshStock()
     self:PaintBadges(self.trayBath, "bath", false)
     self:PaintBadges(self.trayShop, "shop", true)
 
-    if isvalid(self.shopCoinText) then
-        self.shopCoinText.Text = "코인  " .. _SlimeGameLogic.Coins
+    if isvalid(self.coinText) then
+        self.coinText.Text = "코인  " .. _SlimeGameLogic.Coins
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void TickBuyFeedback(number delta)
+    -- 구매 결과를 한 번만 알려줍니다. 서버의 BuyTick 이 올라갈 때가 그 순간입니다.
+    if _SlimeGameLogic == nil then
+        return
+    end
+
+    if self.lastBuyTick ~= _SlimeGameLogic.BuyTick then
+        local first = (self.lastBuyTick < 0)
+        self.lastBuyTick = _SlimeGameLogic.BuyTick
+        -- 접속 직후 첫 동기화는 "방금 산 것"이 아니므로 소리를 내지 않습니다.
+        if not first then
+            if _SlimeGameLogic.BuyResult == "ok" then
+                _SoundService:PlaySound(_SlimeConfig.BuySoundRuid, 0.8)
+            else
+                _SoundService:PlaySound(_SlimeConfig.BuyFailSoundRuid, 0.8)
+                self.buyFlashLeft = _SlimeConfig.BuyFailFlashSeconds
+            end
+        end
+    end
+
+    -- 실패했을 때 코인 숫자가 잠깐 빨개집니다. 왜 안 사졌는지 알려주는 유일한 단서입니다.
+    if isvalid(self.coinText) then
+        if self.buyFlashLeft > 0 then
+            self.buyFlashLeft = self.buyFlashLeft - delta
+            self.coinText.FontColor = Color(1, 0.4, 0.4, 1)
+            if self.buyFlashLeft <= 0 then
+                self.buyFlashLeft = 0
+                self.coinText.FontColor = Color(1, 0.82, 0.29, 1)
+            end
+        end
     end
 end
 
@@ -431,9 +470,6 @@ method void SelectRoom(string room)
     if isvalid(self.trayShop) then
         self.trayShop.Enable = (room == "shop")
     end
-    if isvalid(self.shopCoinText) then
-        self.shopCoinText.Entity.Enable = (room == "shop")
-    end
     if isvalid(self.sleepPanel) then
         self.sleepPanel.Enable = (room == "sleep")
     end
@@ -472,6 +508,10 @@ method void OnUpdate(number delta)
         if isvalid(self.roomTabs) then
             self.roomTabs.Enable = not self.lastInGame
         end
+        if isvalid(self.coinText) then
+            -- 미니게임 중에는 집 UI 를 다 가립니다. 결과 화면에서 다시 보여줍니다.
+            self.coinText.Entity.Enable = not self.lastInGame
+        end
         if self.lastInGame then
             if isvalid(self.trayFood) then
                 self.trayFood.Enable = false
@@ -502,6 +542,7 @@ method void OnUpdate(number delta)
         self:RefreshStock()
     end
 
+    self:TickBuyFeedback(delta)
     self:TickGhostFollow()
     self:TickScrub(delta)
 end

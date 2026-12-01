@@ -47,6 +47,11 @@ script SlimeGameLogic extends Logic
 -- 쓸 때는 id 만 올려보냅니다 (수치 조작 경로를 안 엽니다).
 @Sync property string StockJson = "{}"
 
+-- 구매 결과 알림 채널. ReactionTick 과 같은 방식 -- 단조 증가하는 tick 하나로
+-- 클라가 "방금 구매를 시도했고 결과가 이렇다"를 감지합니다.
+@Sync property integer BuyTick = 0
+@Sync property string BuyResult = ""
+
 property table stock = {}
 property number petCooldownLeft = 0
 property number vrfLogTimer = 0
@@ -140,10 +145,12 @@ method void RequestBuy(string itemId)
     local isTool = (row:GetItem("mode") == "scrub")
 
     if isTool and (self.stock[itemId] or 0) > 0 then
+        self:AnnounceBuy("owned")
         log("[VRF] buy REJECTED already own tool id=" .. itemId)
         return
     end
     if price > self.Coins then
+        self:AnnounceBuy("coins")
         log("[VRF] buy REJECTED no coins id=" .. itemId
             .. " price=" .. price .. " coins=" .. self.Coins)
         return
@@ -157,8 +164,17 @@ method void RequestBuy(string itemId)
     end
     self:PushStock()
     self:React("pet")
+    self:AnnounceBuy("ok")
     log("[VRF] buy OK id=" .. itemId .. " price=" .. price
         .. " coins=" .. self.Coins .. " have=" .. self.stock[itemId])
+end
+
+@ExecSpace("ServerOnly")
+method void AnnounceBuy(string result)
+    -- 구매 결과를 클라에 한 번 알립니다. 값이 같아도 tick 이 올라가므로
+    -- "코인 부족"을 연속으로 눌러도 매번 피드백이 나갑니다.
+    self.BuyResult = result
+    self.BuyTick = self.BuyTick + 1
 end
 
 @ExecSpace("ServerOnly")
