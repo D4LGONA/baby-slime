@@ -103,6 +103,30 @@ method void ApplyTint()
 end
 
 @ExecSpace("ServerOnly")
+method void ApplyFoam()
+    -- 몸에 묻은 거품. 슬라임의 자식 엔티티라 부모 Scale 을 그대로 따라가므로
+    -- 다 자란 슬라임에는 거품도 크게 덮입니다.
+    local foam = self.Entity:GetChildByName("Foam", false)
+    if foam == nil then
+        return
+    end
+
+    local soapy = _SlimeGameLogic.Soapy
+    if soapy <= 1 then
+        foam.Enable = false
+        return
+    end
+
+    foam.Enable = true
+    local renderer = foam.SpriteRendererComponent
+    if renderer ~= nil then
+        -- 거품이 쌓일수록 진해집니다.
+        local a = (soapy / 100) * _SlimeConfig.FoamMaxAlpha
+        renderer.Color = Color(1, 1, 1, a)
+    end
+end
+
+@ExecSpace("ServerOnly")
 method void ApplyReaction(number delta)
     -- 찌르거나 뭘 줄 때마다 짧게 점프. ReactionTick 은 증가만 하므로
     -- 비교만으로 모든 반응을 놓치지 않고 잡을 수 있습니다 (타임스탬프 불필요).
@@ -135,6 +159,7 @@ method void OnUpdate(number delta)
 
     self:ApplyScale()
     self:ApplyTint()
+    self:ApplyFoam()
     self:ApplyReaction(delta)
 
     self.vrfLogTimer = self.vrfLogTimer + delta

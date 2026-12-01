@@ -1235,6 +1235,74 @@
             "replaced_model_id": null
           }
         }
+      },
+      {
+        "id": "9b38db10-8063-4d9d-90ef-d9bbd4e25728",
+        "path": "/maps/slimeroom/BabySlime/Foam",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "jsonString": {
+          "name": "Foam",
+          "path": "/maps/slimeroom/BabySlime/Foam",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 6,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": "foam",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "$type": "MOD.Core.MODVector3, MOD.Core",
+                "x": -0.3,
+                "y": 0.02,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "$type": "MOD.Core.MODVector3, MOD.Core",
+                "x": 1.9,
+                "y": 1.5,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "SpriteRUID": "cd5214688056470eb9608de111f9e9e4",
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DrawMode": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "PlayRate": 1.0,
+              "OrderInLayer": 11,
+              "StartFrameIndex": 0,
+              "EndFrameIndex": 2147483647,
+              "Enable": true,
+              "SortingLayer": "MapLayer0"
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "babyslime",
+            "sub_entity_id": "foam",
+            "root_entity_id": "ea691fcf-5b4a-481c-8738-499f53f430da",
+            "replaced_model_id": null
+          }
+        }
       }
     ]
   }

@@ -17,6 +17,9 @@ script SlimeGameLogic extends Logic
 @Sync property number Weight = 30
 @Sync property number AgeHours = 0
 
+-- 몸에 묻은 거품(0~100). 비누로 묻히고 물로 헹굽니다. 헹군 만큼만 청결이 오릅니다.
+@Sync property number Soapy = 0
+
 -- 불은 전역 상태입니다. 끄고 다른 방에 가도 계속 잡니다.
 @Sync property boolean LightsOff = false
 @Sync property string CurrentRoom = "food"
@@ -38,6 +41,7 @@ method void OnBeginPlay()
     self.Energy = 100
     self.Weight = _SlimeConfig.StartWeight
     self.AgeHours = 0
+    self.Soapy = 0
     self.ReactionTick = 0
     self.ReactionKind = ""
     self.LightsOff = false
@@ -130,6 +134,11 @@ method void OnUpdate(number delta)
     self.AgeHours = self.AgeHours + hours
     self.Weight = self:ClampMeter(self.Weight - _SlimeConfig.BasalWeightLossPerHour * hours)
 
+    -- 안 헹군 거품은 말라서 사라집니다. 비누칠해놓고 방치하면 헹굴 기회를 놓치는 셈.
+    if self.Soapy > 0 then
+        self.Soapy = self:ClampMeter(self.Soapy - _SlimeConfig.SoapDryPerHour * hours)
+    end
+
     if self.petCooldownLeft > 0 then
         self.petCooldownLeft = self.petCooldownLeft - delta
     end
@@ -211,6 +220,7 @@ method void RequestUseItem(string itemId)
     local beforeF = self.Fullness
     local beforeH = self.Hygiene
     local beforeW = self.Weight
+    local beforeS = self.Soapy
 
     self.Fullness = self:ClampMeter(self.Fullness + (tonumber(row:GetItem("fullness")) or 0))
     self.Hygiene = self:ClampMeter(self.Hygiene + (tonumber(row:GetItem("hygiene")) or 0))
@@ -218,11 +228,31 @@ method void RequestUseItem(string itemId)
     self.Energy = self:ClampMeter(self.Energy + (tonumber(row:GetItem("energy")) or 0))
     self.Weight = self:ClampMeter(self.Weight + (tonumber(row:GetItem("weight")) or 0))
 
+    -- 거품 묻히기. 비누는 청결을 직접 올리지 않고 거품만 쌓습니다.
+    local soap = tonumber(row:GetItem("soap")) or 0
+    if soap > 0 then
+        self.Soapy = self:ClampMeter(self.Soapy + soap)
+    end
+
+    -- 헹구기. 실제로 씻겨나간 거품만큼만 청결이 오릅니다 --
+    -- 거품 없이 물만 끼얹으면 거의 효과가 없습니다.
+    local rinse = tonumber(row:GetItem("rinse")) or 0
+    local washed = 0
+    if rinse > 0 and self.Soapy > 0 then
+        washed = rinse
+        if washed > self.Soapy then
+            washed = self.Soapy
+        end
+        self.Soapy = self:ClampMeter(self.Soapy - washed)
+        self.Hygiene = self:ClampMeter(self.Hygiene + washed * _SlimeConfig.SoapToHygieneRatio)
+    end
+
     self:React(row:GetItem("room"))
 
     log("[VRF] RequestUseItem ok id=" .. itemId .. " (" .. row:GetItem("name") .. ")"
         .. " full " .. beforeF .. " -> " .. self.Fullness
         .. " hyg " .. beforeH .. " -> " .. self.Hygiene
+        .. " soapy " .. beforeS .. " -> " .. self.Soapy .. " washed=" .. washed
         .. " weight " .. beforeW .. " -> " .. self.Weight)
 end
 

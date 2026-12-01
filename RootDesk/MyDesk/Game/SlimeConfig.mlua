@@ -14,7 +14,7 @@ script SlimeConfig extends Logic
 -- 1 = 실시간. 테스트할 때 올리세요.
 --   60   -> 1분이 1시간 (미터가 눈에 띄게 줄어듦)
 --   3600 -> 1초가 1시간 (하루가 24초, 성장까지 금방 확인)
-property number TimeScale = 1
+property number TimeScale = 100
 
 
 -- ---------- 미터 하락 (시간당) ----------
@@ -32,6 +32,16 @@ property number MoodPenaltyPerHourPerLowMeter = 6.0
 -- ---------- 잠 (불 끄기) ----------
 -- 불을 끄면 체력이 깎이는 대신 이만큼 회복됩니다. 배고픔/청결은 계속 떨어집니다.
 property number SleepEnergyPerHour = 14
+
+
+-- ---------- 목욕 (거품 -> 헹굼) ----------
+-- 비누는 거품만 묻히고 청결은 안 올립니다. 물로 헹궈야 깨끗해집니다.
+-- 헹군 거품 1당 청결이 이만큼 오릅니다. (거품 60을 다 헹구면 청결 +48)
+property number SoapToHygieneRatio = 0.8
+-- 안 헹구고 두면 시간당 이만큼 말라서 사라집니다 (헹굴 기회를 놓치면 손해)
+property number SoapDryPerHour = 20
+-- 거품이 가장 많을 때의 불투명도
+property number FoamMaxAlpha = 0.85
 
 
 -- ---------- 체중 ----------
@@ -88,6 +98,8 @@ property number DropHalfHeight = 170
 -- ---------- 리소스 ----------
 property string ItemTableName = "ItemTable"
 property string SlimeStandClip = "50faf654ee5d479cb2958edce9feaef0"
+-- 몸에 덮이는 거품. 슬라임의 자식 엔티티 "Foam" 이 이 그림을 씁니다.
+property string FoamRuid = "cd5214688056470eb9608de111f9e9e4"
 property string SlimeJumpClip = "8b89d86b1a9c4c4288650614c6f30e67"
 property string PetSoundRuid = "c6165c16aedb4b90bba6685556ef6290"
 property string CareSoundRuid = "b31ec46193ab4a18a1616902969154b8"
