@@ -1,0 +1,38 @@
+# 아기 슬라임 키우기 — As-built 기록
+
+> 이 월드에 실제로 구현된 것의 현재 지도. 마일스톤을 넘어 유지됩니다.
+> **AI/인수인계용 참조이지 기획 문서가 아닙니다.** ⚠️confirm = 사용자 확인이 필요한 추정.
+
+## 현재 상태 (시스템별)
+
+| 시스템 | 구현 형태 | 위치 | 메모 / 함정 |
+|---|---|---|---|
+| 맵 | RectTile(`1`), 타일 레이어는 `visible=false`로 숨김 | `map/slimeroom.map` | 검증된 RectTile 템플릿에서 생성. 기존 `map01`(MapleTile)은 미사용 — Phase 5에서 삭제/유지 확인 |
+| 펫 상태 (서버 권위) | `@Logic` | `MyDesk/Game/SlimeGameLogic.mlua` | 미터 4종·체중·나이·거품·불·방. 전부 `@Sync` |
+| 튜닝 값 | `@Logic` | `MyDesk/Game/SlimeConfig.mlua` | **모든 숫자가 여기 한 곳**. `TimeScale`이 테스트 가속 (현재 **100**, 출시 전 1로) |
+| 아이템 데이터 | UserDataSet | `MyDesk/Data/ItemTable.csv` + `.userdataset` | `mode` 열이 `drop`(1회) / `scrub`(초당) 결정. 줄 추가 = 아이템 추가 |
+| 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 나이=전체배율 × 체중=가로배율 |
+| 펫 모델 | `.model` + 자식 `Foam` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품은 자식이라 부모 Scale 추종 |
+| HUD 게이지 | `@Component` | `MyDesk/UI/SlimeHUD.mlua` + `ui/SlimeHUD.ui` | 읽기 전용. Sliced 채움의 **폭**을 바꿔 표현 |
+| 방·트레이·드래그 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 3개(밥/샤워/잠). 트레이 슬롯은 빈 껍데기 — CSV가 채움 |
+| 플레이어 | `Global/DefaultPlayer.model` 값 override | — | 아바타·조작 비활성, 카메라 정중앙(`cameraScreen 0.5,0.5`) |
+
+## 상시 이슈 & 인수인계 규칙 *(제자리 갱신 — 새로 덧붙이지 말 것)*
+
+| 이슈 / 규칙 | 대응 | 횟수 | 처음 → 마지막 |
+|---|---|:-:|---|
+| 모델에 컴포넌트·자식을 추가해도 **맵 인스턴스는 옛 목록을 미러링** | `MapBuilder.placeModel`로 재배치. 부분 미러링은 런타임에 **조용히 누락**(에러 없음) | 2 | 12-01 → 12-01 |
+| Maker 스크립트 에디터 편집이 **디스크에 반영 안 됨** (AI가 같은 파일을 쓰거나 Refresh가 끼면) | `SlimeConfig`의 `OnBeginPlay` 로그로 실제 값 확인. 안 맞으면 파일에 직접 기록 | 1 | 12-01 |
+| `maker_mouse_input`은 `ButtonComponent` 클릭·`UITouchReceive` 드래그 **둘 다 전달됨** | UI 입력은 AI가 직접 검증 가능 (도구 설명의 제한 문구보다 실제가 넓음) | 1 | 12-01 |
+
+## 로그
+
+### 2026-12-01 Phase 2 완료 — 몸 변화 + 반응
+
+- 나이 → 전체 Scale(72h에 3.0→4.8), 체중 → 가로 Scale 4구간(0.85~1.35). 둘을 곱해 적용 — 같은 나이라도 통통/홀쭉이 달라 보이는 게 이 게임의 핵심 훅.
+- 슬라임 터치 반응: 월드 엔티티라 `TouchReceiveComponent`+`TouchEvent`. 찌르면 점프+소리+기분(1.5초 쿨다운).
+- 상태 틴트(더러움/배고픔), 불 끄면 펫도 어두워짐.
+- Kinematicbody 그림자는 Scale을 안 따라가 `SlimeView`가 비례 보정.
+- 잠방 불 끄기 = 수면. `LightsOff`는 **전역 상태**라 다른 방에 가도 유지 → Phase 3 오프라인 정산이 그대로 읽을 수 있음.
+- 턴 중 사용자 요청으로 두 번 구조 변경: ① 데이터/튜닝을 CSV + `SlimeConfig`로 분리(상시 규약, GDD §7) ② 욕실을 1회 드롭 → **문지르기(scrub)** 로 교체.
+- ⚠️ **Phase 1은 아직 `⏳ 사용자 테스트 대기`**: 모바일 실기기 가독성·터치감 1건이 `🟡`. Phase 3 이후 몰아서 확인하기로 사용자와 합의됨.
