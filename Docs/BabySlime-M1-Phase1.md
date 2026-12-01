@@ -31,7 +31,7 @@
 - ✅ **T1** 작업 맵의 `TileMapMode` 확인 — `map01` = `0` MapleTile (기획과 불일치 확인)
 - ✅ **T2** RectTile 템플릿으로 `map/slimeroom.map` 신규 생성  *(계획 수정 — GDD §9 참조)*
 - ✅ **T3** 활성 맵을 `slimeroom`으로 전환
-- 🟡 **T4** 슬라임 스프라이트 RUID 확보 — `mob/0210100.img` 팩의 `stand` 애니클립 `50faf654ee5d479cb2958edce9feaef0`  ⚠️ **needs user test**: 생김새가 마음에 드는지 (취향 미수집 — AI가 판단 불가)
+- ✅ **T4** 슬라임 스프라이트 RUID 확보 — `mob/0210100.img` 팩의 `stand` 애니클립 `50faf654ee5d479cb2958edce9feaef0`. **2026-12-01 사용자 확인: 현재 외형 그대로 확정**
 - ✅ **T5** `BabySlime.model` 작성 — `model://babyslime`, 3컴포넌트, validate 0건
 - ✅ **T6** 슬라임을 맵 중앙에 배치 — `/maps/slimeroom/BabySlime`, Position `(0, -0.8, 0)`, Scale `(3,3,1)`. 플레이 화면에서 실제 렌더 확인
 - ✅ **T7** 플레이어 아바타 숨김 + 조작 비활성 — 화면에 아바타 없음, `[LEA-3004]` 0건

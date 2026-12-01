@@ -1151,7 +1151,7 @@
       {
         "id": "ea691fcf-5b4a-481c-8738-499f53f430da",
         "path": "/maps/slimeroom/BabySlime",
-        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.KinematicbodyComponent",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.KinematicbodyComponent,MOD.Core.TouchReceiveComponent,script.SlimeView",
         "jsonString": {
           "name": "BabySlime",
           "path": "/maps/slimeroom/BabySlime",
@@ -1214,6 +1214,15 @@
                 "x": 0.0,
                 "y": 0.0
               },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TouchReceiveComponent",
+              "Enable": true,
+              "AutoFitToSize": true
+            },
+            {
+              "@type": "script.SlimeView",
               "Enable": true
             }
           ],
