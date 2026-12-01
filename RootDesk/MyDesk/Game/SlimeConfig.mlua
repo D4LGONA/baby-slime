@@ -32,6 +32,10 @@ property number MoodPenaltyPerHourPerLowMeter = 6.0
 -- ---------- 잠 (불 끄기) ----------
 -- 불을 끄면 체력이 깎이는 대신 이만큼 회복됩니다. 배고픔/청결은 계속 떨어집니다.
 property number SleepEnergyPerHour = 14
+-- 잘 때 몸이 퍼지는 비율. 가로로 조금 퍼지고 세로로 낮아져서 "누운" 느낌이 납니다.
+-- 1, 1 로 두면 모양은 그대로이고 애니메이션만 멈춥니다.
+property number SleepSquashX = 1.10
+property number SleepSquashY = 0.84
 
 
 -- ---------- 문지르기 (scrub 모드 아이템) ----------

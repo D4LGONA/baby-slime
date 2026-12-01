@@ -3,6 +3,12 @@ food_apple,food,사과,263b7db3067545a7acf7bbe5c3b61a4c,drop,good,10,15,0,2,0,1,
 food_bun,food,호빵,15baa6d07f77442ab47a1526b26b5cd6,drop,good,25,30,0,4,0,3,0,0,한 번 주면 끝 - 균형 잡힌 한 끼
 food_cake,food,케이크,becb96b1defc4053aac42f9432c6c48f,drop,good,40,20,0,12,0,6,0,0,한 번 주면 끝 - 기분 최고 대신 살
 food_meat,food,고기,07c1f08dfcb04c518161cdb3f0f55cb9,drop,good,60,40,0,6,0,8,0,0,한 번 주면 끝 - 포만감 최고 제일 살찜
+food_banana,food,바나나,30bf081373214a35993e79222e88650e,drop,good,15,18,0,3,0,2,0,0,가벼운 간식 - 사과보다 조금 든든
+food_milk,food,우유,289c7bdcbdc8484ab7bad688b2519ca7,drop,good,20,12,0,2,10,2,0,0,마시는 것 - 체력도 조금 채워줌
+food_fish,food,생선,b75bd297a9fe40749ad6347a37f5ed6f,drop,good,45,32,0,5,0,5,0,0,든든한 한 끼 - 고기보다 덜 찜
+food_cookie,food,쿠키,6004739e269f49a385a53d08dee652bc,drop,good,30,10,0,10,0,4,0,0,간식 - 배는 안 차는데 기분이 오름
+food_juice,food,주스,85c4cfba742a47ee8105e0a26653ca9c,drop,good,25,8,0,6,8,1,0,0,마시는 것 - 체력과 기분 위주 거의 안 찜
+food_candy,food,사탕,c2c30a0ee6054a688983e481b729c1db,drop,good,35,5,0,15,0,5,0,0,기분 폭발 - 배는 거의 안 차고 잘 찜
 bath_soap,bath,비누,cd5214688056470eb9608de111f9e9e4,scrub,none,15,0,0,3,0,0,70,0,문지르는 동안 초당 거품 70 - 청결은 안 오름
 bath_water,bath,물,59aacc90e5354e9ba6bf45d5bee51942,scrub,none,10,0,2,6,0,0,0,80,문지르는 동안 초당 거품 80 헹굼 - 헹군 만큼 청결
 bath_brush,bath,빗질,b79a7cc39b084609bc94911ba062645a,scrub,none,20,0,6,14,0,0,0,0,문지르는 동안 초당 청결 6 기분 14 - 거품과 무관

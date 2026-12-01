@@ -358,10 +358,19 @@ end
 
 @ExecSpace("Server")
 method void RequestSetRoom(string room)
-    -- 방 전환. 불은 전역이라 방을 옮겨도 유지됩니다.
+    -- 방 전환. 잠방을 떠나면 불은 자동으로 켜집니다 -- 불을 끈 채로 밥방에
+    -- 가면 화면만 깜깜하고 왜 어두운지 알 수 없습니다. 잠은 잠방에서만.
+    local wokeUp = false
+    if room ~= "sleep" and self.LightsOff then
+        self.LightsOff = false
+        wokeUp = true
+    end
+
     self.CurrentRoom = room
     self:PaintBackground()
-    log("[VRF] RequestSetRoom ok room=" .. room .. " lightsOff=" .. tostring(self.LightsOff))
+    log("[VRF] RequestSetRoom ok room=" .. room
+        .. " lightsOff=" .. tostring(self.LightsOff)
+        .. " wokeUp=" .. tostring(wokeUp))
 end
 
 @ExecSpace("Server")

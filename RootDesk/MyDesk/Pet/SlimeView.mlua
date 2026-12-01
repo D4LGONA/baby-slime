@@ -17,8 +17,9 @@ property number vrfLogTimer = 0
 -- 필드라서, 값이 그대로인데 매 프레임 다시 쓰면 1초에 수백 개의 동기화 패킷이
 -- 나갑니다. 그러면 정작 중요한 위치 갱신이 뒤로 밀려 한 프레임씩 이전 값이
 -- 비쳐 보입니다(깜빡임). 그래서 바뀔 때만 씁니다.
-property number lastSizeScale = -1
-property number lastWidth = -1
+property number lastScaleX = -1
+property number lastScaleY = -1
+property number lastPlayRate = -1
 property number lastTintR = -1
 property number lastTintG = -1
 property number lastTintB = -1
@@ -73,23 +74,55 @@ method void ApplyScale()
     local sizeScale = _SlimeConfig.BaseScale * (1 + age * _SlimeConfig.GrowthFactor)
     local width = self:WeightWidthFactor(_SlimeGameLogic.Weight)
 
+    -- 자는 동안에는 가로로 퍼지고 세로로 낮아집니다. 누워 있는 느낌.
+    local squashX = 1
+    local squashY = 1
+    if _SlimeGameLogic.LightsOff then
+        squashX = _SlimeConfig.SleepSquashX
+        squashY = _SlimeConfig.SleepSquashY
+    end
+
     -- 나이는 매 프레임 조금씩 늘어서 Scale 도 매 프레임 "다른 값"이 됩니다.
     -- 0.01 단위로 끊어서, 눈에 보일 만큼 자랐을 때만 한 번 씁니다.
     sizeScale = math.floor(sizeScale * 100 + 0.5) / 100
-    if sizeScale == self.lastSizeScale and width == self.lastWidth then
+
+    -- 최종 값으로 비교합니다. 중간 값(나이/체중/잠)으로 비교하면 서로 상쇄돼서
+    -- 바뀐 걸 놓치는 조합이 생깁니다.
+    local scaleX = sizeScale * width * squashX
+    local scaleY = sizeScale * squashY
+    if scaleX == self.lastScaleX and scaleY == self.lastScaleY then
         return
     end
-    self.lastSizeScale = sizeScale
-    self.lastWidth = width
+    self.lastScaleX = scaleX
+    self.lastScaleY = scaleY
 
-    self.Entity.TransformComponent.Scale = Vector3(sizeScale * width, sizeScale, 1)
+    self.Entity.TransformComponent.Scale = Vector3(scaleX, scaleY, 1)
 
     -- Kinematicbody 그림자는 타일 단위라 Scale 을 안 따라갑니다. 그냥 두면
     -- 다 자란 펫이 아기 그림자 위에 떠 있게 됩니다.
     local body = self.Entity.KinematicbodyComponent
     if body ~= nil then
         local k = sizeScale / _SlimeConfig.BaseScale
-        body.ShadowSize = Vector2(0.7 * k * width, 0.3 * k)
+        body.ShadowSize = Vector2(0.7 * k * width * squashX, 0.3 * k)
+    end
+end
+
+@ExecSpace("ServerOnly")
+method void ApplySleepAnimation()
+    -- 자는 동안에는 애니메이션을 멈춥니다 (자는 전용 클립이 없어서).
+    -- 다만 찌르면 반응은 보여야 하니, 반응 중에는 다시 돌립니다.
+    local renderer = self.Entity.SpriteRendererComponent
+    if renderer == nil then
+        return
+    end
+
+    local rate = 1
+    if _SlimeGameLogic.LightsOff and self.reactionLeft <= 0 then
+        rate = 0
+    end
+    if rate ~= self.lastPlayRate then
+        self.lastPlayRate = rate
+        renderer.PlayRate = rate
     end
 end
 
@@ -239,6 +272,7 @@ method void OnUpdate(number delta)
     self:ApplyTint()
     self:ApplyFoam()
     self:ApplyReaction(delta)
+    self:ApplySleepAnimation()
     self:ApplyMiniGameMove(delta)
 
     self.vrfLogTimer = self.vrfLogTimer + delta
