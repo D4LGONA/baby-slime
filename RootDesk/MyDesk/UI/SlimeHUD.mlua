@@ -7,16 +7,16 @@ script SlimeHUD extends Component
 -- server, and a script-level annotation does NOT propagate to lifecycle callbacks.
 
 -- Gauge fills. Bound to the Fill entity under each row's Bar; width carries the ratio.
-property UITransformComponent fillFullness = "befc8532-3303-4efd-9716-910cc29a8dc9"
-property UITransformComponent fillHygiene = "dab0520a-3a93-43ad-a4f5-c37d4df800bd"
-property UITransformComponent fillMood = "71f619f8-f513-42ac-adaa-873353e0e59b"
-property UITransformComponent fillEnergy = "2273a460-1d07-4c1d-8366-012d31a4ee1d"
+property UITransformComponent fillFullness = "4ad78997-4ed1-4de0-a256-c7b9798cada2"
+property UITransformComponent fillHygiene = "406481fa-98aa-40f8-9784-a7ca9c23b818"
+property UITransformComponent fillMood = "6748fa03-2f76-42df-b476-a5bae9e84266"
+property UITransformComponent fillEnergy = "5b342ba9-902c-498a-a874-9e98c5dc3f8d"
 
 -- Numeric readouts beside each bar.
-property TextGUIRendererComponent valFullness = "37cb14e2-3496-415c-beaa-cedbde9ce5e5"
-property TextGUIRendererComponent valHygiene = "bdccc527-ad0d-4223-b515-d357a5ad28ed"
-property TextGUIRendererComponent valMood = "99b1e50b-0ef9-48e0-ac65-3baf88384c78"
-property TextGUIRendererComponent valEnergy = "c86f5709-cd48-4bae-82ce-46452568d560"
+property TextGUIRendererComponent valFullness = "d144a9f1-8705-4b68-9605-c71338e098a6"
+property TextGUIRendererComponent valHygiene = "49efd028-3920-4b65-941f-7cd767821d52"
+property TextGUIRendererComponent valMood = "a3c796aa-2db1-498a-b9a1-4a1a07c8e586"
+property TextGUIRendererComponent valEnergy = "3332e4f2-c67a-44f3-9863-076c11703053"
 
 -- Must match the Bar rect authored in ui/SlimeHUD.ui.
 property number barFullWidth = 320
@@ -25,8 +25,8 @@ property number barHeight = 32
 property number vrfLogTimer = 0
 
 -- 돌아왔을 때 "얼마나 비웠는지" 한 번만 보여주는 알림.
-property Entity awayPanel = "d77240ca-640b-441e-9257-cdf42a068143"
-property TextGUIRendererComponent awayText = "d77240ca-640b-441e-9257-cdf42a068143"
+property Entity awayPanel = "9833e474-3acb-492b-86c0-db2d2104325c"
+property TextGUIRendererComponent awayText = "9833e474-3acb-492b-86c0-db2d2104325c"
 property number awayLeft = 0
 property boolean awayShown = false
 

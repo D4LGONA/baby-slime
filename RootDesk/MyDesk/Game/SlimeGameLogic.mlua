@@ -28,6 +28,11 @@ script SlimeGameLogic extends Logic
 @Sync property integer ReactionTick = 0
 @Sync property string ReactionKind = ""
 
+-- 미니게임(먹이 받기). 슬라임을 손가락으로 끌어 움직이는 동안만 켜집니다.
+@Sync property boolean MiniGameActive = false
+@Sync property number MiniGameTargetX = 0
+@Sync property integer BestScore = 0
+
 property number petCooldownLeft = 0
 property number vrfLogTimer = 0
 property table roomPalette = {}
@@ -55,6 +60,7 @@ method void OnBeginPlay()
         food = { { 1.00, 0.93, 0.78 }, { 1.00, 0.84, 0.60 }, { 0.97, 0.72, 0.47 }, { 0.80, 0.52, 0.33 } },
         bath = { { 0.80, 0.95, 1.00 }, { 0.58, 0.86, 1.00 }, { 0.38, 0.74, 0.97 }, { 0.22, 0.55, 0.85 } },
         sleep = { { 0.80, 0.76, 0.96 }, { 0.62, 0.58, 0.88 }, { 0.45, 0.42, 0.72 }, { 0.28, 0.26, 0.50 } },
+        game = { { 0.86, 0.98, 0.84 }, { 0.68, 0.92, 0.66 }, { 0.48, 0.82, 0.50 }, { 0.28, 0.62, 0.36 } },
     }
 
     log("[VRF] SlimeGameLogic.OnBeginPlay items=" .. _DataService:GetRowCount(_SlimeConfig.ItemTableName)
@@ -331,6 +337,54 @@ method void RequestSetLights(boolean off)
     self:PaintBackground()
     _SoundService:PlaySound(_SlimeConfig.PetSoundRuid, 0.5)
     log("[VRF] RequestSetLights off=" .. tostring(self.LightsOff) .. " energy=" .. self.Energy)
+end
+
+@ExecSpace("Server")
+method void RequestMiniGameStart()
+    -- 판 시작. 슬라임을 가운데로 돌려놓고 조종 모드로 들어갑니다.
+    self.MiniGameActive = true
+    self.MiniGameTargetX = 0
+    log("[VRF] miniGame START best=" .. self.BestScore)
+end
+
+@ExecSpace("Server")
+method void RequestMiniGameMove(number targetX)
+    -- 손가락이 가리키는 가로 위치. 실제 이동은 SlimeView 가 부드럽게 따라갑니다.
+    if not self.MiniGameActive then
+        return
+    end
+    if targetX < _SlimeConfig.MiniGameSlimeMinX then
+        targetX = _SlimeConfig.MiniGameSlimeMinX
+    end
+    if targetX > _SlimeConfig.MiniGameSlimeMaxX then
+        targetX = _SlimeConfig.MiniGameSlimeMaxX
+    end
+    self.MiniGameTargetX = targetX
+end
+
+@ExecSpace("Server")
+method void RequestMiniGameCatch()
+    -- 하나 받을 때마다. 점수는 클라가 세고, 효과는 서버가 넣습니다.
+    self.Fullness = self:ClampMeter(self.Fullness + _SlimeConfig.MiniGameCatchFullness)
+    self.Mood = self:ClampMeter(self.Mood + _SlimeConfig.MiniGameCatchMood)
+    self.Weight = self:ClampMeter(self.Weight + _SlimeConfig.MiniGameCatchWeight)
+    self:React("pet")
+end
+
+@ExecSpace("Server")
+method void RequestMiniGameEnd(integer score)
+    -- 판 종료. 뛰어다녔으니 살이 좀 빠지고, 기록을 갱신합니다.
+    self.MiniGameActive = false
+    self.MiniGameTargetX = 0
+    self.Weight = self:ClampMeter(self.Weight - _SlimeConfig.MiniGameEndWeightLoss)
+
+    local isNewBest = false
+    if score > self.BestScore then
+        self.BestScore = score
+        isNewBest = true
+    end
+    log("[VRF] miniGame END score=" .. score .. " best=" .. self.BestScore
+        .. " newBest=" .. tostring(isNewBest) .. " weight=" .. self.Weight)
 end
 
 @ExecSpace("Server")

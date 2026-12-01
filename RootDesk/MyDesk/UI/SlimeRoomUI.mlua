@@ -9,22 +9,27 @@ script SlimeRoomUI extends Component
 --
 -- 모든 메서드에 개별로 @ExecSpace("ClientOnly") -- 서버에서는 UI 참조가 nil 입니다.
 
-property ButtonComponent tabFood = "3dfd2d82-0268-45a7-96dc-ebfeeb9fe9ad"
-property ButtonComponent tabBath = "4fd3b715-03da-4c31-b526-14a5ac584acb"
-property ButtonComponent tabSleep = "02ff6247-6f0a-4b41-9bea-91ec05ad4bba"
-property Entity trayFood = "33e279e6-6c13-4b7c-b175-e9d7eb355351"
-property Entity trayBath = "b1aab481-a727-4b51-b5ac-a7e980481fcc"
+property ButtonComponent tabFood = "6050a7d7-3d5f-4af8-a3a4-18d3cec741f5"
+property ButtonComponent tabBath = "e9df8fe4-f237-4f6a-95d4-891499a605ec"
+property ButtonComponent tabSleep = "c08664b6-d1fc-46bd-bc48-8499be676149"
+property Entity trayFood = "2fa6bfc1-e572-4355-8297-76b6762520bc"
+property Entity trayBath = "cb977a49-2123-4751-8ff2-e162ff52f8fd"
 
 -- 잠방에는 트레이 대신 불 스위치가 있습니다. 불은 전역 상태라
 -- 라벨은 로컬 플래그가 아니라 서버 값을 따라갑니다.
-property Entity sleepPanel = "32813400-f934-4123-9108-3adf09f857c4"
-property ButtonComponent btnLight = "43ddf002-c102-468e-923e-93f78cd6b13a"
-property TextGUIRendererComponent lightLabel = "43ddf002-c102-468e-923e-93f78cd6b13a"
+property Entity sleepPanel = "9e362082-a338-4fc0-8055-efa400884e0e"
+property ButtonComponent btnLight = "f2d0df66-3579-4bd2-b598-efc9d2d1bab8"
+property TextGUIRendererComponent lightLabel = "f2d0df66-3579-4bd2-b598-efc9d2d1bab8"
+
+-- 게임방. 패널 안쪽은 SlimeMiniGame 이 담당하고 여기서는 켜고 끄기만 합니다.
+property ButtonComponent tabGame = "3b916122-0aa4-4135-b21f-66a7511a5992"
+property Entity gamePanel = "07ed578e-da2d-43fa-a6f1-b4a12134f9e5"
+property SlimeMiniGame miniGame = "3caafab0-cff8-4257-9d70-c7195654aaef"
 
 -- 손가락을 따라다니는 고스트 하나를 재사용합니다. 트레이 자체는 움직이지 않습니다.
-property Entity dragGhost = "1c0470c3-777a-4d37-82f4-2d9ccb556c8e"
-property UITransformComponent ghostTransform = "1c0470c3-777a-4d37-82f4-2d9ccb556c8e"
-property SpriteGUIRendererComponent ghostImage = "1c0470c3-777a-4d37-82f4-2d9ccb556c8e"
+property Entity dragGhost = "dc643db4-728a-4a7d-b54b-3d585c635bbd"
+property UITransformComponent ghostTransform = "dc643db4-728a-4a7d-b54b-3d585c635bbd"
+property SpriteGUIRendererComponent ghostImage = "dc643db4-728a-4a7d-b54b-3d585c635bbd"
 
 -- CSV 에서 만들어지는 조회표 (하드코딩 아님)
 property table itemRuid = {}
@@ -68,6 +73,10 @@ method void OnBeginPlay()
     if isvalid(self.tabSleep) then
         local h = self.tabSleep.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("sleep") end)
         table.insert(self.dragHandlers, { ent = self.tabSleep.Entity, ev = ButtonClickEvent, h = h })
+    end
+    if isvalid(self.tabGame) then
+        local h = self.tabGame.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("game") end)
+        table.insert(self.dragHandlers, { ent = self.tabGame.Entity, ev = ButtonClickEvent, h = h })
     end
     if isvalid(self.btnLight) then
         local h = self.btnLight.Entity:ConnectEvent(ButtonClickEvent, function() self:ToggleLights() end)
@@ -159,6 +168,12 @@ method void SelectRoom(string room)
     end
     if isvalid(self.sleepPanel) then
         self.sleepPanel.Enable = (room == "sleep")
+    end
+    if isvalid(self.gamePanel) then
+        self.gamePanel.Enable = (room == "game")
+        if room == "game" and isvalid(self.miniGame) then
+            self.miniGame:RefreshPanel()
+        end
     end
     if _SlimeGameLogic ~= nil then
         _SlimeGameLogic:RequestSetRoom(room)

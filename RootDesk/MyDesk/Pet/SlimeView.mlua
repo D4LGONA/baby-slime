@@ -151,6 +151,37 @@ method void ApplyReaction(number delta)
 end
 
 @ExecSpace("ServerOnly")
+method void ApplyMiniGameMove(number delta)
+    -- 미니게임 동안 슬라임이 손가락 쪽으로 미끄러져 갑니다.
+    -- Kinematicbody 가 붙어 있으면 TransformComponent 에 직접 쓰는 건 다음 프레임에
+    -- 물리가 덮어씁니다. 반드시 body:SetWorldPosition 으로 옮겨야 합니다.
+    local body = self.Entity.KinematicbodyComponent
+    if body == nil then
+        return
+    end
+
+    local pos = self.Entity.TransformComponent.WorldPosition
+    local targetX = 0
+    if _SlimeGameLogic.MiniGameActive then
+        targetX = _SlimeGameLogic.MiniGameTargetX
+    end
+
+    local dx = targetX - pos.x
+    if dx > -0.01 and dx < 0.01 then
+        return
+    end
+
+    local stepMax = _SlimeConfig.MiniGameSlimeSpeed * delta
+    if dx > stepMax then
+        dx = stepMax
+    end
+    if dx < -stepMax then
+        dx = -stepMax
+    end
+    body:SetWorldPosition(Vector2(pos.x + dx, pos.y))
+end
+
+@ExecSpace("ServerOnly")
 method void OnUpdate(number delta)
     -- 펫 상태를 매 프레임 그림으로 옮깁니다.
     if _SlimeGameLogic == nil then
@@ -161,6 +192,7 @@ method void OnUpdate(number delta)
     self:ApplyTint()
     self:ApplyFoam()
     self:ApplyReaction(delta)
+    self:ApplyMiniGameMove(delta)
 
     self.vrfLogTimer = self.vrfLogTimer + delta
     if self.vrfLogTimer >= 2 then
