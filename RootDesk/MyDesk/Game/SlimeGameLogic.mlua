@@ -47,6 +47,9 @@ script SlimeGameLogic extends Logic
 -- 쓸 때는 id 만 올려보냅니다 (수치 조작 경로를 안 엽니다).
 @Sync property string StockJson = "{}"
 
+-- 오프닝을 봤는가. 처음 키우는 사람에게만 보여줍니다.
+@Sync property boolean SeenIntro = false
+
 -- 구매 결과 알림 채널. ReactionTick 과 같은 방식 -- 단조 증가하는 tick 하나로
 -- 클라가 "방금 구매를 시도했고 결과가 이렇다"를 감지합니다.
 @Sync property integer BuyTick = 0
@@ -167,6 +170,16 @@ method void RequestBuy(string itemId)
     self:AnnounceBuy("ok")
     log("[VRF] buy OK id=" .. itemId .. " price=" .. price
         .. " coins=" .. self.Coins .. " have=" .. self.stock[itemId])
+end
+
+@ExecSpace("Server")
+method void MarkIntroSeen()
+    -- 오프닝을 한 번 본 뒤로는 다시 안 보여줍니다. 저장에 같이 들어갑니다.
+    if self.SeenIntro then
+        return
+    end
+    self.SeenIntro = true
+    log("[VRF] intro SEEN -> 다음부터 건너뜀")
 end
 
 @ExecSpace("ServerOnly")

@@ -1,0 +1,244 @@
+@Component
+script SlimeTitle extends Component
+
+-- 타이틀 화면 + 오프닝.
+--
+-- 흐름:
+--   접속 -> 타이틀이 화면을 덮음 (게임은 뒤에서 계속 돌지만 손이 안 닿음)
+--     -> 저장을 불러오면 버튼 글자가 "새로 키우기" / "이어서 키우기" 로 갈림
+--     -> 시작을 누르면
+--          처음이면  오프닝 3장 -> 게임
+--          아니면    바로 게임
+--
+-- 오프닝을 본 적 있는지는 **서버가** 들고 있습니다(SeenIntro, 저장에 포함).
+-- 클라 플래그로 두면 기기를 바꿀 때마다 다시 봅니다.
+
+property Entity root = "281ed719-55cb-4977-9e6b-25aa10e5c8e0"
+property CanvasGroupComponent rootCanvas = "281ed719-55cb-4977-9e6b-25aa10e5c8e0"
+property TextGUIRendererComponent titleText = "f7e277a9-b6bf-485f-a540-766443cd260b"
+property TextGUIRendererComponent subText = "87acdc3c-92a8-4ac8-aace-2a105e94e737"
+property UITransformComponent slimeTf = "8aeaf3a9-3911-4d8a-b33d-1b9d4b263256"
+property SpriteGUIRendererComponent slimeImage = "8aeaf3a9-3911-4d8a-b33d-1b9d4b263256"
+property ButtonComponent btnStart = "c485bb78-9ce4-44be-9847-0063c3596498"
+property TextGUIRendererComponent btnStartLabel = "c485bb78-9ce4-44be-9847-0063c3596498"
+property TextGUIRendererComponent infoText = "118f8dbc-f8d9-40dc-a866-de214ad76873"
+
+property Entity introPanel = "9638f827-8935-419f-a3bf-813f2c5e64a3"
+property CanvasGroupComponent introCanvas = "9638f827-8935-419f-a3bf-813f2c5e64a3"
+property TextGUIRendererComponent introText = "7be101d3-38ac-4e2a-a4b6-c3096ae1c983"
+
+-- Tweener 는 엔티티가 아니라 _TweenLogic 이 들고 있습니다. 끄거나 스크립트가
+-- 내려가도 콜백이 계속 돌기 때문에 반드시 들고 있다가 OnEndPlay 에서 멈춥니다.
+property any fadeTween = nil
+property any bobTween = nil
+property any introTween = nil
+property any clickHandler = nil
+property integer introStep = 0
+property boolean closing = false
+property boolean started = false
+property boolean shownOnce = false
+
+@ExecSpace("ClientOnly")
+method void OnBeginPlay()
+    if isvalid(self.root) then
+        self.root.Enable = true
+    end
+    if isvalid(self.introPanel) then
+        self.introPanel.Enable = false
+    end
+    if isvalid(self.rootCanvas) then
+        self.rootCanvas.GroupAlpha = 1
+    end
+
+    if isvalid(self.titleText) then
+        self.titleText.Text = "아기 슬라임 키우기"
+    end
+    if isvalid(self.subText) then
+        self.subText.Text = "먹이고 씻기고 놀아주면,  그 흔적이 몸에 남아요"
+    end
+    if isvalid(self.slimeImage) then
+        self.slimeImage.ImageRUID = DataRef(_SlimeConfig.SlimeStandClip)
+        self.slimeImage.Color = Color(1, 1, 1, 1)
+    end
+
+    -- 슬라임이 가만히 있으면 죽은 화면처럼 보입니다. 천천히 위아래로 숨 쉬게.
+    if isvalid(self.slimeTf) then
+        self.bobTween = _TweenLogic:MakeTween(1.0, 1.05, 1.1, EaseType.SineEaseInOut,
+            function(s) self.slimeTf.UIScale = Vector3(s, s, 1) end)
+        self.bobTween.LoopCount = -1
+        self.bobTween.LoopType = TweenLoopType.PingPong
+        self.bobTween:Play()
+    end
+
+    if isvalid(self.btnStart) then
+        self.clickHandler = self.btnStart.Entity:ConnectEvent(ButtonClickEvent, function()
+            self:OnStart()
+        end)
+    end
+
+    log("[VRF] SlimeTitle ready")
+end
+
+@ExecSpace("ClientOnly")
+method void OnUpdate(number delta)
+    if _SlimeGameLogic == nil or self.started then
+        return
+    end
+
+    -- 저장이 올라오면 버튼 글자와 안내를 바꿉니다. 저장 불러오기는 UI 시작보다
+    -- 늦을 수 있어서 한 번만 쓰고 마는 대신 여기서 따라갑니다.
+    local isReturning = (_SlimeGameLogic.AgeHours > 0.01)
+    if isvalid(self.btnStartLabel) then
+        if isReturning then
+            self.btnStartLabel.Text = "이어서 키우기"
+        else
+            self.btnStartLabel.Text = "새로 키우기"
+        end
+    end
+    if isvalid(self.infoText) then
+        if isReturning then
+            local days = math.floor(_SlimeGameLogic.AgeHours / 24)
+            local hours = math.floor(_SlimeGameLogic.AgeHours - days * 24)
+            self.infoText.Text = "함께한 지 " .. days .. "일 " .. hours .. "시간"
+                .. "   ·   코인 " .. _SlimeGameLogic.Coins
+        else
+            self.infoText.Text = ""
+        end
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void OnStart()
+    -- 시작 버튼. 두 번 눌러도 한 번만 먹습니다.
+    if self.started then
+        return
+    end
+    self.started = true
+    if _SlimeConfig.UiVolume > 0 then
+        _SoundService:PlaySound(_SlimeConfig.TabSoundRuid, _SlimeConfig.UiVolume)
+    end
+
+    if _SlimeGameLogic ~= nil and not _SlimeGameLogic.SeenIntro then
+        self:PlayIntro()
+    else
+        self:CloseTitle()
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void PlayIntro()
+    -- 처음 키우는 사람에게만. 글자 3장을 페이드로 넘깁니다.
+    if isvalid(self.introPanel) then
+        self.introPanel.Enable = true
+    end
+    if isvalid(self.introCanvas) then
+        self.introCanvas.GroupAlpha = 0
+    end
+    self.introStep = 0
+    self:NextIntroLine()
+    log("[VRF] intro START")
+end
+
+@ExecSpace("ClientOnly")
+method string IntroLine(integer step)
+    -- 오프닝 대사. 늘리려면 여기에 줄만 추가하고 IntroLineCount 를 맞추세요.
+    if step == 1 then
+        return "작은 알 하나가\n조용히 놓여 있었어요."
+    end
+    if step == 2 then
+        return "안에서 무언가\n꼬물꼬물 움직입니다."
+    end
+    return "오늘부터 이 아이는\n당신의 슬라임이에요."
+end
+
+@ExecSpace("ClientOnly")
+method void NextIntroLine()
+    self.introStep = self.introStep + 1
+    if self.introStep > 3 then
+        self:EndIntro()
+        return
+    end
+
+    if isvalid(self.introText) then
+        self.introText.Text = self:IntroLine(self.introStep)
+    end
+
+    -- 한 장: 들어오고(0.6) 머물고(1.4) 나가고(0.5)
+    if self.introTween ~= nil then
+        self.introTween:Stop()
+    end
+    self.introTween = _TweenLogic:PlayTween(0, 1, 0.6, EaseType.QuadEaseOut,
+        function(a) self.introCanvas.GroupAlpha = a end)
+    self.introTween:SetOnEndCallback(function()
+        _TimerService:SetTimerOnce(function()
+            if self.introTween ~= nil then
+                self.introTween:Stop()
+            end
+            self.introTween = _TweenLogic:PlayTween(1, 0, 0.5, EaseType.QuadEaseIn,
+                function(a) self.introCanvas.GroupAlpha = a end)
+            self.introTween:SetOnEndCallback(function() self:NextIntroLine() end)
+        end, 1.4)
+    end)
+    log("[VRF] intro line=" .. self.introStep)
+end
+
+@ExecSpace("ClientOnly")
+method void EndIntro()
+    if _SlimeGameLogic ~= nil then
+        _SlimeGameLogic:MarkIntroSeen()
+    end
+    if isvalid(self.introPanel) then
+        self.introPanel.Enable = false
+    end
+    log("[VRF] intro END")
+    self:CloseTitle()
+end
+
+@ExecSpace("ClientOnly")
+method void CloseTitle()
+    -- 타이틀을 걷어냅니다. Enable=false 는 **페이드가 끝난 뒤**에 해야
+    -- 한 프레임도 안 보이고 사라지는 일이 없습니다.
+    if self.closing then
+        return
+    end
+    self.closing = true
+    self:StopTweens()
+
+    self.fadeTween = _TweenLogic:PlayTween(1, 0, 0.45, EaseType.QuadEaseIn,
+        function(a) self.rootCanvas.GroupAlpha = a end)
+    self.fadeTween:SetOnEndCallback(function()
+        if isvalid(self.root) then
+            self.root.Enable = false
+        end
+        log("[VRF] title CLOSED")
+    end)
+end
+
+@ExecSpace("ClientOnly")
+method void StopTweens()
+    -- Tweener 는 대상 엔티티가 아니라 _TweenLogic 이 소유합니다.
+    -- 안 멈추면 화면이 사라져도 콜백이 계속 돌아갑니다.
+    if self.bobTween ~= nil then
+        self.bobTween:Stop()
+        self.bobTween = nil
+    end
+    if self.introTween ~= nil then
+        self.introTween:Stop()
+        self.introTween = nil
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void OnEndPlay()
+    self:StopTweens()
+    if self.fadeTween ~= nil then
+        self.fadeTween:Stop()
+        self.fadeTween = nil
+    end
+    if self.clickHandler ~= nil and isvalid(self.btnStart) then
+        self.btnStart.Entity:DisconnectEvent(ButtonClickEvent, self.clickHandler)
+        self.clickHandler = nil
+    end
+end
+
+end

@@ -29,6 +29,8 @@
 | Maker 스크립트 에디터 편집이 **디스크에 반영 안 됨** (AI가 같은 파일을 쓰거나 Refresh가 끼면) | `SlimeConfig`의 `OnBeginPlay` 로그로 실제 값 확인. 안 맞으면 파일에 직접 기록 | 1 | 12-01 |
 | `maker_mouse_input`은 `ButtonComponent` 클릭·`UITouchReceive` 드래그 **둘 다 전달됨** | UI 입력은 AI가 직접 검증 가능 (도구 설명의 제한 문구보다 실제가 넓음) | 1 | 12-01 |
 | 시뮬레이터는 **OS 커서를 못 움직임** | `_InputService:GetCursorPosition()` 경로는 AI가 검증 불가. 검사할 땐 모바일 경로(`isMobile=true`)로 바꿔 터치 이벤트로 측정 | 2 | 12-01 → 12-01 |
+| `maker_mouse_input` 이 **세션 도중 입력을 아예 안 보내게 될 수 있음** | 새 UI 가 안 눌린다고 단정하기 전에, **이미 되던 버튼**을 같은 방식으로 눌러보고 그것도 안 되면 도구 문제. `stop`→`play` 로도 안 돌아오면 그 세션에서는 클릭 검증 포기 | 1 | 12-01 |
+| UI 그룹을 **새로 만들면 입력이 안 잡힐 수 있음** | 원인 미해명. 새 전체화면 UI 는 **입력이 확인된 기존 `.ui` 그룹 안에** 만드는 쪽이 안전 (타이틀을 `SlimeTitle.ui` → `SlimeHUD.ui` 로 옮김) | 1 | 12-01 |
 | **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그
