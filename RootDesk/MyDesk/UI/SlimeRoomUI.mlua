@@ -46,6 +46,19 @@ property boolean isMobile = false
 -- 들고 있는 동안 숨겨둔 원래 슬롯 아이콘
 property any dragIcon = nil
 
+-- 트레이 좌우 스크롤. 방마다 따로 기억합니다.
+property table trayScroll = {}
+property table trayCount = {}
+
+-- 누른 뒤 방향이 정해지기 전까지의 상태.
+-- gesture: "" 아직 미정 / "scroll" 목록 밀기 / "drag" 아이템 들기
+property string pressItem = ""
+property any pressSlot = nil
+property number pressX = 0
+property number pressY = 0
+property number lastPointerX = 0
+property string gesture = ""
+
 -- 문지르기 상태. 몸 위에 올려둔 시간을 모아서 주기적으로 서버에 보냅니다.
 property number scrubAccum = 0
 property number scrubTotal = 0
@@ -65,6 +78,11 @@ method void OnBeginPlay()
     self.scrubTotal = 0
     self.scrubbing = false
     self.dragIcon = nil
+    self.trayScroll = {}
+    self.trayCount = {}
+    self.pressItem = ""
+    self.pressSlot = nil
+    self.gesture = ""
     -- PC 는 커서를 매 프레임 직접 읽습니다. 드래그 이벤트를 기다리면
     -- 슬롯 밖으로 나가기 전까지 아이콘이 안 따라옵니다.
     self.isMobile = _ApplicationService:IsMobilePlatform()
@@ -136,14 +154,12 @@ method integer BuildTray(Entity tray, string room)
     local slots = tray.Children:ToTable()
     local filled = 0
 
-    -- 실제로 쓰는 슬롯 개수에 맞춰 가운데 정렬합니다. CSV 에 3개를 넣든 6개를 넣든
-    -- 트레이가 치우치지 않습니다.
     local count = #items
     if count > #slots then
         count = #slots
     end
-    local step = _SlimeConfig.TraySlotStep
-    local startX = -((count - 1) * step) / 2
+    self.trayCount[room] = count
+    self.trayScroll[room] = 0
 
     for i, slot in ipairs(slots) do
         local item = items[i]
@@ -153,7 +169,6 @@ method integer BuildTray(Entity tray, string room)
             -- 좌표를 **먼저**, 켜는 건 나중. 반대로 하면 켜지는 프레임에
             -- 예전 자리(.ui 에 저장된 위치)가 한 번 보입니다.
             filled = filled + 1
-            slot.UITransformComponent.anchoredPosition = Vector2(startX + (i - 1) * step, 0)
             slot.Enable = true
             self.itemRuid[item.id] = item.ruid
             self.itemMode[item.id] = item.mode
@@ -171,11 +186,64 @@ method integer BuildTray(Entity tray, string room)
         end
     end
 
+    self:LayoutTray(room)
+
     if #items > #slots then
         log_warning("[VRF] BuildTray " .. room .. ": CSV has " .. #items
             .. " items but only " .. #slots .. " slots exist. Add slots in ui/SlimeHUD.ui.")
     end
     return filled
+end
+
+@ExecSpace("ClientOnly")
+method Entity TrayOf(string room)
+    -- 방 이름으로 트레이 엔티티를 고릅니다.
+    if room == "bath" then
+        return self.trayBath
+    end
+    return self.trayFood
+end
+
+@ExecSpace("ClientOnly")
+method number ScrollLimit(string room)
+    -- 좌우로 밀 수 있는 최대 거리. 아이템이 한 화면에 다 들어오면 0 (= 고정).
+    local count = self.trayCount[room]
+    if count == nil then
+        return 0
+    end
+    local contentWidth = count * _SlimeConfig.TraySlotStep
+    local view = _SlimeConfig.TrayViewportWidth
+    if contentWidth <= view then
+        return 0
+    end
+    return (contentWidth - view) / 2
+end
+
+@ExecSpace("ClientOnly")
+method void LayoutTray(string room)
+    -- 슬롯을 가운데 정렬한 뒤 스크롤한 만큼 통째로 밀어줍니다.
+    -- CSV 에 3개를 넣든 10개를 넣든 트레이가 치우치지 않습니다.
+    local tray = self:TrayOf(room)
+    if not isvalid(tray) then
+        return
+    end
+    local count = self.trayCount[room]
+    if count == nil then
+        return
+    end
+
+    local step = _SlimeConfig.TraySlotStep
+    local scroll = self.trayScroll[room]
+    if scroll == nil then
+        scroll = 0
+    end
+    local startX = -((count - 1) * step) / 2 + scroll
+
+    for i, slot in ipairs(tray.Children:ToTable()) do
+        if i <= count then
+            slot.UITransformComponent.anchoredPosition = Vector2(startX + (i - 1) * step, 0)
+        end
+    end
 end
 
 @ExecSpace("ClientOnly")
@@ -275,23 +343,14 @@ end
 
 @ExecSpace("ClientOnly")
 method void TickGhostFollow()
-    -- PC: 누르고 있는 동안 매 프레임 커서를 따라갑니다. 드래그 이벤트에만
+    -- PC: 누르고 있는 동안 매 프레임 커서를 직접 읽습니다. 드래그 이벤트에만
     -- 의존하면 커서가 슬롯 밖으로 나가야 첫 갱신이 와서, 그 전까지 아이콘이
     -- 누른 자리에 멈춰 있습니다 (= 잔상처럼 보임).
     -- 모바일은 커서가 없으므로 OnDragMove 가 담당합니다.
-    if self.draggingItem == "" or self.isMobile then
+    if self.pressItem == "" or self.isMobile then
         return
     end
-    if not isvalid(self.ghostTransform) then
-        return
-    end
-    local cursor = _InputService:GetCursorPosition()
-    local uiPos = _UILogic:ScreenToUIPosition(cursor)
-    local gp = self.ghostTransform.anchoredPosition
-    if uiPos.x ~= gp.x or uiPos.y ~= gp.y then
-        self.dragMoved = true
-        self.ghostTransform.anchoredPosition = uiPos
-    end
+    self:HandlePointer(_UILogic:ScreenToUIPosition(_InputService:GetCursorPosition()))
 end
 
 @ExecSpace("ClientOnly")
@@ -316,9 +375,24 @@ end
 
 @ExecSpace("ClientOnly")
 method void OnPressSlot(string itemId, Entity slot, UITouchDownEvent event)
-    -- 집어 올리기. 누른 그 프레임에 아이콘이 손가락 밑에 나타납니다.
+    -- 아직 "집었다"가 아닙니다. 어느 쪽으로 끄는지 보고 정합니다.
+    -- 가로로 끌면 목록 스크롤, 세로로 끌면 아이템 집기.
+    local p = _UILogic:ScreenToUIPosition(event.TouchPoint)
+    self.pressItem = itemId
+    self.pressSlot = slot
+    self.pressX = p.x
+    self.pressY = p.y
+    self.lastPointerX = p.x
+    self.gesture = ""
+    log("[VRF] slotPress item=" .. itemId)
+end
+
+@ExecSpace("ClientOnly")
+method void BeginCarry(Vector2 p)
+    -- 세로로 끌었다고 판정됐을 때만 실제로 집어 올립니다.
+    local itemId = self.pressItem
     self.draggingItem = itemId
-    self.dragMoved = false
+    self.dragMoved = true
     self.scrubAccum = 0
     self.scrubTotal = 0
     self.scrubbing = (self.itemMode[itemId] == "scrub")
@@ -331,18 +405,18 @@ method void OnPressSlot(string itemId, Entity slot, UITouchDownEvent event)
         self.ghostImage.ImageRUID = DataRef(ruid)
     end
 
-    -- 보이게 하기 **전에** 손가락 밑으로 옮깁니다. 누른 좌표라 아직 커서가
-    -- 움직이지 않았고, 그래서 슬롯 아이콘이 그대로 들린 것처럼 보입니다.
+    -- 보이게 하기 **전에** 현재 손가락 위치로 옮깁니다. 순서가 반대면
+    -- 직전에 그려졌던 자리가 한 번 보입니다.
     if isvalid(self.ghostTransform) then
-        self.ghostTransform.anchoredPosition = _UILogic:ScreenToUIPosition(event.TouchPoint)
+        self.ghostTransform.anchoredPosition = p
     end
     self:ShowGhost(true)
 
     -- 원래 슬롯의 아이콘은 숨깁니다. 들고 있는데 자리에도 남아 있으면
     -- 같은 아이콘이 두 개로 보입니다.
     self.dragIcon = nil
-    if isvalid(slot) then
-        local icon = slot:GetChildByName("Icon", false)
+    if isvalid(self.pressSlot) then
+        local icon = self.pressSlot:GetChildByName("Icon", false)
         if icon ~= nil then
             self.dragIcon = icon
             icon.SpriteGUIRendererComponent.Color = Color(1, 1, 1, 0)
@@ -353,14 +427,65 @@ end
 
 @ExecSpace("ClientOnly")
 method void OnDragMove(UITouchDragEvent event)
-    -- 델타를 누적하지 않고 터치 좌표로 절대 위치를 잡습니다.
-    -- 길게 끌어도 아이콘이 손가락에서 밀리지 않습니다.
-    if self.draggingItem == "" then
+    -- 모바일 경로. PC 는 TickGhostFollow 가 커서를 직접 읽습니다.
+    self:HandlePointer(_UILogic:ScreenToUIPosition(event.TouchPoint))
+end
+
+@ExecSpace("ClientOnly")
+method void HandlePointer(Vector2 p)
+    -- 누른 뒤의 모든 움직임이 여기로 들어옵니다 (PC 커서 / 모바일 터치 공통).
+    if self.pressItem == "" then
         return
     end
-    self.dragMoved = true
+
+    if self.gesture == "" then
+        -- 아직 방향 미정. 문턱을 넘은 쪽이 이깁니다.
+        local dx = p.x - self.pressX
+        local dy = p.y - self.pressY
+        if dx < 0 then
+            dx = -dx
+        end
+        if dy < 0 then
+            dy = -dy
+        end
+        local th = _SlimeConfig.TrayGestureThreshold
+        if dx < th and dy < th then
+            return
+        end
+        if dx > dy then
+            self.gesture = "scroll"
+            self.lastPointerX = p.x
+        else
+            self.gesture = "drag"
+            self:BeginCarry(p)
+        end
+        return
+    end
+
+    if self.gesture == "scroll" then
+        local moved = p.x - self.lastPointerX
+        self.lastPointerX = p.x
+        local room = self.currentRoom
+        local s = self.trayScroll[room]
+        if s == nil then
+            s = 0
+        end
+        s = s + moved
+        local lim = self:ScrollLimit(room)
+        if s > lim then
+            s = lim
+        end
+        if s < -lim then
+            s = -lim
+        end
+        self.trayScroll[room] = s
+        self:LayoutTray(room)
+        return
+    end
+
+    -- 집어 든 상태: 아이콘이 손가락을 따라갑니다.
     if isvalid(self.ghostTransform) then
-        self.ghostTransform.anchoredPosition = _UILogic:ScreenToUIPosition(event.TouchPoint)
+        self.ghostTransform.anchoredPosition = p
     end
 end
 
@@ -395,7 +520,17 @@ end
 @ExecSpace("ClientOnly")
 method void OnReleaseSlot()
     -- 내려놓기: 펫 위에 떨어졌을 때만 적용합니다.
+    local wasGesture = self.gesture
+    self.pressItem = ""
+    self.pressSlot = nil
+    self.gesture = ""
+
     if self.draggingItem == "" then
+        -- 스크롤만 했거나 그냥 탭한 경우 -- 아무 일도 없습니다.
+        if wasGesture == "scroll" then
+            log("[VRF] trayScroll end room=" .. self.currentRoom
+                .. " x=" .. self.trayScroll[self.currentRoom])
+        end
         return
     end
     local itemId = self.draggingItem

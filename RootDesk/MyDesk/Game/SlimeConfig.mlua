@@ -96,6 +96,13 @@ property number HungryTintThreshold = 25
 -- ---------- 트레이 ----------
 -- 아이템 슬롯 사이 간격(UI 픽셀). 개수는 CSV 가 정하고, 가운데 정렬은 자동입니다.
 property number TraySlotStep = 170
+-- 한 번에 보이는 트레이 너비(UI 픽셀). 트레이 패널 크기와 같아야 합니다
+-- (패널에 Mask 가 붙어 있어서 이 밖으로 나간 슬롯은 잘립니다).
+-- 간격 170 기준으로 6개쯤 보이고, 아이템이 그보다 많으면 좌우로 밀립니다.
+property number TrayViewportWidth = 1100
+-- 끌기 시작한 방향을 정하는 거리(UI 픽셀). 이만큼 움직이기 전엔 판단을 미룹니다.
+-- 가로가 크면 목록 스크롤, 세로가 크면 아이템 집기.
+property number TrayGestureThreshold = 22
 
 
 -- ---------- 드래그 드롭 판정 ----------
