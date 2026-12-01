@@ -1,0 +1,7 @@
+# 기획 스킬이 생성하는 웹 뷰 산출물 (결정 게이트마다 통째로 재생성됨)
+Docs/web/
+
+# OS / 에디터 부산물
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "skills": {
+    "msw-avatar": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-avatar/SKILL.md",
+      "computedHash": "052c67ad4769938c07fddfcfea9224a933bc8c1cdf4e7b08741cae5ccf812e6f"
+    },
+    "msw-behaviourtree": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-behaviourtree/SKILL.md",
+      "computedHash": "a5ebc9ad1a23531aa03160b2fb3b1591687d0a38551f7fd191ab6b619b14f176"
+    },
+    "msw-combat-system": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-combat-system/SKILL.md",
+      "computedHash": "1181d3fd12172919230340b3b6b59414dacc2b27660eba5f3e85796502083331"
+    },
+    "msw-defaultplayer": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-defaultplayer/SKILL.md",
+      "computedHash": "6ed04a433cf8b396e0e4b92c99ceb42572b8edc22310f6ce5ec7b016dec95cf7"
+    },
+    "msw-general": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-general/SKILL.md",
+      "computedHash": "85259dd9cab89bd85c7ac56705c40b03b548c2db6b7ee3915e3b97a7b5ffd0d7"
+    },
+    "msw-packages": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-packages/SKILL.md",
+      "computedHash": "7a5fff95155f43d473fbbe610741025d47d47d68076ef3b3b13088af78ab8d99"
+    },
+    "msw-painter": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-painter/SKILL.md",
+      "computedHash": "bd0be82d1f608a0f200bdc47a1060cdfc3d48c6f789c5dd067b5f6e4c405988f"
+    },
+    "msw-planning": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-planning/SKILL.md",
+      "computedHash": "6d4dc32f059eaf084b433a56ab50e4c5470386b5d218070ba78456af27a41bde"
+    },
+    "msw-scripting": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-scripting/SKILL.md",
+      "computedHash": "7f3daba83ef36db35d3f7a5c47733c8799b9d0341b63ea3a1cf90cb2f107b2e6"
+    },
+    "msw-search": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-search/SKILL.md",
+      "computedHash": "dbc36184cd2eb4dd3b54c6b028f5083ae5f0832d6cd8d7f4df67cc0315deaa96"
+    },
+    "msw-sprite-ruid": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-sprite-ruid/SKILL.md",
+      "computedHash": "0815df092f4d4de5b440309f62efc96168881e61d97f12352cd34c3edd052ea4"
+    },
+    "msw-ui-kit": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-ui-kit/SKILL.md",
+      "computedHash": "b71b621e9ba6baa0ea1b277ead1393e39b522e7cf24d4f8374beec0c4e6c3a95"
+    },
+    "msw-ui-system": {
+      "source": "MSW-Git/msw-ai-coding-plugins-official",
+      "commit": "4de4f1166414beaeb2a46223b1b9e528517c824e",
+      "sourceType": "github",
+      "skillPath": "plugins/msw-maker-base-skill/skills/msw-ui-system/SKILL.md",
+      "computedHash": "62c9d8bb052a38166179594c18c57a4f2a3e017b29bfb00296c580e3352c960c"
+    }
+  }
+}

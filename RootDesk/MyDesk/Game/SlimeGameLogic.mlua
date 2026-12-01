@@ -1,0 +1,110 @@
+@Logic
+script SlimeGameLogic extends Logic
+
+-- ===== Tunable constants =====
+-- Every decay rate is expressed per REAL HOUR. Phase 5 runs the balance pass, and keeping
+-- all tunables here (and nowhere else) is what makes that pass a one-file edit.
+-- Rough intent: fullness empties in ~12h, energy ~16h, mood ~18h, hygiene ~24h.
+property number DecayFullnessPerHour = 8.33
+property number DecayHygienePerHour = 4.17
+property number DecayMoodPerHour = 5.56
+property number DecayEnergyPerHour = 6.25
+
+-- Mood drains faster for every OTHER meter sitting below LowMeterThreshold (GDD 4.1).
+property number MoodPenaltyPerHourPerLowMeter = 6.0
+property number LowMeterThreshold = 30
+
+-- Dev-only accelerator. 1 = real time. A verification probe raises it to compress
+-- hours into seconds; it has no gameplay effect at the default value.
+property number DebugTimeScale = 1
+
+-- Care action effects. Weight gain on feeding arrives in Phase 2.
+property number FeedFullnessGain = 25
+property number FeedMoodGain = 4
+
+-- ===== Synced pet state =====
+-- Server owns these; @Sync pushes them to clients for the HUD. Persistence is Phase 3.
+@Sync property number Fullness = 100
+@Sync property number Hygiene = 100
+@Sync property number Mood = 100
+@Sync property number Energy = 100
+
+property number vrfLogTimer = 0
+
+@ExecSpace("ServerOnly")
+method void OnBeginPlay()
+    -- Starts the pet full. Loading a saved state replaces this in Phase 3.
+    self.Fullness = 100
+    self.Hygiene = 100
+    self.Mood = 100
+    self.Energy = 100
+    self.vrfLogTimer = 0
+    log("[VRF] SlimeGameLogic.OnBeginPlay meters=100/100/100/100 timeScale=" .. self.DebugTimeScale)
+end
+
+method number ClampMeter(number value)
+    -- Meters saturate at 0 and 100. There is no death state by design (GDD 2).
+    if value < 0 then
+        return 0
+    end
+    if value > 100 then
+        return 100
+    end
+    return value
+end
+
+method integer CountLowMeters()
+    -- How many non-mood meters are low enough to drag mood down.
+    local count = 0
+    if self.Fullness < self.LowMeterThreshold then
+        count = count + 1
+    end
+    if self.Hygiene < self.LowMeterThreshold then
+        count = count + 1
+    end
+    if self.Energy < self.LowMeterThreshold then
+        count = count + 1
+    end
+    return count
+end
+
+@ExecSpace("ServerOnly")
+method void OnUpdate(number delta)
+    -- Drains the four meters in real time, server-side only.
+    local hours = (delta * self.DebugTimeScale) / 3600
+
+    self.Fullness = self:ClampMeter(self.Fullness - self.DecayFullnessPerHour * hours)
+    self.Hygiene = self:ClampMeter(self.Hygiene - self.DecayHygienePerHour * hours)
+    self.Energy = self:ClampMeter(self.Energy - self.DecayEnergyPerHour * hours)
+
+    local moodRate = self.DecayMoodPerHour + self.MoodPenaltyPerHourPerLowMeter * self:CountLowMeters()
+    self.Mood = self:ClampMeter(self.Mood - moodRate * hours)
+
+    self.vrfLogTimer = self.vrfLogTimer + delta
+    if self.vrfLogTimer >= 2 then
+        self.vrfLogTimer = 0
+        log("[VRF] meters full=" .. self.Fullness .. " hyg=" .. self.Hygiene .. " mood=" .. self.Mood .. " energy=" .. self.Energy)
+    end
+end
+
+@ExecSpace("Server")
+method void RequestFeed()
+    -- Client HUD button -> server. Tops up fullness and nudges mood.
+    if self.Fullness >= 100 then
+        log("[VRF] RequestFeed refused (already full) fullness=" .. self.Fullness)
+        return
+    end
+    local before = self.Fullness
+    self.Fullness = self:ClampMeter(self.Fullness + self.FeedFullnessGain)
+    self.Mood = self:ClampMeter(self.Mood + self.FeedMoodGain)
+    log("[VRF] RequestFeed ok fullness " .. before .. " -> " .. self.Fullness)
+end
+
+@ExecSpace("ServerOnly")
+method void DebugSetTimeScale(number scale)
+    -- Dev tool for verification and the Phase 5 balance pass: compresses hours into seconds.
+    self.DebugTimeScale = scale
+    log("[VRF] DebugSetTimeScale=" .. self.DebugTimeScale)
+end
+
+end
