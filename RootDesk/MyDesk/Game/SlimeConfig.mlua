@@ -34,6 +34,15 @@ property number MoodPenaltyPerHourPerLowMeter = 6.0
 property number SleepEnergyPerHour = 14
 
 
+-- ---------- 문지르기 (scrub 모드 아이템) ----------
+-- CSV 의 mode 열이 scrub 이면, 몸 위에 올려놓고 "문지르는 동안" 효과가 들어갑니다.
+-- CSV 의 수치는 그 아이템의 "초당" 값입니다.
+-- 클라가 이 간격으로 모아서 서버에 보냅니다. 작을수록 부드럽고 통신이 잦아집니다.
+property number ScrubTickSeconds = 0.12
+-- 서버가 한 번에 인정하는 최대 시간. 클라가 큰 값을 보내 한방에 채우는 걸 막습니다.
+property number ScrubMaxTickSeconds = 0.5
+
+
 -- ---------- 목욕 (거품 -> 헹굼) ----------
 -- 비누는 거품만 묻히고 청결은 안 올립니다. 물로 헹궈야 깨끗해집니다.
 -- 헹군 거품 1당 청결이 이만큼 오릅니다. (거품 60을 다 헹구면 청결 +48)

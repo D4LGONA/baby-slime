@@ -28,18 +28,30 @@ property SpriteGUIRendererComponent ghostImage = "61770794-b146-4e75-aaf0-f5b569
 
 -- CSV 에서 만들어지는 조회표 (하드코딩 아님)
 property table itemRuid = {}
+property table itemMode = {}
 property table dragHandlers = {}
 property string draggingItem = ""
 property boolean dragMoved = false
 property string currentRoom = "food"
+
+-- 문지르기 상태. 몸 위에 올려둔 시간을 모아서 주기적으로 서버에 보냅니다.
+property number scrubAccum = 0
+property number scrubTotal = 0
+property boolean scrubbing = false
+property number scrubBeforeSoapy = 0
+property number scrubBeforeHyg = 0
 
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
     -- 탭과 스위치를 연결하고, CSV 로 트레이를 채운 뒤 밥방을 엽니다.
     self.dragHandlers = {}
     self.itemRuid = {}
+    self.itemMode = {}
     self.draggingItem = ""
     self.dragMoved = false
+    self.scrubAccum = 0
+    self.scrubTotal = 0
+    self.scrubbing = false
 
     if isvalid(self.dragGhost) then
         self.dragGhost.Enable = false
@@ -101,6 +113,7 @@ method integer BuildTray(Entity tray, string room)
             filled = filled + 1
             slot.UITransformComponent.anchoredPosition = Vector2(startX + (i - 1) * step, 0)
             self.itemRuid[item.id] = item.ruid
+            self.itemMode[item.id] = item.mode
 
             local icon = slot:GetChildByName("Icon", false)
             if icon ~= nil then
@@ -166,14 +179,39 @@ end
 
 @ExecSpace("ClientOnly")
 method void OnUpdate(number delta)
-    -- 불 스위치 라벨을 실제 상태에 맞춥니다.
-    if _SlimeGameLogic == nil or not isvalid(self.lightLabel) then
+    if _SlimeGameLogic == nil then
         return
     end
-    if _SlimeGameLogic.LightsOff then
-        self.lightLabel.Text = "불 켜기"
-    else
-        self.lightLabel.Text = "불 끄기"
+
+    -- 불 스위치 라벨을 실제 상태에 맞춥니다.
+    if isvalid(self.lightLabel) then
+        if _SlimeGameLogic.LightsOff then
+            self.lightLabel.Text = "불 켜기"
+        else
+            self.lightLabel.Text = "불 끄기"
+        end
+    end
+
+    self:TickScrub(delta)
+end
+
+@ExecSpace("ClientOnly")
+method void TickScrub(number delta)
+    -- Pou 의 욕실처럼 "몸 위에서 문지르는 동안" 효과가 들어갑니다.
+    -- 손가락이 몸 위에 있는 시간만 모아서 ScrubTickSeconds 마다 서버로 보냅니다.
+    -- 매 프레임 RPC 를 쏘지 않으면서도 문지른 시간은 정확히 전달됩니다.
+    if not self.scrubbing or self.draggingItem == "" then
+        return
+    end
+    if not self:IsOverSlime() then
+        return
+    end
+
+    self.scrubAccum = self.scrubAccum + delta
+    self.scrubTotal = self.scrubTotal + delta
+    if self.scrubAccum >= _SlimeConfig.ScrubTickSeconds then
+        _SlimeGameLogic:RequestScrub(self.draggingItem, self.scrubAccum)
+        self.scrubAccum = 0
     end
 end
 
@@ -182,6 +220,13 @@ method void OnDragBegin(string itemId)
     -- 집어 올리기: 고스트가 방금 집은 아이템이 됩니다.
     self.draggingItem = itemId
     self.dragMoved = false
+    self.scrubAccum = 0
+    self.scrubTotal = 0
+    self.scrubbing = (self.itemMode[itemId] == "scrub")
+    if _SlimeGameLogic ~= nil then
+        self.scrubBeforeSoapy = _SlimeGameLogic.Soapy
+        self.scrubBeforeHyg = _SlimeGameLogic.Hygiene
+    end
     local ruid = self.itemRuid[itemId]
     if isvalid(self.ghostImage) and ruid ~= nil then
         self.ghostImage.ImageRUID = DataRef(ruid)
@@ -229,7 +274,7 @@ method boolean IsOverSlime()
         dy = -dy
     end
 
-    log("[VRF] dropTest dx=" .. dx .. " dy=" .. dy)
+    -- 매 프레임 호출되므로 여기서는 로그를 찍지 않습니다 (드래그 종료 시에만 요약).
     return dx <= _SlimeConfig.DropHalfWidth and dy <= _SlimeConfig.DropHalfHeight
 end
 
@@ -240,9 +285,22 @@ method void OnDragEnd()
         return
     end
     local itemId = self.draggingItem
+    local wasScrub = self.scrubbing
+    local scrubbed = self.scrubTotal
     self.draggingItem = ""
+    self.scrubbing = false
+    self.scrubAccum = 0
     if isvalid(self.dragGhost) then
         self.dragGhost.Enable = false
+    end
+
+    if wasScrub then
+        -- 문지르기는 이미 TickScrub 이 적용을 끝냈습니다. 놓는 순간엔 아무 일도 없습니다.
+        log("[VRF] scrubEnd item=" .. itemId
+            .. " scrubbedSec=" .. scrubbed
+            .. " soapy " .. self.scrubBeforeSoapy .. " -> " .. _SlimeGameLogic.Soapy
+            .. " hyg " .. self.scrubBeforeHyg .. " -> " .. _SlimeGameLogic.Hygiene)
+        return
     end
 
     if not self.dragMoved then
