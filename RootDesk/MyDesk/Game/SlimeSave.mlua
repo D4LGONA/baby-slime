@@ -207,6 +207,14 @@ method void Flush(boolean isLeaving)
 end
 
 @ExecSpace("ServerOnly")
+method void ResetReport()
+    -- "처음부터 다시" 직후에는 복귀 알림이 남아 있으면 안 됩니다.
+    -- 새로 시작했는데 "3시간 만이에요!" 가 뜨면 뭘 본 건지 알 수 없습니다.
+    self.LastAwayHours = 0
+    self.HasAwayReport = false
+end
+
+@ExecSpace("ServerOnly")
 method void DebugSaveNow()
     -- 검증용: 자동 저장 2분을 기다리지 않고 즉시 저장합니다.
     self:Flush(true)

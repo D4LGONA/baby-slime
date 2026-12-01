@@ -23,6 +23,17 @@ property ButtonComponent btnStart = "c485bb78-9ce4-44be-9847-0063c3596498"
 property TextGUIRendererComponent btnStartLabel = "c485bb78-9ce4-44be-9847-0063c3596498"
 property TextGUIRendererComponent infoText = "118f8dbc-f8d9-40dc-a866-de214ad76873"
 
+-- "처음부터 다시". 저장이 있을 때만 보입니다 -- 새로 시작하는 사람에게
+-- 지울 게 없는 버튼을 보여줄 이유가 없습니다.
+property Entity btnReset = "fe95b4c2-2729-43ce-8171-d2ed8ec0983d"
+property ButtonComponent btnResetBtn = "fe95b4c2-2729-43ce-8171-d2ed8ec0983d"
+property Entity confirmPanel = "ef69cafe-b9bc-4302-8438-4a33521cf46a"
+property ButtonComponent btnConfirmYes = "846fc334-d669-41e4-8222-d4e2550cbc22"
+property ButtonComponent btnConfirmNo = "7c7fd6e9-9af7-4528-95e8-780e40b5dcb6"
+property any resetHandler = nil
+property any yesHandler = nil
+property any noHandler = nil
+
 property Entity introPanel = "9638f827-8935-419f-a3bf-813f2c5e64a3"
 property CanvasGroupComponent introCanvas = "9638f827-8935-419f-a3bf-813f2c5e64a3"
 property TextGUIRendererComponent introText = "7be101d3-38ac-4e2a-a4b6-c3096ae1c983"
@@ -76,6 +87,29 @@ method void OnBeginPlay()
         end)
     end
 
+    -- 처음부터 다시 -- 확인을 한 번 받습니다. 되돌릴 수 없는 동작이니까요.
+    if isvalid(self.confirmPanel) then
+        self.confirmPanel.Enable = false
+    end
+    if isvalid(self.btnReset) then
+        self.btnReset.Enable = false
+    end
+    if isvalid(self.btnResetBtn) then
+        self.resetHandler = self.btnResetBtn.Entity:ConnectEvent(ButtonClickEvent, function()
+            self:AskReset()
+        end)
+    end
+    if isvalid(self.btnConfirmYes) then
+        self.yesHandler = self.btnConfirmYes.Entity:ConnectEvent(ButtonClickEvent, function()
+            self:DoReset()
+        end)
+    end
+    if isvalid(self.btnConfirmNo) then
+        self.noHandler = self.btnConfirmNo.Entity:ConnectEvent(ButtonClickEvent, function()
+            self:CancelReset()
+        end)
+    end
+
     log("[VRF] SlimeTitle ready")
 end
 
@@ -95,6 +129,10 @@ method void OnUpdate(number delta)
             self.btnStartLabel.Text = "새로 키우기"
         end
     end
+    -- 지울 게 있을 때만 "처음부터 다시" 를 보여줍니다.
+    if isvalid(self.btnReset) then
+        self.btnReset.Enable = isReturning
+    end
     if isvalid(self.infoText) then
         if isReturning then
             local days = math.floor(_SlimeGameLogic.AgeHours / 24)
@@ -105,6 +143,44 @@ method void OnUpdate(number delta)
             self.infoText.Text = ""
         end
     end
+end
+
+@ExecSpace("ClientOnly")
+method void AskReset()
+    -- 바로 지우지 않습니다. 한 번 더 묻습니다.
+    if self.started then
+        return
+    end
+    if isvalid(self.confirmPanel) then
+        self.confirmPanel.Enable = true
+    end
+    if _SlimeConfig.UiVolume > 0 then
+        _SoundService:PlaySound(_SlimeConfig.TabSoundRuid, _SlimeConfig.UiVolume)
+    end
+    log("[VRF] reset ASK")
+end
+
+@ExecSpace("ClientOnly")
+method void CancelReset()
+    if isvalid(self.confirmPanel) then
+        self.confirmPanel.Enable = false
+    end
+    log("[VRF] reset CANCEL")
+end
+
+@ExecSpace("ClientOnly")
+method void DoReset()
+    -- 확인을 받았습니다. 서버가 지우고 바로 저장까지 합니다.
+    if isvalid(self.confirmPanel) then
+        self.confirmPanel.Enable = false
+    end
+    if _SlimeGameLogic ~= nil then
+        _SlimeGameLogic:RequestResetAll()
+    end
+    if _SlimeConfig.UiVolume > 0 then
+        _SoundService:PlaySound(_SlimeConfig.BuySoundRuid, _SlimeConfig.UiVolume)
+    end
+    log("[VRF] reset CONFIRMED -> 서버 초기화 요청")
 end
 
 @ExecSpace("ClientOnly")
@@ -238,6 +314,18 @@ method void OnEndPlay()
     if self.clickHandler ~= nil and isvalid(self.btnStart) then
         self.btnStart.Entity:DisconnectEvent(ButtonClickEvent, self.clickHandler)
         self.clickHandler = nil
+    end
+    if self.resetHandler ~= nil and isvalid(self.btnResetBtn) then
+        self.btnResetBtn.Entity:DisconnectEvent(ButtonClickEvent, self.resetHandler)
+        self.resetHandler = nil
+    end
+    if self.yesHandler ~= nil and isvalid(self.btnConfirmYes) then
+        self.btnConfirmYes.Entity:DisconnectEvent(ButtonClickEvent, self.yesHandler)
+        self.yesHandler = nil
+    end
+    if self.noHandler ~= nil and isvalid(self.btnConfirmNo) then
+        self.btnConfirmNo.Entity:DisconnectEvent(ButtonClickEvent, self.noHandler)
+        self.noHandler = nil
     end
 end
 

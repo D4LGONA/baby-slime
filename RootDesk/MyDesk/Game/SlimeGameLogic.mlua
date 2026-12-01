@@ -173,6 +173,43 @@ method void RequestBuy(string itemId)
 end
 
 @ExecSpace("Server")
+method void RequestResetAll()
+    -- "처음부터 다시". 지금까지 키운 걸 전부 버리고 새 슬라임으로 시작합니다.
+    -- 되돌릴 수 없으므로 **반드시 확인 단계를 거친 뒤에만** 불러야 합니다.
+    local beforeAge = self.AgeHours
+
+    self.Fullness = 100
+    self.Hygiene = 100
+    self.Mood = 100
+    self.Energy = 100
+    self.Weight = _SlimeConfig.StartWeight
+    self.AgeHours = 0
+    self.Soapy = 0
+    self.LightsOff = false
+    self.CurrentRoom = "food"
+    self.BestScore = 0
+    self.LastScore = 0
+    self.LastCoins = 0
+    self.LastSurvived = 0
+    self.MiniGameActive = false
+    -- 오프닝도 다시 봅니다. 새로 키우는 거니까요.
+    self.SeenIntro = false
+
+    -- 코인과 재고를 시작 상태로 (GrantStartingItems 가 둘 다 합니다)
+    self:GrantStartingItems()
+    self:PaintBackground()
+
+    -- 여기서 바로 저장합니다. 안 하면 그냥 껐을 때 예전 슬라임이 살아 돌아옵니다.
+    if _SlimeSave ~= nil then
+        _SlimeSave:ResetReport()
+        _SlimeSave:Flush(true)
+    end
+
+    log("[VRF] RESET done age " .. string.format("%.2f", beforeAge) .. " -> 0"
+        .. " coins=" .. self.Coins .. " seenIntro=" .. tostring(self.SeenIntro))
+end
+
+@ExecSpace("Server")
 method void MarkIntroSeen()
     -- 오프닝을 한 번 본 뒤로는 다시 안 보여줍니다. 저장에 같이 들어갑니다.
     if self.SeenIntro then
