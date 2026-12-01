@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "ui://debb321a-edb9-4b2f-a134-e7018dd8a114",
+  "EntryKey": "ui://2d2439d4-8e11-41be-9215-357daade5d88",
   "ContentType": "x-mod/ui",
   "Content": "",
   "Usage": 0,
@@ -14,7 +14,7 @@
     "Use": "Binary",
     "Entities": [
       {
-        "id": "debb321a-edb9-4b2f-a134-e7018dd8a114",
+        "id": "2d2439d4-8e11-41be-9215-357daade5d88",
         "path": "/ui/SlimeHUD",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.UIGroupComponent,MOD.Core.CanvasGroupComponent",
         "jsonString": {
@@ -119,7 +119,7 @@
         }
       },
       {
-        "id": "e3c45871-f91c-44bf-aac1-0c1fd47284ab",
+        "id": "bfa4cca5-a8e3-4803-aef5-d67c85951fa0",
         "path": "/ui/SlimeHUD/TitleBox",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextGUIRendererComponent",
         "jsonString": {
@@ -314,7 +314,7 @@
         }
       },
       {
-        "id": "28b222fb-b90d-4e35-aefc-f3e75326c3c1",
+        "id": "3ba939d8-df83-4837-bc83-676dcd4a2333",
         "path": "/ui/SlimeHUD/Meters",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -465,7 +465,7 @@
         }
       },
       {
-        "id": "ab09f035-e51e-4663-b8e6-d85694e0e7aa",
+        "id": "80936ae4-7135-456c-8f48-e5b0b295fac4",
         "path": "/ui/SlimeHUD/Meters/Row0",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -556,7 +556,7 @@
         }
       },
       {
-        "id": "56b4b13f-a919-4b04-8036-bf3082f9fa4a",
+        "id": "929d2658-3208-4563-8236-b1ef22d5bc00",
         "path": "/ui/SlimeHUD/Meters/Row0/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -751,7 +751,7 @@
         }
       },
       {
-        "id": "028c92d4-3c3f-40ee-ad2c-f18b46b2aba2",
+        "id": "938af724-99ba-4930-9deb-71800af7e6f0",
         "path": "/ui/SlimeHUD/Meters/Row0/Bar",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -902,7 +902,7 @@
         }
       },
       {
-        "id": "4ad78997-4ed1-4de0-a256-c7b9798cada2",
+        "id": "a4a3b7ca-7144-49ff-b2be-86ae50668799",
         "path": "/ui/SlimeHUD/Meters/Row0/Bar/Fill",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -1053,7 +1053,7 @@
         }
       },
       {
-        "id": "d144a9f1-8705-4b68-9605-c71338e098a6",
+        "id": "cda1b858-5ae8-4358-bf37-08cd2905354e",
         "path": "/ui/SlimeHUD/Meters/Row0/Value",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -1248,7 +1248,7 @@
         }
       },
       {
-        "id": "638c08f5-52ba-4c41-b151-f9020453ef63",
+        "id": "2ba3d218-2c0a-47bf-b8ab-09e5eb46e402",
         "path": "/ui/SlimeHUD/Meters/Row1",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -1339,7 +1339,7 @@
         }
       },
       {
-        "id": "67a4ad5c-bbe2-47ff-8326-4325355a2cc0",
+        "id": "10b5b8f0-a990-4a5e-8bcb-560e4c9d87d8",
         "path": "/ui/SlimeHUD/Meters/Row1/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -1534,7 +1534,7 @@
         }
       },
       {
-        "id": "116bcbee-fb56-4350-beba-cab92642730d",
+        "id": "d45a48f4-2d63-4f6c-89db-ceba8923aebf",
         "path": "/ui/SlimeHUD/Meters/Row1/Bar",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -1685,7 +1685,7 @@
         }
       },
       {
-        "id": "406481fa-98aa-40f8-9784-a7ca9c23b818",
+        "id": "e4b2a2ed-1274-446b-aecd-0c0d83ae01c3",
         "path": "/ui/SlimeHUD/Meters/Row1/Bar/Fill",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -1836,7 +1836,7 @@
         }
       },
       {
-        "id": "49efd028-3920-4b65-941f-7cd767821d52",
+        "id": "52d63631-933d-42f1-9736-1b7debafdbf2",
         "path": "/ui/SlimeHUD/Meters/Row1/Value",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -2031,7 +2031,7 @@
         }
       },
       {
-        "id": "c0f54265-b2ca-466d-a4ec-8af8668b37be",
+        "id": "0be23ce3-2e7d-4208-ae1e-9da308298fa6",
         "path": "/ui/SlimeHUD/Meters/Row2",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -2122,7 +2122,7 @@
         }
       },
       {
-        "id": "45012655-0971-44a0-a474-5723e6b0541b",
+        "id": "b5dcf251-87e0-4f52-bf7e-963cb3e89567",
         "path": "/ui/SlimeHUD/Meters/Row2/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -2317,7 +2317,7 @@
         }
       },
       {
-        "id": "afedff0b-5c47-4d69-8e14-5cec81af9b11",
+        "id": "09955184-3bff-4bff-9e4c-9e7c2408755c",
         "path": "/ui/SlimeHUD/Meters/Row2/Bar",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -2468,7 +2468,7 @@
         }
       },
       {
-        "id": "6748fa03-2f76-42df-b476-a5bae9e84266",
+        "id": "61967ccd-64d8-492c-9ab2-b983777e9265",
         "path": "/ui/SlimeHUD/Meters/Row2/Bar/Fill",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -2619,7 +2619,7 @@
         }
       },
       {
-        "id": "a3c796aa-2db1-498a-b9a1-4a1a07c8e586",
+        "id": "500ec339-d071-4460-a04d-a5aa70665457",
         "path": "/ui/SlimeHUD/Meters/Row2/Value",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -2814,7 +2814,7 @@
         }
       },
       {
-        "id": "861d205d-a8cd-44b6-94b4-ab95b6102e96",
+        "id": "95f34a82-76d2-4d46-9b87-5267a6959368",
         "path": "/ui/SlimeHUD/Meters/Row3",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -2905,7 +2905,7 @@
         }
       },
       {
-        "id": "acd5b420-3263-48b8-b2ad-7684b8f7329b",
+        "id": "ad66d0eb-eb1d-4d5b-8172-9a341eb0de21",
         "path": "/ui/SlimeHUD/Meters/Row3/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -3100,7 +3100,7 @@
         }
       },
       {
-        "id": "c681e26c-2ed3-468d-8a7c-65954ccc58fe",
+        "id": "050afba8-0d0b-4821-b634-271d95a0a7bc",
         "path": "/ui/SlimeHUD/Meters/Row3/Bar",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -3251,7 +3251,7 @@
         }
       },
       {
-        "id": "5b342ba9-902c-498a-a874-9e98c5dc3f8d",
+        "id": "ea65a4b4-2a85-4009-bcc5-c9a3905ce8c3",
         "path": "/ui/SlimeHUD/Meters/Row3/Bar/Fill",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -3402,7 +3402,7 @@
         }
       },
       {
-        "id": "3332e4f2-c67a-44f3-9863-076c11703053",
+        "id": "ed61d272-04ff-47c0-8865-d3170438b93b",
         "path": "/ui/SlimeHUD/Meters/Row3/Value",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -3597,7 +3597,7 @@
         }
       },
       {
-        "id": "2fa6bfc1-e572-4355-8297-76b6762520bc",
+        "id": "572ab2c3-9f81-4c82-8082-8e15ddb5e53f",
         "path": "/ui/SlimeHUD/TrayFood",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -3688,7 +3688,7 @@
         }
       },
       {
-        "id": "f57dcf6b-120f-4178-8833-a1713afbb280",
+        "id": "4c84cebb-1fe7-4846-b80b-ad0627046126",
         "path": "/ui/SlimeHUD/TrayFood/Slot0",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -3843,7 +3843,7 @@
         }
       },
       {
-        "id": "f6cbe85e-c860-472b-b3e9-38635d24ef86",
+        "id": "f3ba80de-21e3-412f-a878-bb2769c03f78",
         "path": "/ui/SlimeHUD/TrayFood/Slot0/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -3994,7 +3994,7 @@
         }
       },
       {
-        "id": "c2c9639b-a502-4a9d-b5c9-8edf9690f9ec",
+        "id": "217c5f35-56a5-4ebb-ab79-623073062d5f",
         "path": "/ui/SlimeHUD/TrayFood/Slot0/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -4189,7 +4189,7 @@
         }
       },
       {
-        "id": "768e3475-acbf-47d8-9344-8feefb9a4486",
+        "id": "7b1ee5ad-8c29-4f4d-a221-80cc3303432e",
         "path": "/ui/SlimeHUD/TrayFood/Slot1",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -4344,7 +4344,7 @@
         }
       },
       {
-        "id": "15a954cd-5171-4487-a6d5-ce99b1ed6437",
+        "id": "65e7f8db-83a1-4254-a2ba-251c842f9831",
         "path": "/ui/SlimeHUD/TrayFood/Slot1/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -4495,7 +4495,7 @@
         }
       },
       {
-        "id": "4aac47d7-74fc-4cff-8ccd-fce3232da707",
+        "id": "321e9add-66ee-4b6e-bf20-a58d2778b640",
         "path": "/ui/SlimeHUD/TrayFood/Slot1/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -4690,7 +4690,7 @@
         }
       },
       {
-        "id": "6f05ad61-19a9-4ab8-ab68-b6a9b37bf159",
+        "id": "a1a6b935-5ac0-4cac-b23a-7500f86b48f3",
         "path": "/ui/SlimeHUD/TrayFood/Slot2",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -4845,7 +4845,7 @@
         }
       },
       {
-        "id": "2307db8f-650b-44ad-8bbf-e8f3b0071738",
+        "id": "28554c2b-d454-463f-ac5c-203667d6abf4",
         "path": "/ui/SlimeHUD/TrayFood/Slot2/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -4996,7 +4996,7 @@
         }
       },
       {
-        "id": "f3a1aefe-62a7-4c56-a705-3faf4a563184",
+        "id": "2a06e583-8ce2-4178-a331-f649ef849aec",
         "path": "/ui/SlimeHUD/TrayFood/Slot2/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -5191,7 +5191,7 @@
         }
       },
       {
-        "id": "2af0c7c3-3e1e-4149-9a92-ad82767e61d8",
+        "id": "9d42e18e-3d40-4260-a852-46077dda95c3",
         "path": "/ui/SlimeHUD/TrayFood/Slot3",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -5346,7 +5346,7 @@
         }
       },
       {
-        "id": "ef43a3a0-6e07-4f98-8b4c-60f95cdb9a12",
+        "id": "6019c6b6-a204-4787-867a-dec84a1b20a7",
         "path": "/ui/SlimeHUD/TrayFood/Slot3/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -5497,7 +5497,7 @@
         }
       },
       {
-        "id": "6e59c09f-0fda-495f-8c8a-0b1d0ba62e7e",
+        "id": "1991e905-3568-4954-8ea6-42969605a07e",
         "path": "/ui/SlimeHUD/TrayFood/Slot3/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -5692,7 +5692,7 @@
         }
       },
       {
-        "id": "8363325c-af84-4141-bc3d-58329b3c8990",
+        "id": "0946584d-67d6-4963-8f90-4d8dd454835b",
         "path": "/ui/SlimeHUD/TrayFood/Slot4",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -5847,7 +5847,7 @@
         }
       },
       {
-        "id": "53db92bd-1b09-430e-93d8-685f9cbd6e2e",
+        "id": "f5aa1b7a-6b81-4b92-805d-d54495778812",
         "path": "/ui/SlimeHUD/TrayFood/Slot4/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -5998,7 +5998,7 @@
         }
       },
       {
-        "id": "bc20c440-99bf-4e3e-bb87-c4f246435966",
+        "id": "27fbf82a-c5fd-4b24-9b4c-aab1ca5eda57",
         "path": "/ui/SlimeHUD/TrayFood/Slot4/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -6193,7 +6193,7 @@
         }
       },
       {
-        "id": "671a45b7-0e5e-4b53-b674-2744691db3ce",
+        "id": "9216b445-ad88-4884-98a5-0bce15f07743",
         "path": "/ui/SlimeHUD/TrayFood/Slot5",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -6348,7 +6348,7 @@
         }
       },
       {
-        "id": "215f5b20-7c3b-4cba-8b78-1564c7420c41",
+        "id": "805c8d9b-91a6-45e6-b184-105f59b12682",
         "path": "/ui/SlimeHUD/TrayFood/Slot5/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -6499,7 +6499,7 @@
         }
       },
       {
-        "id": "3dea26f1-4a09-48e5-843c-55bdd77cbd71",
+        "id": "812fd343-2ec2-47df-ae4a-7584c8d3fe02",
         "path": "/ui/SlimeHUD/TrayFood/Slot5/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -6694,7 +6694,7 @@
         }
       },
       {
-        "id": "cb977a49-2123-4751-8ff2-e162ff52f8fd",
+        "id": "aec97b20-8a96-4e01-b7a6-d4b050f9f308",
         "path": "/ui/SlimeHUD/TrayBath",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -6785,7 +6785,7 @@
         }
       },
       {
-        "id": "ad63af42-1ffd-4b9b-a46e-d5e127949984",
+        "id": "08cdd83a-0557-402a-81b7-7ebfbbc71fef",
         "path": "/ui/SlimeHUD/TrayBath/Slot0",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -6940,7 +6940,7 @@
         }
       },
       {
-        "id": "390aa271-2b94-44fe-8c19-a96f93f7b7db",
+        "id": "bffe350e-3d5a-4db6-a9f9-8420edfd5afa",
         "path": "/ui/SlimeHUD/TrayBath/Slot0/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -7091,7 +7091,7 @@
         }
       },
       {
-        "id": "2feaae99-3d2f-47d1-aafd-d34f7afa8fca",
+        "id": "20579a24-4de4-45dd-9afa-9f212f4f83f2",
         "path": "/ui/SlimeHUD/TrayBath/Slot0/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -7286,7 +7286,7 @@
         }
       },
       {
-        "id": "08e4783d-c3d5-404a-80df-8737cae65a54",
+        "id": "66ac9109-724f-493b-b821-fc450f3349f4",
         "path": "/ui/SlimeHUD/TrayBath/Slot1",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -7441,7 +7441,7 @@
         }
       },
       {
-        "id": "39b20c6a-991c-4c2b-b4d5-c6562f8665ef",
+        "id": "65053810-c7d6-4fc5-b12f-a1c8589fa936",
         "path": "/ui/SlimeHUD/TrayBath/Slot1/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -7592,7 +7592,7 @@
         }
       },
       {
-        "id": "a4fdafe3-2544-43a4-938e-39bc37d5160f",
+        "id": "73916473-cb90-4dee-94bf-2fc09dcc5977",
         "path": "/ui/SlimeHUD/TrayBath/Slot1/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -7787,7 +7787,7 @@
         }
       },
       {
-        "id": "790886ca-9ef7-4508-abd3-540169947256",
+        "id": "882ce9c4-f83f-4317-9361-5f1e300c46d8",
         "path": "/ui/SlimeHUD/TrayBath/Slot2",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -7942,7 +7942,7 @@
         }
       },
       {
-        "id": "35fa102e-0a39-44cb-8405-82d26563c895",
+        "id": "f64f2bb7-c4fd-4970-b7c1-ddc257e752bf",
         "path": "/ui/SlimeHUD/TrayBath/Slot2/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -8093,7 +8093,7 @@
         }
       },
       {
-        "id": "5a69cf10-9363-4ade-8e7a-ab7b2f088000",
+        "id": "abf7e5bf-c2d7-4379-9e1e-595ea89152bf",
         "path": "/ui/SlimeHUD/TrayBath/Slot2/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -8288,7 +8288,7 @@
         }
       },
       {
-        "id": "27f5147a-6c0e-4eba-b9ab-f022ec535126",
+        "id": "3693d12e-c231-4933-b7d3-ba83408c7c81",
         "path": "/ui/SlimeHUD/TrayBath/Slot3",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -8443,7 +8443,7 @@
         }
       },
       {
-        "id": "57278b04-45a9-4c8e-85fa-3d45bc6649b7",
+        "id": "d4c9123e-95ea-443e-ac10-e5040a548990",
         "path": "/ui/SlimeHUD/TrayBath/Slot3/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -8594,7 +8594,7 @@
         }
       },
       {
-        "id": "8172d411-7e18-4287-82cf-73a889e26231",
+        "id": "528c36bd-2de8-4244-81b3-d62ded5d2d79",
         "path": "/ui/SlimeHUD/TrayBath/Slot3/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -8789,7 +8789,7 @@
         }
       },
       {
-        "id": "2a6ee9b2-5f97-4636-965a-63b6ecd2228e",
+        "id": "7bd46a88-cf86-4b57-929a-e342d5fec0a9",
         "path": "/ui/SlimeHUD/TrayBath/Slot4",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -8944,7 +8944,7 @@
         }
       },
       {
-        "id": "796c3d2b-664a-426c-b318-eafdb028ac15",
+        "id": "07c47687-8e40-45cb-aa60-351094b890f8",
         "path": "/ui/SlimeHUD/TrayBath/Slot4/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -9095,7 +9095,7 @@
         }
       },
       {
-        "id": "6657757f-3fb3-47ed-996a-ee14a5b9b5d0",
+        "id": "da83d0c9-7ff0-44d1-b153-f292ed18d226",
         "path": "/ui/SlimeHUD/TrayBath/Slot4/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -9290,7 +9290,7 @@
         }
       },
       {
-        "id": "6095c58e-3f6c-44ce-9820-dfc5844edf55",
+        "id": "58a3c48b-de06-4118-a830-04e7601d2f35",
         "path": "/ui/SlimeHUD/TrayBath/Slot5",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -9445,7 +9445,7 @@
         }
       },
       {
-        "id": "73926f70-fbdd-49f6-a2e3-0d7cccb091b8",
+        "id": "0a4ab22d-f609-40b2-a472-72eeb66720aa",
         "path": "/ui/SlimeHUD/TrayBath/Slot5/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -9596,7 +9596,7 @@
         }
       },
       {
-        "id": "65a6f1b2-40b0-48c5-ba7d-76811e7dd5ec",
+        "id": "1b97f776-2ad5-4849-810a-d38097b86738",
         "path": "/ui/SlimeHUD/TrayBath/Slot5/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -9791,7 +9791,7 @@
         }
       },
       {
-        "id": "9e362082-a338-4fc0-8055-efa400884e0e",
+        "id": "4d500762-0d94-46ca-b5c3-1fa949cf72ec",
         "path": "/ui/SlimeHUD/SleepPanel",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -9882,7 +9882,7 @@
         }
       },
       {
-        "id": "f2d0df66-3579-4bd2-b598-efc9d2d1bab8",
+        "id": "cb4c205d-f667-4a50-bf54-6fac23990c43",
         "path": "/ui/SlimeHUD/SleepPanel/BtnLight",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -10131,7 +10131,7 @@
         }
       },
       {
-        "id": "07ed578e-da2d-43fa-a6f1-b4a12134f9e5",
+        "id": "eeb8dfcf-d6e1-4f96-8174-b362978a22e1",
         "path": "/ui/SlimeHUD/GamePanel",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -10222,7 +10222,7 @@
         }
       },
       {
-        "id": "9f9b9c26-79ee-488a-a294-425091e74af4",
+        "id": "5a995f8d-ebd8-4a53-a0d2-4f8093d3aa91",
         "path": "/ui/SlimeHUD/GamePanel/BtnStart",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -10471,7 +10471,7 @@
         }
       },
       {
-        "id": "247e6ba0-7667-4b77-8e9b-2a9d51d395e5",
+        "id": "b312286e-8ccd-4c26-856e-6d88e5a10b0c",
         "path": "/ui/SlimeHUD/GamePanel/Best",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextGUIRendererComponent",
         "jsonString": {
@@ -10507,11 +10507,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 440.0,
+                "x": 315.0,
                 "y": 60.0
               },
               "OffsetMin": {
-                "x": 80.0,
+                "x": 65.0,
                 "y": -60.0
               },
               "Pivot": {
@@ -10519,7 +10519,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 360.0,
+                "x": 250.0,
                 "y": 120.0
               },
               "UIMode": 1,
@@ -10530,7 +10530,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 260.0,
+                "x": 190.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -10539,7 +10539,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 260.0,
+                "x": 190.0,
                 "y": 75.0,
                 "z": 0.0
               },
@@ -10630,11 +10630,11 @@
                 "b": 1.0,
                 "a": 1.0
               },
-              "FontSize": 30.0,
+              "FontSize": 26.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
-              "MaxSize": 42.0,
+              "MaxSize": 40.0,
               "MinSize": 10.0,
               "OrderInLayer": 0,
               "OutlineColor": {
@@ -10666,7 +10666,797 @@
         }
       },
       {
-        "id": "d88b105b-c84b-4374-92c8-45c99edcc649",
+        "id": "89900fc5-eb3f-4349-b4a8-3e3c6cd9afb8",
+        "path": "/ui/SlimeHUD/GamePanel/Coin",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextGUIRendererComponent",
+        "jsonString": {
+          "name": "Coin",
+          "path": "/ui/SlimeHUD/GamePanel/Coin",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 2,
+          "pathConstraints": "////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 575.0,
+                "y": 60.0
+              },
+              "OffsetMin": {
+                "x": 325.0,
+                "y": -60.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 250.0,
+                "y": 120.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 450.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 450.0,
+                "y": 75.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "2860136c06ab075439721c027de365af"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 0.06,
+                "g": 0.06,
+                "b": 0.12,
+                "a": 0.55
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextGUIRendererComponent",
+              "BestFit": false,
+              "ConstraintX": 100.0,
+              "ConstraintY": 100.0,
+              "FaceDilate": 0.0,
+              "Font": "Default",
+              "FontColor": {
+                "r": 0.9607843,
+                "g": 0.6509804,
+                "b": 0.137254909,
+                "a": 1.0
+              },
+              "FontSize": 26.0,
+              "FontStyle": 1,
+              "HorizontalAlignment": 2,
+              "IgnoreMapLayerCheck": false,
+              "MaxSize": 40.0,
+              "MinSize": 10.0,
+              "OrderInLayer": 0,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 0.0,
+              "Overflow": 0,
+              "OverrideSorting": false,
+              "Padding": {
+                "left": 0,
+                "right": 0,
+                "top": 0,
+                "bottom": 0
+              },
+              "SizeFit": false,
+              "SortingLayer": "UI",
+              "Text": "코인  0",
+              "Underlay": false,
+              "UseConstraintX": false,
+              "UseConstraintY": false,
+              "VerticalAlignment": 512,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "8396b502-92bf-4695-90d6-7fd7821d9c9f",
+        "path": "/ui/SlimeHUD/ResultPanel",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "ResultPanel",
+          "path": "/ui/SlimeHUD/ResultPanel",
+          "nameEditable": true,
+          "enable": false,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 6,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 350.0,
+                "y": 240.0
+              },
+              "OffsetMin": {
+                "x": -350.0,
+                "y": 0.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 700.0,
+                "y": 240.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 120.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": 120.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "2860136c06ab075439721c027de365af"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 0.06,
+                "g": 0.06,
+                "b": 0.12,
+                "a": 0.85
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "4a60e07b-5720-4b36-b758-c9869f0cd110",
+        "path": "/ui/SlimeHUD/ResultPanel/Text",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Text",
+          "path": "/ui/SlimeHUD/ResultPanel/Text",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UITextGUIRenderer",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uitextguirenderer",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 320.0,
+                "y": 90.0
+              },
+              "OffsetMin": {
+                "x": -320.0,
+                "y": 0.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 640.0,
+                "y": 90.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 45.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": 45.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextGUIRendererComponent",
+              "BestFit": false,
+              "ConstraintX": 100.0,
+              "ConstraintY": 100.0,
+              "FaceDilate": 0.0,
+              "Font": "Default",
+              "FontColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FontSize": 38.0,
+              "FontStyle": 1,
+              "HorizontalAlignment": 2,
+              "IgnoreMapLayerCheck": false,
+              "MaxSize": 50.0,
+              "MinSize": 10.0,
+              "OrderInLayer": 0,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 0.0,
+              "Overflow": 0,
+              "OverrideSorting": false,
+              "Padding": {
+                "left": 0,
+                "right": 0,
+                "top": 0,
+                "bottom": 0
+              },
+              "SizeFit": false,
+              "SortingLayer": "UI",
+              "Text": "",
+              "Underlay": false,
+              "UseConstraintX": false,
+              "UseConstraintY": false,
+              "VerticalAlignment": 512,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": ""
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 0.101960786,
+                "g": 0.101960786,
+                "b": 0.101960786,
+                "a": 0.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "9622a276-3b3b-48e3-83bc-e0629c844982",
+        "path": "/ui/SlimeHUD/ResultPanel/BtnClose",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
+        "jsonString": {
+          "name": "BtnClose",
+          "path": "/ui/SlimeHUD/ResultPanel/BtnClose",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 1,
+          "pathConstraints": "////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UIButton",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uibutton",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 140.0,
+                "y": -15.0
+              },
+              "OffsetMin": {
+                "x": -140.0,
+                "y": -105.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 280.0,
+                "y": 90.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -60.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -60.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "2860136c06ab075439721c027de365af"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 0.545098066,
+                "g": 0.7647059,
+                "b": 0.2901961,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": true,
+              "Type": 1,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ButtonComponent",
+              "Colors": {
+                "NormalColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "HighlightedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "PressedColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 1.0
+                },
+                "SelectedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "DisabledColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 0.5019608
+                },
+                "ColorMultiplier": 1.0,
+                "FadeDuration": 0.1
+              },
+              "IgnoreMapLayerCheck": false,
+              "ImageRUIDs": {
+                "HighlightedSprite": null,
+                "PressedSprite": null,
+                "SelectedSprite": null,
+                "DisabledSprite": null
+              },
+              "KeyCode": 0,
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "SortingLayer": "UI",
+              "Transition": 1,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextGUIRendererComponent",
+              "BestFit": false,
+              "ConstraintX": 100.0,
+              "ConstraintY": 100.0,
+              "FaceDilate": 0.0,
+              "Font": "Default",
+              "FontColor": {
+                "r": 0.07450981,
+                "g": 0.227450982,
+                "b": 0.09019608,
+                "a": 1.0
+              },
+              "FontSize": 32.0,
+              "FontStyle": 0,
+              "HorizontalAlignment": 2,
+              "IgnoreMapLayerCheck": false,
+              "MaxSize": 44.0,
+              "MinSize": 10.0,
+              "OrderInLayer": 0,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 0.0,
+              "Overflow": 0,
+              "OverrideSorting": false,
+              "Padding": {
+                "left": 0,
+                "right": 0,
+                "top": 0,
+                "bottom": 0
+              },
+              "SizeFit": false,
+              "SortingLayer": "UI",
+              "Text": "확인",
+              "Underlay": false,
+              "UseConstraintX": false,
+              "UseConstraintY": false,
+              "VerticalAlignment": 512,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "91bb6da6-5cc2-4d1a-bdf9-ea910c147a3a",
         "path": "/ui/SlimeHUD/PlayHud",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -10676,7 +11466,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 6,
+          "displayOrder": 7,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -10757,12 +11547,12 @@
         }
       },
       {
-        "id": "8d7beff9-4905-43cd-a142-dfe98c6a39f4",
-        "path": "/ui/SlimeHUD/PlayHud/Time",
+        "id": "0c0123ac-03c1-4891-b84a-3994e817f509",
+        "path": "/ui/SlimeHUD/PlayHud/Lives",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextGUIRendererComponent",
         "jsonString": {
-          "name": "Time",
-          "path": "/ui/SlimeHUD/PlayHud/Time",
+          "name": "Lives",
+          "path": "/ui/SlimeHUD/PlayHud/Lives",
           "nameEditable": true,
           "enable": true,
           "visible": true,
@@ -10912,8 +11702,8 @@
               "Font": "Default",
               "FontColor": {
                 "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "g": 0.5019608,
+                "b": 0.670588255,
                 "a": 1.0
               },
               "FontSize": 40.0,
@@ -10940,7 +11730,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "30초",
+              "Text": "목숨 3",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -10952,7 +11742,7 @@
         }
       },
       {
-        "id": "80eda9fe-59a1-4a37-8137-11466e7d9c6f",
+        "id": "f990b7de-8576-4659-8fd6-22e95327c663",
         "path": "/ui/SlimeHUD/PlayHud/Score",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextGUIRendererComponent",
         "jsonString": {
@@ -11147,7 +11937,7 @@
         }
       },
       {
-        "id": "7f2b5336-40d0-45af-a3e8-9e0ff8f0627f",
+        "id": "f6fec5cd-bcc5-4d7c-b8b2-7b09f80ccd2a",
         "path": "/ui/SlimeHUD/GameTouch",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -11157,7 +11947,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 7,
+          "displayOrder": 8,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -11302,7 +12092,7 @@
         }
       },
       {
-        "id": "9eae5a29-c1ee-4672-a0e2-ba646dad3e32",
+        "id": "8cc25ff8-6a92-4fa0-9c04-4903d7443682",
         "path": "/ui/SlimeHUD/Drops",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -11312,7 +12102,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 8,
+          "displayOrder": 9,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -11393,7 +12183,7 @@
         }
       },
       {
-        "id": "d9e214f1-9af2-4790-b162-8d72ca4bf9b5",
+        "id": "0442831e-21bc-4131-ade8-43e8f7ea4a98",
         "path": "/ui/SlimeHUD/Drops/Drop0",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -11544,7 +12334,7 @@
         }
       },
       {
-        "id": "fe158f41-82f1-4d1c-9654-e7d3467fa75c",
+        "id": "266130ed-f5fc-4813-b26c-1776fad62753",
         "path": "/ui/SlimeHUD/Drops/Drop1",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -11695,7 +12485,7 @@
         }
       },
       {
-        "id": "0d5f9e14-b90a-41cf-9430-547047f66efb",
+        "id": "fb9c2eb7-746e-4599-8866-c032e35f0316",
         "path": "/ui/SlimeHUD/Drops/Drop2",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -11846,7 +12636,7 @@
         }
       },
       {
-        "id": "96820efc-4fcd-4925-b60a-1f45be98b421",
+        "id": "cef2138a-2615-44f6-bed8-7ab75025d4fd",
         "path": "/ui/SlimeHUD/Drops/Drop3",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -11997,7 +12787,7 @@
         }
       },
       {
-        "id": "796156e2-c9bd-4186-9e6b-d0208ea0b518",
+        "id": "0880a29e-00a4-4da8-852e-0fff89535692",
         "path": "/ui/SlimeHUD/Drops/Drop4",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12148,7 +12938,7 @@
         }
       },
       {
-        "id": "1a053032-e05a-478e-80ad-637e6518db69",
+        "id": "a8c2b5e9-3df8-4865-b91d-ac0817a97f51",
         "path": "/ui/SlimeHUD/Drops/Drop5",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12299,7 +13089,7 @@
         }
       },
       {
-        "id": "e150b679-3fcc-4381-a54e-3e1d5845f2e3",
+        "id": "82a4aeaf-e11a-41e1-8f4d-d2b0755c2f58",
         "path": "/ui/SlimeHUD/Drops/Drop6",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12450,7 +13240,7 @@
         }
       },
       {
-        "id": "cd05a2d8-5e8f-4479-84cd-8ed9fa3aa8d1",
+        "id": "a3961841-d0ad-4eac-a450-4e1f8b382b0e",
         "path": "/ui/SlimeHUD/Drops/Drop7",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12601,7 +13391,7 @@
         }
       },
       {
-        "id": "692b0381-5982-43e9-9fe4-800a7ff7926b",
+        "id": "c15d7b21-901e-401c-851c-f1d5f5854758",
         "path": "/ui/SlimeHUD/Drops/Drop8",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12752,7 +13542,7 @@
         }
       },
       {
-        "id": "a1b9bbca-ad1a-444e-b7f3-6053500b5220",
+        "id": "5a1d2adf-8488-4930-bc43-a146efb749ae",
         "path": "/ui/SlimeHUD/Drops/Drop9",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12903,7 +13693,7 @@
         }
       },
       {
-        "id": "c9f10045-fccd-4bf3-93fc-777ec7db6b73",
+        "id": "d13255fe-3067-4704-8874-f5d76a2505ba",
         "path": "/ui/SlimeHUD/RoomTabs",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -12913,7 +13703,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 9,
+          "displayOrder": 10,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -12994,7 +13784,7 @@
         }
       },
       {
-        "id": "6050a7d7-3d5f-4af8-a3a4-18d3cec741f5",
+        "id": "c307cdf9-979a-4e08-8a07-09a4e060225b",
         "path": "/ui/SlimeHUD/RoomTabs/TabFood",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -13243,7 +14033,7 @@
         }
       },
       {
-        "id": "e9df8fe4-f237-4f6a-95d4-891499a605ec",
+        "id": "3907338c-6fb4-45a3-96f6-242663420187",
         "path": "/ui/SlimeHUD/RoomTabs/TabBath",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -13492,7 +14282,7 @@
         }
       },
       {
-        "id": "c08664b6-d1fc-46bd-bc48-8499be676149",
+        "id": "ca5ee47c-bac8-4d05-97d5-cc905b81fbb4",
         "path": "/ui/SlimeHUD/RoomTabs/TabSleep",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -13741,7 +14531,7 @@
         }
       },
       {
-        "id": "3b916122-0aa4-4135-b21f-66a7511a5992",
+        "id": "840c6338-09ef-4cb4-8dd8-308a9c74ffc0",
         "path": "/ui/SlimeHUD/RoomTabs/TabGame",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -13990,7 +14780,7 @@
         }
       },
       {
-        "id": "9833e474-3acb-492b-86c0-db2d2104325c",
+        "id": "d0c222dc-709b-4155-ae83-cac77b4beb8b",
         "path": "/ui/SlimeHUD/AwayReport",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextGUIRendererComponent",
         "jsonString": {
@@ -14000,7 +14790,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 10,
+          "displayOrder": 11,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -14185,7 +14975,7 @@
         }
       },
       {
-        "id": "dc643db4-728a-4a7d-b54b-3d585c635bbd",
+        "id": "ca3c9115-0bea-48ed-903f-7b46878d67db",
         "path": "/ui/SlimeHUD/DragGhost",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -14195,7 +14985,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 11,
+          "displayOrder": 12,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -14336,7 +15126,7 @@
         }
       },
       {
-        "id": "5b709661-a36d-46b5-8347-b35b0cafad77",
+        "id": "a8ceb006-181d-4596-9832-5b302bd93c97",
         "path": "/ui/SlimeHUD/Controller",
         "componentNames": "MOD.Core.UITransformComponent,script.SlimeHUD",
         "jsonString": {
@@ -14346,7 +15136,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 12,
+          "displayOrder": 13,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -14431,7 +15221,7 @@
         }
       },
       {
-        "id": "748bb57e-1655-4a9c-a23d-7d07e9dcc370",
+        "id": "b8aaad54-e5b1-4e81-ae03-a16a1794d2b4",
         "path": "/ui/SlimeHUD/RoomController",
         "componentNames": "MOD.Core.UITransformComponent,script.SlimeRoomUI",
         "jsonString": {
@@ -14441,7 +15231,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 13,
+          "displayOrder": 14,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -14526,7 +15316,7 @@
         }
       },
       {
-        "id": "3caafab0-cff8-4257-9d70-c7195654aaef",
+        "id": "23ced45c-65fe-4fa8-9d62-289a742309a5",
         "path": "/ui/SlimeHUD/GameController",
         "componentNames": "MOD.Core.UITransformComponent,script.SlimeMiniGame",
         "jsonString": {
@@ -14536,7 +15326,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 14,
+          "displayOrder": 15,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {

@@ -63,6 +63,7 @@ method table BuildPayload()
     t["soapy"] = g.Soapy
     t["lights"] = g.LightsOff
     t["best"] = g.BestScore
+    t["coins"] = g.Coins
     t["at"] = DateTime.UtcNow.Elapsed
     return t
 end
@@ -128,6 +129,7 @@ method void LoadFor(string profileCode)
     g.Soapy = t["soapy"] or 0
     g.LightsOff = t["lights"] or false
     g.BestScore = t["best"] or 0
+    g.Coins = t["coins"] or 0
     g:PaintBackground()
 
     -- 꺼놨던 시간 = 지금 - 마지막 저장 시각. DateTime.UtcNow.Elapsed 는 밀리초이고

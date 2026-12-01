@@ -1,58 +1,71 @@
 @Component
 script SlimeMiniGame extends Component
 
--- 먹이 받기. 위에서 음식이 떨어지고, 슬라임을 좌우로 끌어서 받습니다 (Pou 의 Food Drop).
+-- 먹이 받기. 전용 맵(minigame)으로 넘어가서 플레이합니다.
 --
--- 떨어지는 음식은 **UI 스프라이트 풀**입니다. 월드에 엔티티를 스폰하지 않고
--- .ui 에 미리 만들어둔 Drop0..N 을 켜고 끄며 재사용합니다 -- 스폰 비용이 없고
--- 슬라임과의 충돌도 이미 쓰고 있는 월드->UI 투영으로 처리됩니다.
+--  * 슬라임의 Y 는 맵에 박혀 있고 바뀌지 않습니다. X 만 **커서를 따라갑니다**
+--    (PC 는 누르지 않아도 따라오고, 모바일은 손가락 드래그)
+--  * 시간 제한 없음. 목숨 3개가 다하면 끝
+--  * 좋은 걸 놓치거나 나쁜 걸 먹으면 목숨 하나
+--  * 버틴 시간 + 받은 개수만큼 코인
 --
--- 음식 종류는 Data/ItemTable.csv 의 room=food 행에서 가져옵니다 (하드코딩 없음).
+-- 낙하물은 .ui 에 미리 만들어둔 UI 스프라이트 풀을 켜고 끄며 재사용합니다.
+-- 어떤 게 떨어질지는 ItemTable.csv 의 drop 열(good/bad)이 정합니다.
 
-property Entity gamePanel = "07ed578e-da2d-43fa-a6f1-b4a12134f9e5"
-property ButtonComponent btnStart = "9f9b9c26-79ee-488a-a294-425091e74af4"
-property TextGUIRendererComponent bestText = "247e6ba0-7667-4b77-8e9b-2a9d51d395e5"
+property Entity gamePanel = "eeb8dfcf-d6e1-4f96-8174-b362978a22e1"
+property ButtonComponent btnStart = "5a995f8d-ebd8-4a53-a0d2-4f8093d3aa91"
+property TextGUIRendererComponent bestText = "b312286e-8ccd-4c26-856e-6d88e5a10b0c"
+property TextGUIRendererComponent coinText = "89900fc5-eb3f-4349-b4a8-3e3c6cd9afb8"
 
-property Entity playHud = "d88b105b-c84b-4374-92c8-45c99edcc649"
-property TextGUIRendererComponent timeText = "8d7beff9-4905-43cd-a142-dfe98c6a39f4"
-property TextGUIRendererComponent scoreText = "80eda9fe-59a1-4a37-8137-11466e7d9c6f"
+property Entity playHud = "91bb6da6-5cc2-4d1a-bdf9-ea910c147a3a"
+property TextGUIRendererComponent livesText = "0c0123ac-03c1-4891-b84a-3994e817f509"
+property TextGUIRendererComponent scoreText = "f990b7de-8576-4659-8fd6-22e95327c663"
 
-property Entity dropRoot = "9eae5a29-c1ee-4672-a0e2-ba646dad3e32"
-property Entity touchArea = "7f2b5336-40d0-45af-a3e8-9e0ff8f0627f"
+property Entity resultPanel = "8396b502-92bf-4695-90d6-7fd7821d9c9f"
+property TextGUIRendererComponent resultText = "4a60e07b-5720-4b36-b758-c9869f0cd110"
+property ButtonComponent btnResultClose = "9622a276-3b3b-48e3-83bc-e0629c844982"
+
+property Entity dropRoot = "8cc25ff8-6a92-4fa0-9c04-4903d7443682"
+property Entity touchArea = "f6fec5cd-bcc5-4d7c-b8b2-7b09f80ccd2a"
 
 property table drops = {}
-property table foodRuids = {}
+property table goodItems = {}
+property table badItems = {}
 property table handlers = {}
 
 property boolean playing = false
-property number timeLeft = 0
+property number survived = 0
 property number spawnLeft = 0
 property integer score = 0
+property integer lives = 3
 property number moveAccum = 0
 property number pendingTargetX = 0
 property boolean hasPendingTarget = false
 property integer shownBest = -1
+property integer shownCoins = -1
+property boolean isMobile = false
 
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
     self.drops = {}
-    self.foodRuids = {}
+    self.goodItems = {}
+    self.badItems = {}
     self.handlers = {}
     self.playing = false
     self.score = 0
 
-    -- 떨어뜨릴 음식 그림을 CSV 에서 가져옵니다.
+    -- PC 는 커서를 그냥 따라가고, 모바일은 커서가 없으니 드래그로 받습니다.
+    self.isMobile = _ApplicationService:IsMobilePlatform()
+
     if _SlimeGameLogic ~= nil then
-        for _, item in ipairs(_SlimeGameLogic:GetRoomItems("food")) do
-            table.insert(self.foodRuids, item.ruid)
-        end
+        self.goodItems = _SlimeGameLogic:GetDropItems("good")
+        self.badItems = _SlimeGameLogic:GetDropItems("bad")
     end
 
-    -- 낙하물 풀: .ui 에 미리 만들어둔 자식들을 전부 꺼둡니다.
     if isvalid(self.dropRoot) then
         for _, d in ipairs(self.dropRoot.Children:ToTable()) do
             d.Enable = false
-            table.insert(self.drops, { ent = d, alive = false, x = 0, y = 0 })
+            table.insert(self.drops, { ent = d, alive = false, bad = false, x = 0, y = 0 })
         end
     end
 
@@ -60,8 +73,12 @@ method void OnBeginPlay()
         local h = self.btnStart.Entity:ConnectEvent(ButtonClickEvent, function() self:StartGame() end)
         table.insert(self.handlers, { ent = self.btnStart.Entity, ev = ButtonClickEvent, h = h })
     end
+    if isvalid(self.btnResultClose) then
+        local h = self.btnResultClose.Entity:ConnectEvent(ButtonClickEvent, function() self:CloseResult() end)
+        table.insert(self.handlers, { ent = self.btnResultClose.Entity, ev = ButtonClickEvent, h = h })
+    end
 
-    -- 조종용 전체 화면 터치 영역. 게임 중에만 켜집니다.
+    -- 모바일용 드래그 영역. PC 에서는 커서 추적만으로 충분합니다.
     if isvalid(self.touchArea) then
         local hd = self.touchArea:ConnectEvent(UITouchDragEvent, function(event) self:OnAim(event) end)
         local hdn = self.touchArea:ConnectEvent(UITouchDownEvent, function(event) self:OnAim(event) end)
@@ -73,8 +90,13 @@ method void OnBeginPlay()
     if isvalid(self.playHud) then
         self.playHud.Enable = false
     end
+    if isvalid(self.resultPanel) then
+        self.resultPanel.Enable = false
+    end
 
-    log("[VRF] SlimeMiniGame ready pool=" .. #self.drops .. " foods=" .. #self.foodRuids)
+    log("[VRF] SlimeMiniGame ready pool=" .. #self.drops
+        .. " good=" .. #self.goodItems .. " bad=" .. #self.badItems
+        .. " mobile=" .. tostring(self.isMobile))
 end
 
 @ExecSpace("ClientOnly")
@@ -84,7 +106,8 @@ method void StartGame()
     end
     self.playing = true
     self.score = 0
-    self.timeLeft = _SlimeConfig.MiniGameSeconds
+    self.lives = _SlimeConfig.MiniGameLives
+    self.survived = 0
     self.spawnLeft = 0
     self.moveAccum = 0
 
@@ -96,15 +119,19 @@ method void StartGame()
     if isvalid(self.gamePanel) then
         self.gamePanel.Enable = false
     end
+    if isvalid(self.resultPanel) then
+        self.resultPanel.Enable = false
+    end
     if isvalid(self.playHud) then
         self.playHud.Enable = true
     end
     if isvalid(self.touchArea) then
-        self.touchArea.Enable = true
+        self.touchArea.Enable = self.isMobile
     end
 
+    -- 서버가 플레이어를 미니게임 맵으로 보냅니다.
     _SlimeGameLogic:RequestMiniGameStart()
-    log("[VRF] miniGame client START seconds=" .. self.timeLeft)
+    log("[VRF] miniGame client START lives=" .. self.lives)
 end
 
 @ExecSpace("ClientOnly")
@@ -120,30 +147,54 @@ method void EndGame()
     if isvalid(self.playHud) then
         self.playHud.Enable = false
     end
+
+    -- 서버가 코인을 계산하고 집으로 돌려보냅니다.
+    _SlimeGameLogic:RequestMiniGameEnd(self.score, self.survived)
+
+    if isvalid(self.resultText) then
+        local sec = math.floor(self.survived)
+        self.resultText.Text = sec .. "초 버팀   " .. self.score .. "개 받음"
+    end
+    if isvalid(self.resultPanel) then
+        self.resultPanel.Enable = true
+    end
+    log("[VRF] miniGame client END score=" .. self.score .. " survived=" .. self.survived)
+end
+
+@ExecSpace("ClientOnly")
+method void CloseResult()
+    if isvalid(self.resultPanel) then
+        self.resultPanel.Enable = false
+    end
     if isvalid(self.gamePanel) then
         self.gamePanel.Enable = true
     end
-
-    _SlimeGameLogic:RequestMiniGameEnd(self.score)
-    log("[VRF] miniGame client END score=" .. self.score)
 end
 
 @ExecSpace("ClientOnly")
 method void OnAim(UITouchDragEvent event)
-    -- 손가락 가로 위치를 월드 X 로 바꿔 서버에 보냅니다. 매 프레임 보내지 않고
-    -- MiniGameMoveTickSeconds 간격으로 모아 보냅니다.
+    -- 모바일 경로: 손가락 가로 위치.
     if not self.playing then
         return
     end
-    local world = _UILogic:ScreenToWorldPosition(event.TouchPoint)
-    self.pendingTargetX = world.x
+    self.pendingTargetX = _UILogic:ScreenToWorldPosition(event.TouchPoint).x
+    self.hasPendingTarget = true
+end
+
+@ExecSpace("ClientOnly")
+method void TrackCursor()
+    -- PC 경로: 누르지 않아도 커서를 따라갑니다.
+    if self.isMobile then
+        return
+    end
+    local cursor = _InputService:GetCursorPosition()
+    self.pendingTargetX = _UILogic:ScreenToWorldPosition(cursor).x
     self.hasPendingTarget = true
 end
 
 @ExecSpace("ClientOnly")
 method number SlimeUIY()
-    -- 슬라임 몸통 중심의 UI 세로 좌표. 받았는지 판정하는 기준선입니다.
-    local slime = _EntityService:GetEntityByPath(_SlimeConfig.SlimePath)
+    local slime = _EntityService:GetEntityByPath(_SlimeConfig.MiniGameSlimePath)
     if slime == nil then
         return -200
     end
@@ -155,7 +206,7 @@ end
 
 @ExecSpace("ClientOnly")
 method number SlimeUIX()
-    local slime = _EntityService:GetEntityByPath(_SlimeConfig.SlimePath)
+    local slime = _EntityService:GetEntityByPath(_SlimeConfig.MiniGameSlimePath)
     if slime == nil then
         return 0
     end
@@ -166,20 +217,44 @@ end
 
 @ExecSpace("ClientOnly")
 method void SpawnDrop()
-    -- 꺼져 있는 풀 하나를 찾아 화면 위에서 떨어뜨립니다. 다 쓰고 있으면 그냥 건너뜁니다.
+    -- 꺼져 있는 풀 하나를 찾아 떨어뜨립니다. 나쁜 것이 섞이는 비율은 설정값.
+    local bad = false
+    if #self.badItems > 0 and _UtilLogic:RandomDouble() < _SlimeConfig.MiniGameBadChance then
+        bad = true
+    end
+
+    local pool = self.goodItems
+    if bad then
+        pool = self.badItems
+    end
+    if #pool == 0 then
+        return
+    end
+
     for _, d in ipairs(self.drops) do
         if not d.alive then
             d.alive = true
-            d.x = _UtilLogic:RandomIntegerRange(-820, 820)
+            d.bad = bad
+            -- 낙하 범위를 슬라임이 닿을 수 있는 범위에 맞춥니다.
+            -- 월드 1단위 = UI 150픽셀. 안 맞추면 못 받는 자리에 떨어져서 억울합니다.
+            local reach = math.floor(_SlimeConfig.MiniGameSlimeMaxX * 150)
+            d.x = _UtilLogic:RandomIntegerRange(-reach, reach)
             d.y = 620
-            local ruid = self.foodRuids[_UtilLogic:RandomIntegerRange(1, #self.foodRuids)]
-            if ruid ~= nil then
-                d.ent.SpriteGUIRendererComponent.ImageRUID = DataRef(ruid)
-            end
+            local item = pool[_UtilLogic:RandomIntegerRange(1, #pool)]
+            d.ent.SpriteGUIRendererComponent.ImageRUID = DataRef(item.ruid)
             d.ent.UITransformComponent.anchoredPosition = Vector2(d.x, d.y)
             d.ent.Enable = true
             return
         end
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void LoseLife(string reason)
+    self.lives = self.lives - 1
+    log("[VRF] miniGame life lost (" .. reason .. ") left=" .. self.lives)
+    if self.lives <= 0 then
+        self:EndGame()
     end
 end
 
@@ -189,10 +264,10 @@ method void OnUpdate(number delta)
         return
     end
 
-    -- 최고 기록은 서버가 갱신하므로 @Sync 로 돌아올 때까지 기다렸다가 표시합니다.
-    -- 판이 끝난 직후 바로 읽으면 아직 옛 값이라 갱신이 안 보입니다.
-    if self.shownBest ~= _SlimeGameLogic.BestScore then
+    -- 최고 기록 / 코인 표시는 서버 값이 돌아올 때 갱신합니다.
+    if self.shownBest ~= _SlimeGameLogic.BestScore or self.shownCoins ~= _SlimeGameLogic.Coins then
         self.shownBest = _SlimeGameLogic.BestScore
+        self.shownCoins = _SlimeGameLogic.Coins
         self:RefreshPanel()
     end
 
@@ -200,7 +275,10 @@ method void OnUpdate(number delta)
         return
     end
 
-    -- 손가락 위치 전송 (묶어서)
+    self.survived = self.survived + delta
+    self:TrackCursor()
+
+    -- 커서/손가락 위치 전송 (묶어서)
     self.moveAccum = self.moveAccum + delta
     if self.hasPendingTarget and self.moveAccum >= _SlimeConfig.MiniGameMoveTickSeconds then
         self.moveAccum = 0
@@ -208,18 +286,23 @@ method void OnUpdate(number delta)
         _SlimeGameLogic:RequestMiniGameMove(self.pendingTargetX)
     end
 
-    -- 새 음식 떨어뜨리기
+    -- 오래 버틸수록 조금씩 빨라집니다.
+    local interval = _SlimeConfig.MiniGameSpawnInterval
+        - (self.survived / 60) * _SlimeConfig.MiniGameSpawnSpeedUpPerMinute
+    if interval < _SlimeConfig.MiniGameSpawnIntervalMin then
+        interval = _SlimeConfig.MiniGameSpawnIntervalMin
+    end
+
     self.spawnLeft = self.spawnLeft - delta
     if self.spawnLeft <= 0 then
-        self.spawnLeft = _SlimeConfig.MiniGameSpawnInterval
+        self.spawnLeft = interval
         self:SpawnDrop()
     end
 
-    -- 낙하 + 받기 판정
     local slimeY = self:SlimeUIY()
     local slimeX = self:SlimeUIX()
     for _, d in ipairs(self.drops) do
-        if d.alive then
+        if d.alive and self.playing then
             d.y = d.y - _SlimeConfig.MiniGameFallSpeed * delta
             d.ent.UITransformComponent.anchoredPosition = Vector2(d.x, d.y)
 
@@ -235,39 +318,41 @@ method void OnUpdate(number delta)
             if dy <= _SlimeConfig.MiniGameCatchHalfHeight and dx <= _SlimeConfig.MiniGameCatchHalfWidth then
                 d.alive = false
                 d.ent.Enable = false
-                self.score = self.score + 1
-                _SlimeGameLogic:RequestMiniGameCatch()
+                if d.bad then
+                    self:LoseLife("ate bad")
+                else
+                    self.score = self.score + 1
+                    _SlimeGameLogic:RequestMiniGameCatch()
+                end
             elseif d.y < slimeY - 320 then
-                -- 놓침
                 d.alive = false
                 d.ent.Enable = false
+                -- 나쁜 건 놓쳐야 정상입니다. 좋은 것만 놓치면 목숨이 깎입니다.
+                if not d.bad then
+                    self:LoseLife("missed food")
+                end
             end
         end
     end
 
-    -- 남은 시간
-    self.timeLeft = self.timeLeft - delta
-    if isvalid(self.timeText) then
-        local t = math.ceil(self.timeLeft)
-        if t < 0 then
-            t = 0
-        end
-        self.timeText.Text = t .. "초"
+    if isvalid(self.livesText) then
+        self.livesText.Text = "목숨 " .. self.lives
     end
     if isvalid(self.scoreText) then
         self.scoreText.Text = self.score .. "개"
-    end
-
-    if self.timeLeft <= 0 then
-        self:EndGame()
     end
 end
 
 @ExecSpace("ClientOnly")
 method void RefreshPanel()
-    -- 게임 탭을 열 때 최고 기록을 갱신합니다.
-    if isvalid(self.bestText) and _SlimeGameLogic ~= nil then
+    if _SlimeGameLogic == nil then
+        return
+    end
+    if isvalid(self.bestText) then
         self.bestText.Text = "최고 기록  " .. _SlimeGameLogic.BestScore .. "개"
+    end
+    if isvalid(self.coinText) then
+        self.coinText.Text = "코인  " .. _SlimeGameLogic.Coins
     end
 end
 

@@ -7,16 +7,16 @@ script SlimeHUD extends Component
 -- server, and a script-level annotation does NOT propagate to lifecycle callbacks.
 
 -- Gauge fills. Bound to the Fill entity under each row's Bar; width carries the ratio.
-property UITransformComponent fillFullness = "4ad78997-4ed1-4de0-a256-c7b9798cada2"
-property UITransformComponent fillHygiene = "406481fa-98aa-40f8-9784-a7ca9c23b818"
-property UITransformComponent fillMood = "6748fa03-2f76-42df-b476-a5bae9e84266"
-property UITransformComponent fillEnergy = "5b342ba9-902c-498a-a874-9e98c5dc3f8d"
+property UITransformComponent fillFullness = "a4a3b7ca-7144-49ff-b2be-86ae50668799"
+property UITransformComponent fillHygiene = "e4b2a2ed-1274-446b-aecd-0c0d83ae01c3"
+property UITransformComponent fillMood = "61967ccd-64d8-492c-9ab2-b983777e9265"
+property UITransformComponent fillEnergy = "ea65a4b4-2a85-4009-bcc5-c9a3905ce8c3"
 
 -- Numeric readouts beside each bar.
-property TextGUIRendererComponent valFullness = "d144a9f1-8705-4b68-9605-c71338e098a6"
-property TextGUIRendererComponent valHygiene = "49efd028-3920-4b65-941f-7cd767821d52"
-property TextGUIRendererComponent valMood = "a3c796aa-2db1-498a-b9a1-4a1a07c8e586"
-property TextGUIRendererComponent valEnergy = "3332e4f2-c67a-44f3-9863-076c11703053"
+property TextGUIRendererComponent valFullness = "cda1b858-5ae8-4358-bf37-08cd2905354e"
+property TextGUIRendererComponent valHygiene = "52d63631-933d-42f1-9736-1b7debafdbf2"
+property TextGUIRendererComponent valMood = "500ec339-d071-4460-a04d-a5aa70665457"
+property TextGUIRendererComponent valEnergy = "ed61d272-04ff-47c0-8865-d3170438b93b"
 
 -- Must match the Bar rect authored in ui/SlimeHUD.ui.
 property number barFullWidth = 320
@@ -25,10 +25,15 @@ property number barHeight = 32
 property number vrfLogTimer = 0
 
 -- 돌아왔을 때 "얼마나 비웠는지" 한 번만 보여주는 알림.
-property Entity awayPanel = "9833e474-3acb-492b-86c0-db2d2104325c"
-property TextGUIRendererComponent awayText = "9833e474-3acb-492b-86c0-db2d2104325c"
+property Entity awayPanel = "d0c222dc-709b-4155-ae83-cac77b4beb8b"
+property TextGUIRendererComponent awayText = "d0c222dc-709b-4155-ae83-cac77b4beb8b"
 property number awayLeft = 0
 property boolean awayShown = false
+
+-- 미니게임 중에는 게이지와 타이틀을 가립니다.
+property Entity metersPanel = "3ba939d8-df83-4837-bc83-676dcd4a2333"
+property Entity titleBox = "bfa4cca5-a8e3-4803-aef5-d67c85951fa0"
+property boolean lastInGame = false
 
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
@@ -112,6 +117,16 @@ method void OnUpdate(number delta)
     -- Reads the server-authoritative @Sync meters and redraws the four gauges.
     if _SlimeGameLogic == nil then
         return
+    end
+
+    if self.lastInGame ~= _SlimeGameLogic.MiniGameActive then
+        self.lastInGame = _SlimeGameLogic.MiniGameActive
+        if isvalid(self.metersPanel) then
+            self.metersPanel.Enable = not self.lastInGame
+        end
+        if isvalid(self.titleBox) then
+            self.titleBox.Enable = not self.lastInGame
+        end
     end
 
     self:TickAwayReport(delta)

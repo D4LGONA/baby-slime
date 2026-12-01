@@ -105,28 +105,47 @@ property number DropHalfHeight = 170
 
 
 -- ---------- 미니게임: 먹이 받기 ----------
--- 한 판 길이(초)
-property number MiniGameSeconds = 30
--- 음식이 떨어지기 시작하는 간격(초). 작을수록 어려움
+-- 시간 제한은 없습니다. 목숨이 다하면 끝납니다.
+property integer MiniGameLives = 3
+-- 떨어지는 간격(초). 작을수록 어려움
 property number MiniGameSpawnInterval = 0.7
+-- 오래 버틸수록 조금씩 빨라집니다. 1분마다 간격이 이만큼 줄어듭니다(최소값까지)
+property number MiniGameSpawnSpeedUpPerMinute = 0.12
+property number MiniGameSpawnIntervalMin = 0.28
+-- 나쁜 것이 섞일 확률(0~1)
+property number MiniGameBadChance = 0.28
 -- 떨어지는 속도 (초당 UI 픽셀)
 property number MiniGameFallSpeed = 520
--- 슬라임이 손가락을 따라가는 속도 (초당 월드 단위). 화면 가로가 12.8
-property number MiniGameSlimeSpeed = 14
--- 슬라임이 나갈 수 있는 좌우 끝
-property number MiniGameSlimeMinX = -5.4
-property number MiniGameSlimeMaxX = 5.4
+-- 슬라임이 커서를 따라가는 속도 (초당 월드 단위). 화면 가로가 12.8
+property number MiniGameSlimeSpeed = 22
+-- 슬라임이 나갈 수 있는 좌우 끝. 화면 절반이 6.4 인데 슬라임 몸집이 있으므로
+-- 여유를 둬야 끝에서 잘리지 않습니다. 낙하 범위도 이 값에서 계산됩니다.
+property number MiniGameSlimeMinX = -4.6
+property number MiniGameSlimeMaxX = 4.6
+-- 미니게임 맵에서 슬라임이 서 있는 높이(고정). 이 값은 변하지 않습니다
+property number MiniGameSlimeY = -2.4
 -- 받았다고 인정하는 범위(UI 픽셀). 넉넉할수록 쉬움
 property number MiniGameCatchHalfWidth = 150
 property number MiniGameCatchHalfHeight = 110
--- 하나 받을 때마다
+-- 좋은 것 하나 받을 때마다
 property number MiniGameCatchFullness = 2
 property number MiniGameCatchMood = 1
 property number MiniGameCatchWeight = 0.3
--- 한 판 끝나면 (운동한 셈)
+-- 한 판 끝나면 (뛰어다닌 셈)
 property number MiniGameEndWeightLoss = 4
--- 손가락 위치를 서버로 보내는 간격(초)
+-- 커서 위치를 서버로 보내는 간격(초)
 property number MiniGameMoveTickSeconds = 0.06
+
+-- 버틴 시간 1초당 코인. 10초 버티면 10코인
+property number CoinPerSecond = 1.0
+-- 좋은 것 하나 받을 때마다 보너스 코인
+property integer CoinPerCatch = 2
+
+-- 미니게임 전용 맵과 돌아올 곳
+property string MiniGameMapName = "minigame"
+property string HomeMapName = "slimeroom"
+property string MiniGameSlimePath = "/maps/minigame/BabySlime"
+property string MiniGameBackgroundPath = "/maps/minigame/Background"
 
 
 -- ---------- 저장 / 오프라인 ----------

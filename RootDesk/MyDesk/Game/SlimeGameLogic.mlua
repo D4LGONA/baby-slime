@@ -32,6 +32,13 @@ script SlimeGameLogic extends Logic
 @Sync property boolean MiniGameActive = false
 @Sync property number MiniGameTargetX = 0
 @Sync property integer BestScore = 0
+-- 마지막 판 결과(결과 화면에서 읽음)
+@Sync property integer LastScore = 0
+@Sync property integer LastCoins = 0
+@Sync property number LastSurvived = 0
+
+-- 코인. 지금은 미니게임으로만 벌고, 쓰는 곳은 M2 상점입니다.
+@Sync property integer Coins = 0
 
 property number petCooldownLeft = 0
 property number vrfLogTimer = 0
@@ -86,6 +93,26 @@ method table GetRoomItems(string room)
                 ruid = row:GetItem("ruid"),
                 price = tonumber(row:GetItem("price")) or 0,
                 mode = row:GetItem("mode"),
+            })
+        end
+    end
+    return result
+end
+
+method table GetDropItems(string kind)
+    -- 미니게임 낙하물. CSV 의 drop 열이 good / bad 인 행만 가져옵니다.
+    -- 음식을 추가하면 미니게임에도 자동으로 나오고, 나쁜 것도 CSV 로 늘립니다.
+    local result = {}
+    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    if ds == nil then
+        return result
+    end
+    for _, row in ipairs(ds:GetAllRow()) do
+        if row:GetItem("drop") == kind then
+            table.insert(result, {
+                id = row:GetItem("id"),
+                name = row:GetItem("name"),
+                ruid = row:GetItem("ruid"),
             })
         end
     end
@@ -167,21 +194,18 @@ method void OnUpdate(number delta)
     end
 end
 
-method void PaintBackground()
-    -- (현재 방 x 불) 조합으로 맵 배경을 다시 칠합니다.
+method void PaintOneBackground(string path, string roomKey, boolean dim)
     -- BackgroundComponent 의 필드가 @Sync 라서 반드시 서버에서 호출해야 합니다.
-    local bgEntity = _EntityService:GetEntityByPath(_SlimeConfig.BackgroundPath)
+    local bgEntity = _EntityService:GetEntityByPath(path)
     if bgEntity == nil then
-        log("[VRF] PaintBackground FAILED: background entity not found")
         return
     end
     local bg = bgEntity.BackgroundComponent
     if bg == nil then
-        log("[VRF] PaintBackground FAILED: BackgroundComponent nil")
         return
     end
 
-    local p = self.roomPalette[self.CurrentRoom]
+    local p = self.roomPalette[roomKey]
     if p == nil then
         p = self.roomPalette["food"]
     end
@@ -190,7 +214,7 @@ method void PaintBackground()
     local dr = 1
     local dg = 1
     local db = 1
-    if self.LightsOff then
+    if dim then
         dr = 0.20
         dg = 0.22
         db = 0.42
@@ -202,6 +226,14 @@ method void PaintBackground()
         Color(p[3][1] * dr, p[3][2] * dg, p[3][3] * db, 1),
         Color(p[4][1] * dr, p[4][2] * dg, p[4][3] * db, 1),
         0.62, 0.34)
+end
+
+method void PaintBackground()
+    -- 집과 미니게임 맵 **둘 다** 칠합니다. 하나만 칠하면 전용 맵으로 넘어갔을 때
+    -- 템플릿 기본 배경이 그대로 보입니다 (경로를 하나로 박아두면 생기는 문제).
+    self:PaintOneBackground(_SlimeConfig.BackgroundPath, self.CurrentRoom, self.LightsOff)
+    -- 미니게임 맵은 항상 게임방 색이고, 밤이어도 어둡게 하지 않습니다 (플레이에 방해).
+    self:PaintOneBackground(_SlimeConfig.MiniGameBackgroundPath, "game", false)
 end
 
 method void React(string kind)
@@ -341,10 +373,19 @@ end
 
 @ExecSpace("Server")
 method void RequestMiniGameStart()
-    -- 판 시작. 슬라임을 가운데로 돌려놓고 조종 모드로 들어갑니다.
+    -- 판 시작. 플레이어를 미니게임 전용 맵으로 보냅니다.
     self.MiniGameActive = true
     self.MiniGameTargetX = 0
-    log("[VRF] miniGame START best=" .. self.BestScore)
+
+    local moved = 0
+    for _, user in ipairs(_UserService.UserEntities.Values) do
+        if isvalid(user) then
+            _TeleportService:TeleportToMapPosition(user,
+                Vector3(0, 0, 0), _SlimeConfig.MiniGameMapName)
+            moved = moved + 1
+        end
+    end
+    log("[VRF] miniGame START best=" .. self.BestScore .. " moved=" .. moved)
 end
 
 @ExecSpace("Server")
@@ -364,7 +405,7 @@ end
 
 @ExecSpace("Server")
 method void RequestMiniGameCatch()
-    -- 하나 받을 때마다. 점수는 클라가 세고, 효과는 서버가 넣습니다.
+    -- 좋은 것 하나 받을 때마다. 점수는 클라가 세고, 효과는 서버가 넣습니다.
     self.Fullness = self:ClampMeter(self.Fullness + _SlimeConfig.MiniGameCatchFullness)
     self.Mood = self:ClampMeter(self.Mood + _SlimeConfig.MiniGameCatchMood)
     self.Weight = self:ClampMeter(self.Weight + _SlimeConfig.MiniGameCatchWeight)
@@ -372,19 +413,39 @@ method void RequestMiniGameCatch()
 end
 
 @ExecSpace("Server")
-method void RequestMiniGameEnd(integer score)
-    -- 판 종료. 뛰어다녔으니 살이 좀 빠지고, 기록을 갱신합니다.
+method void RequestMiniGameEnd(integer score, number survivedSeconds)
+    -- 목숨이 다해 끝. 버틴 시간에 비례해 코인을 주고 집으로 돌려보냅니다.
     self.MiniGameActive = false
     self.MiniGameTargetX = 0
     self.Weight = self:ClampMeter(self.Weight - _SlimeConfig.MiniGameEndWeightLoss)
+
+    local earned = math.floor(survivedSeconds * _SlimeConfig.CoinPerSecond)
+        + score * _SlimeConfig.CoinPerCatch
+    if earned < 0 then
+        earned = 0
+    end
+    self.Coins = self.Coins + earned
 
     local isNewBest = false
     if score > self.BestScore then
         self.BestScore = score
         isNewBest = true
     end
-    log("[VRF] miniGame END score=" .. score .. " best=" .. self.BestScore
-        .. " newBest=" .. tostring(isNewBest) .. " weight=" .. self.Weight)
+
+    self.LastScore = score
+    self.LastCoins = earned
+    self.LastSurvived = survivedSeconds
+
+    for _, user in ipairs(_UserService.UserEntities.Values) do
+        if isvalid(user) then
+            _TeleportService:TeleportToMapPosition(user,
+                Vector3(0, 0, 0), _SlimeConfig.HomeMapName)
+        end
+    end
+
+    log("[VRF] miniGame END score=" .. score .. " survived=" .. survivedSeconds
+        .. " earned=" .. earned .. " coins=" .. self.Coins
+        .. " best=" .. self.BestScore .. " newBest=" .. tostring(isNewBest))
 end
 
 @ExecSpace("Server")

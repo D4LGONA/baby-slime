@@ -9,27 +9,31 @@ script SlimeRoomUI extends Component
 --
 -- 모든 메서드에 개별로 @ExecSpace("ClientOnly") -- 서버에서는 UI 참조가 nil 입니다.
 
-property ButtonComponent tabFood = "6050a7d7-3d5f-4af8-a3a4-18d3cec741f5"
-property ButtonComponent tabBath = "e9df8fe4-f237-4f6a-95d4-891499a605ec"
-property ButtonComponent tabSleep = "c08664b6-d1fc-46bd-bc48-8499be676149"
-property Entity trayFood = "2fa6bfc1-e572-4355-8297-76b6762520bc"
-property Entity trayBath = "cb977a49-2123-4751-8ff2-e162ff52f8fd"
+property ButtonComponent tabFood = "c307cdf9-979a-4e08-8a07-09a4e060225b"
+property ButtonComponent tabBath = "3907338c-6fb4-45a3-96f6-242663420187"
+property ButtonComponent tabSleep = "ca5ee47c-bac8-4d05-97d5-cc905b81fbb4"
+property Entity trayFood = "572ab2c3-9f81-4c82-8082-8e15ddb5e53f"
+property Entity trayBath = "aec97b20-8a96-4e01-b7a6-d4b050f9f308"
 
 -- 잠방에는 트레이 대신 불 스위치가 있습니다. 불은 전역 상태라
 -- 라벨은 로컬 플래그가 아니라 서버 값을 따라갑니다.
-property Entity sleepPanel = "9e362082-a338-4fc0-8055-efa400884e0e"
-property ButtonComponent btnLight = "f2d0df66-3579-4bd2-b598-efc9d2d1bab8"
-property TextGUIRendererComponent lightLabel = "f2d0df66-3579-4bd2-b598-efc9d2d1bab8"
+property Entity sleepPanel = "4d500762-0d94-46ca-b5c3-1fa949cf72ec"
+property ButtonComponent btnLight = "cb4c205d-f667-4a50-bf54-6fac23990c43"
+property TextGUIRendererComponent lightLabel = "cb4c205d-f667-4a50-bf54-6fac23990c43"
 
 -- 게임방. 패널 안쪽은 SlimeMiniGame 이 담당하고 여기서는 켜고 끄기만 합니다.
-property ButtonComponent tabGame = "3b916122-0aa4-4135-b21f-66a7511a5992"
-property Entity gamePanel = "07ed578e-da2d-43fa-a6f1-b4a12134f9e5"
-property SlimeMiniGame miniGame = "3caafab0-cff8-4257-9d70-c7195654aaef"
+property ButtonComponent tabGame = "840c6338-09ef-4cb4-8dd8-308a9c74ffc0"
+property Entity gamePanel = "eeb8dfcf-d6e1-4f96-8174-b362978a22e1"
+property SlimeMiniGame miniGame = "23ced45c-65fe-4fa8-9d62-289a742309a5"
+
+-- 미니게임 중에는 집 UI 를 통째로 가립니다 (전용 맵으로 넘어가 있으므로).
+property Entity roomTabs = "d13255fe-3067-4704-8874-f5d76a2505ba"
+property boolean lastInGame = false
 
 -- 손가락을 따라다니는 고스트 하나를 재사용합니다. 트레이 자체는 움직이지 않습니다.
-property Entity dragGhost = "dc643db4-728a-4a7d-b54b-3d585c635bbd"
-property UITransformComponent ghostTransform = "dc643db4-728a-4a7d-b54b-3d585c635bbd"
-property SpriteGUIRendererComponent ghostImage = "dc643db4-728a-4a7d-b54b-3d585c635bbd"
+property Entity dragGhost = "ca3c9115-0bea-48ed-903f-7b46878d67db"
+property UITransformComponent ghostTransform = "ca3c9115-0bea-48ed-903f-7b46878d67db"
+property SpriteGUIRendererComponent ghostImage = "ca3c9115-0bea-48ed-903f-7b46878d67db"
 
 -- CSV 에서 만들어지는 조회표 (하드코딩 아님)
 property table itemRuid = {}
@@ -196,6 +200,28 @@ end
 method void OnUpdate(number delta)
     if _SlimeGameLogic == nil then
         return
+    end
+
+    -- 미니게임이 켜지고 꺼질 때만 집 UI 를 통째로 전환합니다.
+    if self.lastInGame ~= _SlimeGameLogic.MiniGameActive then
+        self.lastInGame = _SlimeGameLogic.MiniGameActive
+        if isvalid(self.roomTabs) then
+            self.roomTabs.Enable = not self.lastInGame
+        end
+        if self.lastInGame then
+            if isvalid(self.trayFood) then
+                self.trayFood.Enable = false
+            end
+            if isvalid(self.trayBath) then
+                self.trayBath.Enable = false
+            end
+            if isvalid(self.sleepPanel) then
+                self.sleepPanel.Enable = false
+            end
+        else
+            -- 집으로 돌아오면 게임방을 그대로 열어둡니다 (결과 패널이 그 위에 뜹니다).
+            self:SelectRoom("game")
+        end
     end
 
     -- 불 스위치 라벨을 실제 상태에 맞춥니다.
