@@ -7,14 +7,17 @@
 
 | 시스템 | 구현 형태 | 위치 | 메모 / 함정 |
 |---|---|---|---|
-| 맵 | RectTile(`1`), 타일 레이어는 `visible=false`로 숨김 | `map/slimeroom.map` | 검증된 RectTile 템플릿에서 생성. 기존 `map01`(MapleTile)은 미사용 — Phase 5에서 삭제/유지 확인 |
+| 맵 (집) | RectTile(`1`), 타일 레이어는 `visible=false`로 숨김 | `map/slimeroom.map` | 검증된 RectTile 템플릿에서 생성. 기존 `map01`(MapleTile)은 미사용 — Phase 5에서 삭제/유지 확인 |
+| 맵 (미니게임) | RectTile(`1`), 같은 템플릿 | `map/minigame.map` | 전용 맵. `TeleportToMapPosition`으로 왕복. 배경을 **두 맵 다** 칠해야 함(`PaintOneBackground`) |
 | 펫 상태 (서버 권위) | `@Logic` | `MyDesk/Game/SlimeGameLogic.mlua` | 미터 4종·체중·나이·거품·불·방. 전부 `@Sync` |
 | 튜닝 값 | `@Logic` | `MyDesk/Game/SlimeConfig.mlua` | **모든 숫자가 여기 한 곳**. `TimeScale`이 테스트 가속 (현재 **100**, 출시 전 1로) |
 | 아이템 데이터 | UserDataSet | `MyDesk/Data/ItemTable.csv` + `.userdataset` | `mode` 열이 `drop`(1회) / `scrub`(초당) 결정. 줄 추가 = 아이템 추가 |
 | 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 나이=전체배율 × 체중=가로배율 |
 | 펫 모델 | `.model` + 자식 `Foam` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품은 자식이라 부모 Scale 추종 |
 | HUD 게이지 | `@Component` | `MyDesk/UI/SlimeHUD.mlua` + `ui/SlimeHUD.ui` | 읽기 전용. Sliced 채움의 **폭**을 바꿔 표현 |
-| 방·트레이·드래그 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 3개(밥/샤워/잠). 트레이 슬롯은 빈 껍데기 — CSV가 채움 |
+| 방·트레이·드래그 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 4개(밥/샤워/잠/게임). 슬롯은 빈 껍데기 12칸 — CSV가 채움. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px) |
+| 저장·오프라인 정산 | `@Logic` | `MyDesk/Game/SlimeSave.mlua` | `_DataStorageService`. 입장 시 로드 / 2분 자동저장 / 퇴장 시 블로킹. **첫 방문은 errorCode 0 + 값 nil 로도 옴** — 둘 다 막아야 저장이 영구히 꺼지지 않음 |
+| 미니게임 | `@Component` (UI) | `MyDesk/UI/SlimeMiniGame.mlua` | 목숨 3개·시간 무제한·코인. 낙하물은 UI 스프라이트 풀 10개, **끄지 않고 투명도로** 숨김 |
 | 플레이어 | `Global/DefaultPlayer.model` 값 override | — | 아바타·조작 비활성, 카메라 정중앙(`cameraScreen 0.5,0.5`) |
 
 ## 상시 이슈 & 인수인계 규칙 *(제자리 갱신 — 새로 덧붙이지 말 것)*
@@ -24,6 +27,8 @@
 | 모델에 컴포넌트·자식을 추가해도 **맵 인스턴스는 옛 목록을 미러링** | `MapBuilder.placeModel`로 재배치. 부분 미러링은 런타임에 **조용히 누락**(에러 없음) | 2 | 12-01 → 12-01 |
 | Maker 스크립트 에디터 편집이 **디스크에 반영 안 됨** (AI가 같은 파일을 쓰거나 Refresh가 끼면) | `SlimeConfig`의 `OnBeginPlay` 로그로 실제 값 확인. 안 맞으면 파일에 직접 기록 | 1 | 12-01 |
 | `maker_mouse_input`은 `ButtonComponent` 클릭·`UITouchReceive` 드래그 **둘 다 전달됨** | UI 입력은 AI가 직접 검증 가능 (도구 설명의 제한 문구보다 실제가 넓음) | 1 | 12-01 |
+| 시뮬레이터는 **OS 커서를 못 움직임** | `_InputService:GetCursorPosition()` 경로는 AI가 검증 불가. 검사할 땐 모바일 경로(`isMobile=true`)로 바꿔 터치 이벤트로 측정 | 2 | 12-01 → 12-01 |
+| **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그
 
