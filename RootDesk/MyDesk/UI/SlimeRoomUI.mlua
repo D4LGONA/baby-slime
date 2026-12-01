@@ -151,7 +151,7 @@ end
 @ExecSpace("ClientOnly")
 method void WireSlot(Entity slot, string itemId)
     -- 슬롯 하나에 드래그 3종 이벤트를 붙입니다. itemId 는 클로저로 잡아둡니다.
-    local h1 = slot:ConnectEvent(UITouchBeginDragEvent, function() self:OnDragBegin(itemId) end)
+    local h1 = slot:ConnectEvent(UITouchBeginDragEvent, function(event) self:OnDragBegin(itemId, event) end)
     local h2 = slot:ConnectEvent(UITouchDragEvent, function(event) self:OnDragMove(event) end)
     local h3 = slot:ConnectEvent(UITouchEndDragEvent, function() self:OnDragEnd() end)
     table.insert(self.dragHandlers, { ent = slot, ev = UITouchBeginDragEvent, h = h1 })
@@ -257,7 +257,7 @@ method void TickScrub(number delta)
 end
 
 @ExecSpace("ClientOnly")
-method void OnDragBegin(string itemId)
+method void OnDragBegin(string itemId, UITouchBeginDragEvent event)
     -- 집어 올리기: 고스트가 방금 집은 아이템이 됩니다.
     self.draggingItem = itemId
     self.dragMoved = false
@@ -271,6 +271,14 @@ method void OnDragBegin(string itemId)
     local ruid = self.itemRuid[itemId]
     if isvalid(self.ghostImage) and ruid ~= nil then
         self.ghostImage.ImageRUID = DataRef(ruid)
+    end
+
+    -- 켜기 **전에** 손가락 위로 옮깁니다. 이 한 줄이 없으면 켜지는 순간
+    -- 직전 드래그가 끝난 자리에 한 프레임 나타납니다 -- 꺼진 엔티티도
+    -- 좌표를 그대로 기억하고 있기 때문입니다(측정 확인: 꺼진 상태로 쓴
+    -- 좌표가 그대로 읽히고, 좌표를 안 주고 켜면 직전 좌표가 그대로 남음).
+    if isvalid(self.ghostTransform) then
+        self.ghostTransform.anchoredPosition = _UILogic:ScreenToUIPosition(event.TouchPoint)
     end
     if isvalid(self.dragGhost) then
         self.dragGhost.Enable = true
