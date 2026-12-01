@@ -28,6 +28,12 @@ property TextGUIRendererComponent sleepStatus = "1b310c62-29da-4363-aad6-2afd5a5
 property ButtonComponent tabGame = "840c6338-09ef-4cb4-8dd8-308a9c74ffc0"
 property Entity gamePanel = "eeb8dfcf-d6e1-4f96-8174-b362978a22e1"
 
+-- 꾸미기. **가진 장식만** 뜹니다 (안 가진 건 상점에서 삽니다).
+-- 상점과 같이 **탭 = 착용/해제** 입니다 -- 끌기는 돌보기가 이미 쓰고 있습니다.
+property ButtonComponent tabDeco = "59799bf9-551f-44b0-aa77-196619048912"
+property Entity trayDeco = "a36ee2e6-6d54-4715-a48d-8726b2c95b0f"
+property Entity decoEmptyText = "3166133d-1b47-45cc-b089-3a83a16a3f15"
+
 -- 상점. 트레이와 같은 슬롯 구조·같은 좌우 스크롤을 재사용하되,
 -- 여기서는 **끌기가 아니라 탭이 구매**입니다 (손가락 동작이 안 겹침).
 property ButtonComponent tabShop = "046fd617-8e45-4a77-9737-cec183927088"
@@ -59,6 +65,7 @@ property table roomItemIds = {}
 -- 마지막으로 화면에 반영한 재고/코인 (바뀔 때만 다시 칠하려고)
 property string shownStock = ""
 property integer shownCoins = -1
+property string shownWorn = "@none"
 property table dragHandlers = {}
 property string draggingItem = ""
 property boolean dragMoved = false
@@ -138,6 +145,10 @@ method void OnBeginPlay()
         local h = self.tabGame.Entity:ConnectEvent(ButtonClickEvent, function() self:PickRoom("game") end)
         table.insert(self.dragHandlers, { ent = self.tabGame.Entity, ev = ButtonClickEvent, h = h })
     end
+    if isvalid(self.tabDeco) then
+        local h = self.tabDeco.Entity:ConnectEvent(ButtonClickEvent, function() self:PickRoom("deco") end)
+        table.insert(self.dragHandlers, { ent = self.tabDeco.Entity, ev = ButtonClickEvent, h = h })
+    end
     if isvalid(self.tabShop) then
         local h = self.tabShop.Entity:ConnectEvent(ButtonClickEvent, function() self:PickRoom("shop") end)
         table.insert(self.dragHandlers, { ent = self.tabShop.Entity, ev = ButtonClickEvent, h = h })
@@ -150,6 +161,7 @@ method void OnBeginPlay()
     local foodCount = self:BuildTray(self.trayFood, "food")
     local bathCount = self:BuildTray(self.trayBath, "bath")
     local shopCount = self:BuildShopTray()
+    self:BuildDecoTray()
 
     -- 자고 있던 채로 돌아왔으면 **잠방을 열어줍니다**. 밥방을 열면
     -- "재워놨는데 왜 깨어 있지" 가 되고, 자는 중이라는 것도 안 보입니다.
@@ -164,6 +176,72 @@ method void OnBeginPlay()
         .. " shop=" .. shopCount
         .. " handlers=" .. #self.dragHandlers
         .. " ghost=" .. tostring(isvalid(self.dragGhost)))
+end
+
+@ExecSpace("ClientOnly")
+method integer BuildDecoTray()
+    -- **가진 장식만** 늘어놓습니다. 안 가진 건 상점에 있습니다.
+    -- 재고가 바뀌면 (= 장식을 사면) 다시 불러서 목록을 갱신합니다.
+    if not isvalid(self.trayDeco) or _SlimeGameLogic == nil then
+        return 0
+    end
+
+    local all = _SlimeGameLogic:GetRoomItems("deco")
+    local owned = {}
+    for _, it in ipairs(all) do
+        if _SlimeGameLogic:GetStock(it.id) > 0 then
+            table.insert(owned, it)
+        end
+    end
+
+    local slots = self.trayDeco.Children:ToTable()
+    local count = #owned
+    -- 마지막 자식은 "비었습니다" 안내 글자라 슬롯이 아닙니다.
+    local slotMax = #slots - 1
+    if count > slotMax then
+        count = slotMax
+    end
+    self.trayCount["deco"] = count
+    self.trayScroll["deco"] = 0
+    self.roomItemIds["deco"] = {}
+
+    for i, slot in ipairs(slots) do
+        if slot.Name ~= "Empty" then
+            local item = owned[i]
+            if item == nil then
+                slot.Enable = false
+            else
+                slot.Enable = true
+                self.roomItemIds["deco"][i] = item.id
+                self.itemRuid[item.id] = item.ruid
+                self.itemMode[item.id] = item.mode
+                self.itemName[item.id] = item.name
+                self.itemPrice[item.id] = item.price
+
+                local icon = slot:GetChildByName("Icon", false)
+                if icon ~= nil then
+                    icon.SpriteGUIRendererComponent.ImageRUID = DataRef(item.ruid)
+                end
+                local label = slot:GetChildByName("Label", false)
+                if label ~= nil then
+                    label.TextGUIRendererComponent.Text = item.name
+                end
+                self:WireSlot(slot, item.id)
+            end
+        end
+    end
+
+    -- 하나도 없으면 빈 트레이만 보여주지 않고 어디서 사는지 알려줍니다.
+    if isvalid(self.decoEmptyText) then
+        self.decoEmptyText.Enable = (count == 0)
+    end
+
+    self:LayoutTray("deco")
+    -- 목록을 다시 만들었으면 "착용" 표시도 바로 다시 칠해야 합니다.
+    -- RefreshStock 은 재고/코인/착용이 **바뀔 때만** 도는데, 탭을 열기만 한
+    -- 경우에는 아무것도 안 바뀌어서 뱃지가 비어 보입니다.
+    self:PaintDecoBadges()
+    return count
 end
 
 @ExecSpace("ClientOnly")
@@ -225,6 +303,7 @@ method void RefreshStock()
     self:PaintBadges(self.trayFood, "food", false)
     self:PaintBadges(self.trayBath, "bath", false)
     self:PaintBadges(self.trayShop, "shop", true)
+    self:PaintDecoBadges()
 
     if isvalid(self.coinText) then
         self.coinText.Text = "코인  " .. _SlimeGameLogic.Coins
@@ -260,6 +339,43 @@ method void TickBuyFeedback(number delta)
             if self.buyFlashLeft <= 0 then
                 self.buyFlashLeft = 0
                 self.coinText.FontColor = Color(1, 0.82, 0.29, 1)
+            end
+        end
+    end
+end
+
+@ExecSpace("ClientOnly")
+method void PaintDecoBadges()
+    -- 꾸미기 트레이는 개수가 아니라 **착용 중인지**를 보여줍니다.
+    -- 장식은 하나씩만 가지고 안 닳으므로 "x1" 은 아무 의미가 없습니다.
+    if not isvalid(self.trayDeco) or _SlimeGameLogic == nil then
+        return
+    end
+    local ids = self.roomItemIds["deco"]
+    if ids == nil then
+        return
+    end
+    local worn = _SlimeGameLogic.WornDeco
+
+    for i, slot in ipairs(self.trayDeco.Children:ToTable()) do
+        local itemId = ids[i]
+        if itemId ~= nil then
+            local badge = slot:GetChildByName("Badge", false)
+            if badge ~= nil then
+                if itemId == worn then
+                    badge.TextGUIRendererComponent.Text = "착용"
+                else
+                    badge.TextGUIRendererComponent.Text = ""
+                end
+            end
+            -- 착용 중인 것은 또렷하게, 나머지는 살짝 흐리게.
+            local icon = slot:GetChildByName("Icon", false)
+            if icon ~= nil then
+                local a = 0.65
+                if itemId == worn then
+                    a = 1
+                end
+                icon.SpriteGUIRendererComponent.Color = Color(1, 1, 1, a)
             end
         end
     end
@@ -406,6 +522,9 @@ method Entity TrayOf(string room)
     if room == "shop" then
         return self.trayShop
     end
+    if room == "deco" then
+        return self.trayDeco
+    end
     return self.trayFood
 end
 
@@ -493,6 +612,13 @@ method void SelectRoom(string room)
     end
     if isvalid(self.trayShop) then
         self.trayShop.Enable = (room == "shop")
+    end
+    if isvalid(self.trayDeco) then
+        self.trayDeco.Enable = (room == "deco")
+        -- 들어올 때마다 다시 만듭니다 -- 상점에서 사 온 게 바로 보여야 합니다.
+        if room == "deco" then
+            self:BuildDecoTray()
+        end
     end
     if isvalid(self.sleepPanel) then
         self.sleepPanel.Enable = (room == "sleep")
@@ -593,7 +719,10 @@ method void OnUpdate(number delta)
     end
 
     -- 재고/코인이 바뀌었을 때만 다시 칠합니다 (매 프레임 칠하면 낭비).
-    if self.shownStock ~= _SlimeGameLogic.StockJson or self.shownCoins ~= _SlimeGameLogic.Coins then
+    if self.shownStock ~= _SlimeGameLogic.StockJson
+        or self.shownCoins ~= _SlimeGameLogic.Coins
+        or self.shownWorn ~= _SlimeGameLogic.WornDeco then
+        self.shownWorn = _SlimeGameLogic.WornDeco
         self:RefreshStock()
     end
 
@@ -722,9 +851,9 @@ method void HandlePointer(Vector2 p)
         if dx < th and dy < th then
             return
         end
-        -- 상점에서는 끌기가 전부 스크롤입니다. 사는 건 **탭**이라
-        -- 집어 올릴 일이 없습니다 (손가락 동작이 안 겹침).
-        if self.currentRoom == "shop" then
+        -- 상점과 꾸미기에서는 끌기가 전부 스크롤입니다. 사는 것도 입는 것도
+        -- **탭**이라 집어 올릴 일이 없습니다 (손가락 동작이 안 겹침).
+        if self.currentRoom == "shop" or self.currentRoom == "deco" then
             self.gesture = "scroll"
             self.lastPointerX = p.x
             return
@@ -808,6 +937,16 @@ method void OnReleaseSlot()
         if self.currentRoom == "shop" and wasGesture == "" and wasPress ~= "" then
             if _SlimeGameLogic ~= nil then
                 _SlimeGameLogic:RequestBuy(wasPress)
+            end
+            return
+        end
+        -- 꾸미기에서 움직이지 않고 떼면 **착용/해제**입니다.
+        if self.currentRoom == "deco" and wasGesture == "" and wasPress ~= "" then
+            if _SlimeGameLogic ~= nil then
+                _SlimeGameLogic:RequestWear(wasPress)
+            end
+            if _SlimeConfig.UiVolume > 0 then
+                _SoundService:PlaySound(_SlimeConfig.TabSoundRuid, _SlimeConfig.UiVolume)
             end
             return
         end

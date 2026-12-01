@@ -1237,7 +1237,7 @@
         }
       },
       {
-        "id": "9b38db10-8063-4d9d-90ef-d9bbd4e25728",
+        "id": "a92bb6a2-141d-446c-be93-ae6bcc645667",
         "path": "/maps/slimeroom/BabySlime/Foam",
         "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
         "jsonString": {
@@ -1247,7 +1247,7 @@
           "enable": true,
           "visible": true,
           "localize": false,
-          "displayOrder": 6,
+          "displayOrder": 9,
           "pathConstraints": "////",
           "revision": 1,
           "modelId": "foam",
@@ -1299,6 +1299,74 @@
             "type": "Model",
             "entry_id": "babyslime",
             "sub_entity_id": "foam",
+            "root_entity_id": "ea691fcf-5b4a-481c-8738-499f53f430da",
+            "replaced_model_id": null
+          }
+        }
+      },
+      {
+        "id": "602a6e0c-27e5-48db-9465-fa102391fadd",
+        "path": "/maps/slimeroom/BabySlime/Deco",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "jsonString": {
+          "name": "Deco",
+          "path": "/maps/slimeroom/BabySlime/Deco",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 10,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": "deco",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "$type": "MOD.Core.MODVector3, MOD.Core",
+                "x": -0.08,
+                "y": 0.36,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "$type": "MOD.Core.MODVector3, MOD.Core",
+                "x": 0.55,
+                "y": 0.55,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "SpriteRUID": "bda3fa8698e44515b7828895e3e6c3bf",
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DrawMode": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "PlayRate": 1.0,
+              "OrderInLayer": 12,
+              "StartFrameIndex": 0,
+              "EndFrameIndex": 2147483647,
+              "Enable": true,
+              "SortingLayer": "MapLayer0"
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "babyslime",
+            "sub_entity_id": "deco",
             "root_entity_id": "ea691fcf-5b4a-481c-8738-499f53f430da",
             "replaced_model_id": null
           }

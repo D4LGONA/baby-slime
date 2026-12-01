@@ -58,6 +58,10 @@ script SlimeGameLogic extends Logic
 -- 오프닝을 봤는가. 처음 키우는 사람에게만 보여줍니다.
 @Sync property boolean SeenIntro = false
 
+-- 지금 착용 중인 장식의 id (빈 문자열이면 아무것도 안 씀).
+-- 슬롯은 하나뿐입니다 -- 슬라임이 작아서 여러 개 얹으면 지저분합니다.
+@Sync property string WornDeco = ""
+
 -- 구매 결과 알림 채널. ReactionTick 과 같은 방식 -- 단조 증가하는 tick 하나로
 -- 클라가 "방금 구매를 시도했고 결과가 이렇다"를 감지합니다.
 @Sync property integer BuyTick = 0
@@ -206,6 +210,7 @@ method void RequestResetAll()
     self.MiniGameActive = false
     -- 오프닝도 다시 봅니다. 새로 키우는 거니까요.
     self.SeenIntro = false
+    self.WornDeco = ""
 
     -- 코인과 재고를 시작 상태로 (GrantStartingItems 가 둘 다 합니다)
     self:GrantStartingItems()
@@ -219,6 +224,35 @@ method void RequestResetAll()
 
     log("[VRF] RESET done age " .. string.format("%.2f", beforeAge) .. " -> 0"
         .. " coins=" .. self.Coins .. " seenIntro=" .. tostring(self.SeenIntro))
+end
+
+@ExecSpace("Server")
+method void RequestWear(string itemId)
+    -- 장식 입기/벗기. 같은 걸 다시 누르면 벗습니다(토글).
+    -- 가진 것만 입을 수 있고, 보유 확인은 **서버**가 합니다.
+    if itemId == "" or itemId == self.WornDeco then
+        self.WornDeco = ""
+        log("[VRF] wear OFF")
+        return
+    end
+
+    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    if ds == nil then
+        return
+    end
+    local row = ds:FindRow("id", itemId)
+    if row == nil or row:GetItem("mode") ~= "wear" then
+        log("[VRF] wear REJECTED not a deco id=" .. itemId)
+        return
+    end
+    if (self.stock[itemId] or 0) <= 0 then
+        log("[VRF] wear REJECTED not owned id=" .. itemId)
+        return
+    end
+
+    self.WornDeco = itemId
+    self:React("pet")
+    log("[VRF] wear ON id=" .. itemId .. " (" .. row:GetItem("name") .. ")")
 end
 
 @ExecSpace("Server")
@@ -264,7 +298,7 @@ method table GetAllItems()
     end
     for _, row in ipairs(ds:GetAllRow()) do
         local mode = row:GetItem("mode")
-        if mode == "drop" or mode == "scrub" then
+        if mode == "drop" or mode == "scrub" or mode == "wear" then
             table.insert(result, {
                 id = row:GetItem("id"),
                 name = row:GetItem("name"),

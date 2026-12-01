@@ -25,6 +25,7 @@ property number lastTintG = -1
 property number lastTintB = -1
 property number lastFoamAlpha = -1
 property integer lastFoamOn = -1
+property string lastDeco = "@none"
 
 method void OnBeginPlay()
     -- 양쪽에서 돕니다: 클라는 터치를 듣고, 서버는 시각을 소유합니다.
@@ -205,6 +206,46 @@ method void ApplyFoam()
 end
 
 @ExecSpace("ServerOnly")
+method void ApplyDeco()
+    -- 착용한 장식을 머리 위에 그립니다. 거품과 같은 자식 엔티티 방식이라
+    -- 슬라임이 커지면 장식도 같이 커집니다.
+    -- WornDeco 가 바뀔 때만 건드립니다 (동기화되는 필드라 매 프레임 쓰면 낭비).
+    if _SlimeGameLogic.WornDeco == self.lastDeco then
+        return
+    end
+    self.lastDeco = _SlimeGameLogic.WornDeco
+
+    local deco = self.Entity:GetChildByName("Deco", false)
+    if deco == nil then
+        return
+    end
+
+    if self.lastDeco == "" then
+        deco.Enable = false
+        return
+    end
+
+    -- RUID 는 CSV 에서 가져옵니다. 여기에 하드코딩하지 않습니다.
+    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    if ds == nil then
+        return
+    end
+    local row = ds:FindRow("id", self.lastDeco)
+    if row == nil then
+        deco.Enable = false
+        return
+    end
+
+    local renderer = deco.SpriteRendererComponent
+    if renderer ~= nil then
+        renderer.SpriteRUID = row:GetItem("ruid")
+        renderer.Color = Color(1, 1, 1, 1)
+    end
+    deco.Enable = true
+    log("[VRF] deco applied id=" .. self.lastDeco .. " ruid=" .. row:GetItem("ruid"))
+end
+
+@ExecSpace("ServerOnly")
 method void ApplyReaction(number delta)
     -- 찌르거나 뭘 줄 때마다 짧게 점프. ReactionTick 은 증가만 하므로
     -- 비교만으로 모든 반응을 놓치지 않고 잡을 수 있습니다 (타임스탬프 불필요).
@@ -273,6 +314,7 @@ method void OnUpdate(number delta)
     self:ApplyScale()
     self:ApplyTint()
     self:ApplyFoam()
+    self:ApplyDeco()
     self:ApplyReaction(delta)
     self:ApplySleepAnimation()
     self:ApplyMiniGameMove(delta)

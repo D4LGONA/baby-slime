@@ -68,6 +68,7 @@ method table BuildPayload()
     -- 보유 재고. 서버 테이블을 그대로 넣습니다 (JSONEncode 가 중첩을 처리).
     t["stock"] = g.stock
     t["intro"] = g.SeenIntro
+    t["deco"] = g.WornDeco
     t["at"] = DateTime.UtcNow.Elapsed
     return t
 end
@@ -139,6 +140,7 @@ method void LoadFor(string profileCode)
     g.BestScore = t["best"] or 0
     g.Coins = t["coins"] or 0
     g.SeenIntro = t["intro"] or false
+    g.WornDeco = t["deco"] or ""
     -- 재고를 되돌립니다. 저장 이전 버전에는 이 키가 없으므로, 없으면
     -- 시작 지급을 한 번 해줍니다 (빈손으로 복귀해서 막히는 걸 막음).
     local savedStock = t["stock"]

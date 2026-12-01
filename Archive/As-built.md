@@ -13,7 +13,8 @@
 | 튜닝 값 | `@Logic` | `MyDesk/Game/SlimeConfig.mlua` | **모든 숫자가 여기 한 곳**. `TimeScale = 1`(실시간, 출시값). 테스트할 때만 올리고 **되돌릴 것** — 오프라인 정산에도 곱해져서 100 으로 두고 하룻밤 끄면 100일치가 정산됨 |
 | 아이템 데이터 | UserDataSet | `MyDesk/Data/ItemTable.csv` + `.userdataset` | `mode` 열이 `drop`(1회) / `scrub`(초당) 결정. 줄 추가 = 아이템 추가 |
 | 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 나이=전체배율 × 체중=가로배율 |
-| 펫 모델 | `.model` + 자식 `Foam` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품은 자식이라 부모 Scale 추종 |
+| 펫 모델 | `.model` + 자식 `Foam` · `Deco` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품·장식 둘 다 자식이라 부모 Scale 추종. ⚠️ 자식을 추가하면 **두 맵 모두 재배치**해야 함 |
+| 꾸미기 (장식) | CSV `room=deco, mode=wear` + `@Sync WornDeco` | `MyDesk/Data/ItemTable.csv` · `SlimeGameLogic` | 슬롯 1개(하나만 착용). 상점에서 사고 꾸미기 탭에서 **탭=착용/해제**. 렌더는 `SlimeView.ApplyDeco` |
 | HUD 게이지 | `@Component` | `MyDesk/UI/SlimeHUD.mlua` + `ui/SlimeHUD.ui` | 읽기 전용. Sliced 채움의 **폭**을 바꿔 표현 |
 | 방·트레이·드래그·상점 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 5개(밥/샤워/잠/게임/상점). 슬롯은 빈 껍데기(트레이 12칸·상점 18칸) — CSV가 채움. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px), **상점은 탭=구매**. ⚠️ 방을 추가하면 `TrayOf`에도 넣어야 함 — 빠지면 조용히 밥 트레이가 와서 슬롯이 전부 (0,0)에 겹침 |
 | 재고·구매 | `@Logic` (SlimeGameLogic 내) | `MyDesk/Game/SlimeGameLogic.mlua` | `@Sync string StockJson`(JSON 한 줄). `SyncTable`이 없어서 이렇게. 소모품/도구는 CSV `mode`에서 파생 |

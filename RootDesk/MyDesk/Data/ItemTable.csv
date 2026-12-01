@@ -12,6 +12,13 @@ food_candy,food,사탕,c2c30a0ee6054a688983e481b729c1db,drop,good,35,5,0,15,0,5,
 bath_soap,bath,비누,cd5214688056470eb9608de111f9e9e4,scrub,none,15,0,0,2,0,0,70,0,문지르는 동안 초당 거품 70 - 청결은 안 오름
 bath_water,bath,물,59aacc90e5354e9ba6bf45d5bee51942,scrub,none,10,0,2,3,0,0,0,80,문지르는 동안 초당 거품 80 헹굼 - 헹군 만큼 청결
 bath_brush,bath,빗질,b79a7cc39b084609bc94911ba062645a,scrub,none,20,0,5,6,0,0,0,0,문지르는 동안 초당 청결 5 기분 6 - 거품과 무관. 기분을 채우려면 17초쯤 계속 문질러야 함
+deco_ribbon,deco,리본,bda3fa8698e44515b7828895e3e6c3bf,wear,none,40,0,0,0,0,0,0,0,장식 - 한 번 사면 계속 남음. 탭하면 입고 벗음
+deco_ribbon_black,deco,검은 리본,304845558bef4d24abb52d607c1a21b7,wear,none,55,0,0,0,0,0,0,0,장식
+deco_glasses,deco,안경,93a04a588cb44d23b3c84a0662109443,wear,none,70,0,0,0,0,0,0,0,장식
+deco_party,deco,파티 고깔,741762e033ae4e44861dbd697c1d3a9c,wear,none,90,0,0,0,0,0,0,0,장식
+deco_fedora,deco,밀짚 페도라,f3e9f6ef1cd7464e81c74f6f97adb6b5,wear,none,110,0,0,0,0,0,0,0,장식
+deco_crown,deco,플라스틱 왕관,dca059b0d5cf47749bdfaefc2958be35,wear,none,160,0,0,0,0,0,0,0,장식
+deco_crown_king,deco,페페킹의 왕관,abdfa6fc14ec40f5849dddb59456cda8,wear,none,250,0,0,0,0,0,0,0,장식 - 제일 비쌈
 bad_rock,hazard,돌멩이,14f2ab9e2adc4388a10b21717cdaacf8,none,bad,0,0,0,0,0,0,0,0,미니게임 전용 - 먹으면 목숨 하나
 bad_bomb,hazard,폭탄,0d30bb22bc684715849dfdf06a9e87f9,none,bad,0,0,0,0,0,0,0,0,미니게임 전용 - 먹으면 목숨 하나
 bad_skull,hazard,해골,6c443cb8f12e45d28b8a7947b431db40,none,bad,0,0,0,0,0,0,0,0,미니게임 전용 - 먹으면 목숨 하나
