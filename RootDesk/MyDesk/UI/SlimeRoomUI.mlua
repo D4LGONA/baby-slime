@@ -6,15 +6,22 @@ script SlimeRoomUI extends Component
 -- by a button, so the whole care loop is "pick it up and bring it over".
 -- Every method is individually @ExecSpace("ClientOnly") -- UI refs are nil on the server.
 
-property ButtonComponent tabFood = "21396764-9c74-41e4-b506-ebc970084779"
-property ButtonComponent tabBath = "29f7484c-e79c-4a6f-ad67-5c73eba9764e"
-property Entity trayFood = "448d1657-cb1e-4b08-8762-dd8cd66a0fcd"
-property Entity trayBath = "62b81682-e447-444a-8286-af317f50eaaf"
+property ButtonComponent tabFood = "ab83b0f2-5d96-431b-b40b-7a626c25124c"
+property ButtonComponent tabBath = "3dae4e90-d469-442c-83e2-0bcce17310f6"
+property ButtonComponent tabSleep = "e48955d7-0f0a-4b21-a7ef-99aed316c04a"
+property Entity trayFood = "bfdb5063-8842-418d-b8ad-662bb59a5fea"
+property Entity trayBath = "08444bf9-1715-4a6d-aab0-93b03e21e4a6"
+
+-- The sleep room has no tray: it has a light switch. Lights are a global pet state,
+-- so the label always mirrors the server rather than a local flag.
+property Entity sleepPanel = "9f74aa81-f572-40d0-9ff3-4c48a01647af"
+property ButtonComponent btnLight = "21c63d9f-98e0-4726-bacb-93c839def41b"
+property TextGUIRendererComponent lightLabel = "21c63d9f-98e0-4726-bacb-93c839def41b"
 
 -- One reusable ghost follows the finger; the tray itself never moves.
-property Entity dragGhost = "8d31462f-d202-47bd-9d40-bc1a011a6fe3"
-property UITransformComponent ghostTransform = "8d31462f-d202-47bd-9d40-bc1a011a6fe3"
-property SpriteGUIRendererComponent ghostImage = "8d31462f-d202-47bd-9d40-bc1a011a6fe3"
+property Entity dragGhost = "fd0fcc17-0324-4990-9e6f-da21a92df6d6"
+property UITransformComponent ghostTransform = "fd0fcc17-0324-4990-9e6f-da21a92df6d6"
+property SpriteGUIRendererComponent ghostImage = "fd0fcc17-0324-4990-9e6f-da21a92df6d6"
 
 -- Where the pet lives, and how far above its Position its visual centre sits
 -- (sprite pivot is at the bottom, so the body is above the transform origin).
@@ -63,6 +70,14 @@ method void OnBeginPlay()
         local h = self.tabBath.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("bath") end)
         table.insert(self.dragHandlers, { ent = self.tabBath.Entity, ev = ButtonClickEvent, h = h })
     end
+    if isvalid(self.tabSleep) then
+        local h = self.tabSleep.Entity:ConnectEvent(ButtonClickEvent, function() self:SelectRoom("sleep") end)
+        table.insert(self.dragHandlers, { ent = self.tabSleep.Entity, ev = ButtonClickEvent, h = h })
+    end
+    if isvalid(self.btnLight) then
+        local h = self.btnLight.Entity:ConnectEvent(ButtonClickEvent, function() self:ToggleLights() end)
+        table.insert(self.dragHandlers, { ent = self.btnLight.Entity, ev = ButtonClickEvent, h = h })
+    end
 
     self:WireTray(self.trayFood)
     self:WireTray(self.trayBath)
@@ -102,10 +117,37 @@ method void SelectRoom(string room)
     if isvalid(self.trayBath) then
         self.trayBath.Enable = (room == "bath")
     end
+    if isvalid(self.sleepPanel) then
+        self.sleepPanel.Enable = (room == "sleep")
+    end
     if _SlimeGameLogic ~= nil then
         _SlimeGameLogic:RequestSetRoom(room)
     end
     log("[VRF] SelectRoom " .. room)
+end
+
+@ExecSpace("ClientOnly")
+method void ToggleLights()
+    -- Flips the global lights state. The label follows the server in OnUpdate rather
+    -- than being set here, so it stays right even if the request is rejected or delayed.
+    if _SlimeGameLogic == nil then
+        return
+    end
+    log("[VRF] ToggleLights requested from=" .. tostring(_SlimeGameLogic.LightsOff))
+    _SlimeGameLogic:RequestSetLights(not _SlimeGameLogic.LightsOff)
+end
+
+@ExecSpace("ClientOnly")
+method void OnUpdate(number delta)
+    -- Keeps the light-switch label in sync with the authoritative lights state.
+    if _SlimeGameLogic == nil or not isvalid(self.lightLabel) then
+        return
+    end
+    if _SlimeGameLogic.LightsOff then
+        self.lightLabel.Text = "불 켜기"
+    else
+        self.lightLabel.Text = "불 끄기"
+    end
 end
 
 @ExecSpace("ClientOnly")

@@ -89,13 +89,27 @@ method void ApplyTint()
     if renderer == nil then
         return
     end
+    local r = 1
+    local g = 1
+    local b = 1
     if _SlimeGameLogic.Hygiene < 35 then
-        renderer.Color = Color(0.72, 0.64, 0.45, 1)
+        r = 0.72
+        g = 0.64
+        b = 0.45
     elseif _SlimeGameLogic.Fullness < 25 then
-        renderer.Color = Color(0.80, 0.84, 0.80, 1)
-    else
-        renderer.Color = Color(1, 1, 1, 1)
+        r = 0.80
+        g = 0.84
+        b = 0.80
     end
+
+    -- Asleep in the dark: dim the pet with the room so it does not glow in a night scene.
+    if _SlimeGameLogic.LightsOff then
+        r = r * 0.35
+        g = g * 0.38
+        b = b * 0.55
+    end
+
+    renderer.Color = Color(r, g, b, 1)
 end
 
 @ExecSpace("ServerOnly")
