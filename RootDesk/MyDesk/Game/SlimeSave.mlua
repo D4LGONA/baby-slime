@@ -1,0 +1,202 @@
+@Logic
+script SlimeSave extends Logic
+
+-- 펫 상태를 저장하고, 꺼놨던 시간만큼 정산해서 되돌려 놓습니다.
+--
+-- DataStorage 는 Credit 과 직결됩니다. 지켜야 할 것:
+--   * 전부 @ExecSpace("ServerOnly") -- 클라에서는 아예 실행되지 않습니다
+--   * OnUpdate / 1초 미만 타이머에서 절대 호출하지 않음 (자동 저장은 2분 간격)
+--   * 저장 전에 반드시 불러오기 성공을 확인 -- 안 그러면 기본값으로 덮어써서 날립니다
+--   * errorCode 를 항상 확인. 1000002(NotFound)는 "첫 방문"이지 에러가 아닙니다
+
+property string loadedProfile = ""
+property boolean loaded = false
+property integer saveTimerId = 0
+
+-- 복귀 화면에 보여줄 정산 결과. 클라가 읽습니다.
+@Sync property number LastAwayHours = 0
+@Sync property boolean HasAwayReport = false
+
+@ExecSpace("ServerOnly")
+method void OnBeginPlay()
+    -- 주기 자동 저장. 간격은 SlimeConfig 에서 조정합니다.
+    self.saveTimerId = _TimerService:SetTimerRepeat(function()
+        self:Flush(false)
+    end, _SlimeConfig.AutoSaveSeconds)
+    log("[VRF] SlimeSave ready autoSaveSec=" .. _SlimeConfig.AutoSaveSeconds)
+end
+
+@ExecSpace("ServerOnly")
+method void OnEndPlay()
+    if self.saveTimerId ~= 0 then
+        _TimerService:ClearTimer(self.saveTimerId)
+        self.saveTimerId = 0
+    end
+    self:Flush(true)
+end
+
+@ExecSpace("ServerOnly")
+@EventSender("Service", "UserService")
+handler HandleUserEnterEvent(UserEnterEvent event)
+    -- 솔로 게임이라 들어온 유저의 저장을 그대로 이 월드의 펫에 올립니다.
+    self:LoadFor(event.ProfileCode)
+end
+
+@ExecSpace("ServerOnly")
+@EventSender("Service", "UserService")
+handler HandleUserLeaveEvent(UserLeaveEvent event)
+    -- 마지막 기회이므로 블로킹 저장.
+    self:Flush(true)
+end
+
+@ExecSpace("ServerOnly")
+method table BuildPayload()
+    -- 저장 스키마. 키를 짧게 써서 한 번 저장이 1 Credit(4000바이트) 안에 들어갑니다.
+    local g = _SlimeGameLogic
+    local t = {}
+    t["full"] = g.Fullness
+    t["hyg"] = g.Hygiene
+    t["mood"] = g.Mood
+    t["energy"] = g.Energy
+    t["weight"] = g.Weight
+    t["age"] = g.AgeHours
+    t["soapy"] = g.Soapy
+    t["lights"] = g.LightsOff
+    t["at"] = DateTime.UtcNow.Elapsed
+    return t
+end
+
+@ExecSpace("ServerOnly")
+method void SettleOffline(number awayHours)
+    -- 꺼놨던 시간을 **플레이 중과 똑같은 규칙**으로 되감습니다
+    -- (SlimeGameLogic:ApplyElapsedHours 를 재사용).
+    -- 한 번에 몰아 적용하지 않고 잘게 쪼개야 "배고픔이 0이 된 뒤부터 기분이
+    -- 빨리 깎인다" 같은 단계 효과가 살아납니다.
+    local hours = awayHours
+    if _SlimeConfig.OfflineMaxHours > 0 and hours > _SlimeConfig.OfflineMaxHours then
+        hours = _SlimeConfig.OfflineMaxHours
+    end
+
+    local step = _SlimeConfig.OfflineStepHours
+    local guard = 0
+    while hours > 0 and guard < 2000 do
+        local chunk = step
+        if chunk > hours then
+            chunk = hours
+        end
+        _SlimeGameLogic:ApplyElapsedHours(chunk)
+        hours = hours - chunk
+        guard = guard + 1
+    end
+    -- 남은 시간은 한 번에 (이미 전부 바닥이라 결과가 같습니다)
+    if hours > 0 then
+        _SlimeGameLogic:ApplyElapsedHours(hours)
+    end
+end
+
+@ExecSpace("ServerOnly")
+method void LoadFor(string profileCode)
+    self.loadedProfile = profileCode
+    local ds = _DataStorageService:GetUserDataStorage(profileCode)
+    local errorCode, raw = ds:GetAndWait(_SlimeConfig.SaveStorageKey)
+
+    -- 첫 방문은 두 가지 모습으로 옵니다: 1000002(NotFound) 이거나,
+    -- **errorCode 0 인데 값이 nil/빈 문자열**. 둘 다 에러가 아니라 "기본값으로 시작" 신호입니다.
+    -- (후자를 안 막으면 JSONDecode(nil) 에서 터지고 저장이 영영 비활성화됩니다.)
+    if errorCode == 1000002 or _UtilLogic:IsNilorEmptyString(raw) then
+        self.loaded = true
+        self.HasAwayReport = false
+        log("[VRF] save LOAD first-visit profile=" .. profileCode .. " code=" .. errorCode)
+        return
+    end
+
+    if errorCode ~= 0 then
+        -- 불러오기 실패 -> loaded 를 false 로 둬서 **덮어쓰기를 막습니다**.
+        log_error("[VRF] save LOAD failed code=" .. errorCode .. " -> saving disabled this session")
+        return
+    end
+
+    local t = _HttpService:JSONDecode(raw)
+    local g = _SlimeGameLogic
+    g.Fullness = t["full"] or 100
+    g.Hygiene = t["hyg"] or 100
+    g.Mood = t["mood"] or 100
+    g.Energy = t["energy"] or 100
+    g.Weight = t["weight"] or _SlimeConfig.StartWeight
+    g.AgeHours = t["age"] or 0
+    g.Soapy = t["soapy"] or 0
+    g.LightsOff = t["lights"] or false
+    g:PaintBackground()
+
+    -- 꺼놨던 시간 = 지금 - 마지막 저장 시각. DateTime.UtcNow.Elapsed 는 밀리초이고
+    -- 세션을 넘어 유효합니다 (_UtilLogic.ElapsedSeconds 는 월드 인스턴스 기준이라 못 씀).
+    local savedAt = t["at"] or 0
+    local awayHours = 0
+    if savedAt > 0 then
+        local awaySec = (DateTime.UtcNow.Elapsed - savedAt) / 1000
+        if awaySec > 0 then
+            -- TimeScale 은 오프라인에도 똑같이 걸립니다. 안 그러면
+            -- "접속 중엔 100배속인데 꺼놓으면 실시간" 이라는 모순이 생깁니다.
+            awayHours = (awaySec * _SlimeConfig.TimeScale) / 3600
+        end
+    end
+
+    local beforeFull = g.Fullness
+    local beforeEnergy = g.Energy
+    if awayHours > 0 then
+        self:SettleOffline(awayHours)
+    end
+
+    self.LastAwayHours = awayHours
+    self.HasAwayReport = (awayHours > 0)
+    self.loaded = true
+
+    log("[VRF] save LOAD ok awayH=" .. awayHours
+        .. " full " .. beforeFull .. " -> " .. g.Fullness
+        .. " energy " .. beforeEnergy .. " -> " .. g.Energy
+        .. " age=" .. g.AgeHours .. " lightsOff=" .. tostring(g.LightsOff))
+end
+
+@ExecSpace("ServerOnly")
+method void Flush(boolean isLeaving)
+    -- 불러오기가 끝나지 않았으면 절대 저장하지 않습니다. 기본값으로 덮어쓰면 저장이 날아갑니다.
+    if not self.loaded or self.loadedProfile == "" then
+        return
+    end
+
+    local ds = _DataStorageService:GetUserDataStorage(self.loadedProfile)
+    local payload = _HttpService:JSONEncode(self:BuildPayload())
+
+    if isLeaving then
+        -- 마지막 저장이므로 끝날 때까지 기다립니다.
+        local errorCode = ds:SetAndWait(_SlimeConfig.SaveStorageKey, payload)
+        if errorCode ~= 0 then
+            log_error("[VRF] save FLUSH(leaving) failed code=" .. errorCode)
+        else
+            log("[VRF] save FLUSH(leaving) ok bytes=" .. #payload)
+        end
+    else
+        -- 플레이 중에는 프레임을 막지 않도록 비동기.
+        ds:SetAsync(_SlimeConfig.SaveStorageKey, payload, function(errorCode, key)
+            if errorCode ~= 0 then
+                log_warning("[VRF] save FLUSH(auto) failed code=" .. errorCode)
+            else
+                log("[VRF] save FLUSH(auto) ok bytes=" .. #payload)
+            end
+        end)
+    end
+end
+
+@ExecSpace("ServerOnly")
+method void DebugSaveNow()
+    -- 검증용: 자동 저장 2분을 기다리지 않고 즉시 저장합니다.
+    self:Flush(true)
+end
+
+@ExecSpace("Server")
+method void ClearAwayReport()
+    -- 복귀 알림을 한 번 보여준 클라가 호출합니다. 다시 뜨지 않게 내립니다.
+    self.HasAwayReport = false
+end
+
+end

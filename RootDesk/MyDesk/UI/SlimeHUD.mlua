@@ -7,16 +7,16 @@ script SlimeHUD extends Component
 -- server, and a script-level annotation does NOT propagate to lifecycle callbacks.
 
 -- Gauge fills. Bound to the Fill entity under each row's Bar; width carries the ratio.
-property UITransformComponent fillFullness = "2eb3d142-f670-4a5d-9a5e-f12125c9d08b"
-property UITransformComponent fillHygiene = "1716b2e7-af9a-40d5-aa6c-168e0ed8f493"
-property UITransformComponent fillMood = "9d96863d-8e2a-4df8-9ad3-83d537f03493"
-property UITransformComponent fillEnergy = "27982d06-6a99-40d1-935f-539fec8362a9"
+property UITransformComponent fillFullness = "befc8532-3303-4efd-9716-910cc29a8dc9"
+property UITransformComponent fillHygiene = "dab0520a-3a93-43ad-a4f5-c37d4df800bd"
+property UITransformComponent fillMood = "71f619f8-f513-42ac-adaa-873353e0e59b"
+property UITransformComponent fillEnergy = "2273a460-1d07-4c1d-8366-012d31a4ee1d"
 
 -- Numeric readouts beside each bar.
-property TextGUIRendererComponent valFullness = "bcedac75-ef50-4bc1-9d4d-e351d05ba7ae"
-property TextGUIRendererComponent valHygiene = "a9f22d71-2d54-4913-a37c-de2e0842e0d6"
-property TextGUIRendererComponent valMood = "6723beeb-7b98-41ed-88c7-8b18eebed46b"
-property TextGUIRendererComponent valEnergy = "699e5d4b-3ff8-4e16-8666-20a71dfe13ff"
+property TextGUIRendererComponent valFullness = "37cb14e2-3496-415c-beaa-cedbde9ce5e5"
+property TextGUIRendererComponent valHygiene = "bdccc527-ad0d-4223-b515-d357a5ad28ed"
+property TextGUIRendererComponent valMood = "99b1e50b-0ef9-48e0-ac65-3baf88384c78"
+property TextGUIRendererComponent valEnergy = "c86f5709-cd48-4bae-82ce-46452568d560"
 
 -- Must match the Bar rect authored in ui/SlimeHUD.ui.
 property number barFullWidth = 320
@@ -24,14 +24,68 @@ property number barHeight = 32
 
 property number vrfLogTimer = 0
 
+-- 돌아왔을 때 "얼마나 비웠는지" 한 번만 보여주는 알림.
+property Entity awayPanel = "d77240ca-640b-441e-9257-cdf42a068143"
+property TextGUIRendererComponent awayText = "d77240ca-640b-441e-9257-cdf42a068143"
+property number awayLeft = 0
+property boolean awayShown = false
+
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
     -- Gauges are pulled every frame in OnUpdate; nothing to wire here.
     self.vrfLogTimer = 0
+    self.awayLeft = 0
+    self.awayShown = false
+    if isvalid(self.awayPanel) then
+        self.awayPanel.Enable = false
+    end
     log("[VRF] SlimeHUD.OnBeginPlay fills=" .. tostring(isvalid(self.fillFullness))
         .. tostring(isvalid(self.fillHygiene))
         .. tostring(isvalid(self.fillMood)) .. tostring(isvalid(self.fillEnergy))
         .. " logic=" .. tostring(_SlimeGameLogic ~= nil))
+end
+
+@ExecSpace("ClientOnly")
+method void TickAwayReport(number delta)
+    -- 돌아온 직후 한 번만 뜹니다. 서버가 켜둔 HasAwayReport 를 보고 띄우고,
+    -- 바로 서버에 내려달라고 요청해서 다시 뜨지 않게 합니다.
+    if not self.awayShown and _SlimeSave ~= nil and _SlimeSave.HasAwayReport then
+        self.awayShown = true
+        self.awayLeft = _SlimeConfig.AwayReportSeconds
+
+        local hours = _SlimeSave.LastAwayHours
+        local h = math.floor(hours)
+        local m = math.floor((hours - h) * 60)
+        local span = ""
+        if h > 0 then
+            span = h .. "시간 " .. m .. "분"
+        else
+            span = m .. "분"
+        end
+
+        if isvalid(self.awayText) then
+            if _SlimeGameLogic.LightsOff then
+                self.awayText.Text = span .. " 동안 푹 자고 있었어요"
+            else
+                self.awayText.Text = span .. " 만이에요!"
+            end
+        end
+        if isvalid(self.awayPanel) then
+            self.awayPanel.Enable = true
+        end
+        _SlimeSave:ClearAwayReport()
+        log("[VRF] awayReport shown span=" .. span .. " hours=" .. hours)
+    end
+
+    if self.awayLeft > 0 then
+        self.awayLeft = self.awayLeft - delta
+        if self.awayLeft <= 0 then
+            self.awayLeft = 0
+            if isvalid(self.awayPanel) then
+                self.awayPanel.Enable = false
+            end
+        end
+    end
 end
 
 @ExecSpace("ClientOnly")
@@ -60,6 +114,7 @@ method void OnUpdate(number delta)
         return
     end
 
+    self:TickAwayReport(delta)
     self:ApplyGauge(self.fillFullness, self.valFullness, _SlimeGameLogic.Fullness)
     self:ApplyGauge(self.fillHygiene, self.valHygiene, _SlimeGameLogic.Hygiene)
     self:ApplyGauge(self.fillMood, self.valMood, _SlimeGameLogic.Mood)

@@ -112,10 +112,13 @@ method integer CountLowMeters()
     return count
 end
 
-@ExecSpace("ServerOnly")
-method void OnUpdate(number delta)
-    -- 미터를 실시간으로 깎습니다. TimeScale 을 올리면 전부 같이 빨라집니다.
-    local hours = (delta * _SlimeConfig.TimeScale) / 3600
+method void ApplyElapsedHours(number hours)
+    -- "시간이 이만큼 흘렀다" 는 규칙 **한 곳**. 플레이 중(OnUpdate)과
+    -- 오프라인 정산(SlimeSave)이 **똑같이** 이 함수를 씁니다.
+    -- 규칙이 두 벌이면 "접속 중과 꺼놨을 때가 다르게 줄어드는" 버그가 반드시 생깁니다.
+    if hours <= 0 then
+        return
+    end
 
     self.Fullness = self:ClampMeter(self.Fullness - _SlimeConfig.DecayFullnessPerHour * hours)
     self.Hygiene = self:ClampMeter(self.Hygiene - _SlimeConfig.DecayHygienePerHour * hours)
@@ -131,14 +134,19 @@ method void OnUpdate(number delta)
         + _SlimeConfig.MoodPenaltyPerHourPerLowMeter * self:CountLowMeters()
     self.Mood = self:ClampMeter(self.Mood - moodRate * hours)
 
-    -- 나이도 같은 시계를 씁니다 -> TimeScale 로 성장 곡선까지 테스트할 수 있습니다.
     self.AgeHours = self.AgeHours + hours
     self.Weight = self:ClampMeter(self.Weight - _SlimeConfig.BasalWeightLossPerHour * hours)
 
-    -- 안 헹군 거품은 말라서 사라집니다. 비누칠해놓고 방치하면 헹굴 기회를 놓치는 셈.
+    -- 안 헹군 거품은 말라서 사라집니다.
     if self.Soapy > 0 then
         self.Soapy = self:ClampMeter(self.Soapy - _SlimeConfig.SoapDryPerHour * hours)
     end
+end
+
+@ExecSpace("ServerOnly")
+method void OnUpdate(number delta)
+    -- 미터를 실시간으로 깎습니다. TimeScale 을 올리면 전부 같이 빨라집니다.
+    self:ApplyElapsedHours((delta * _SlimeConfig.TimeScale) / 3600)
 
     if self.petCooldownLeft > 0 then
         self.petCooldownLeft = self.petCooldownLeft - delta
