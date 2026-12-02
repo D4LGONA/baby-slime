@@ -5,3 +5,10 @@ Docs/web/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 로컬 전용 -- MSW MCP 인증 키가 들어 있음. 절대 커밋하지 말 것
+.mcp.json
+
+# 원본 그림 임시 폴더 (Art/ 에 같은 파일이 백업돼 있음)
+RootDesk/MyDesk/Images/
+RootDesk/MyDesk/Images.directory
