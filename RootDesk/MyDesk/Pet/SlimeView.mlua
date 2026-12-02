@@ -11,6 +11,8 @@ script SlimeView extends Component
 property any touchHandler = nil
 property integer lastReactionTick = 0
 property number reactionLeft = 0
+-- 지금 진행 중인 반응의 종류. "wear" 일 때만 몸이 부풀었다 돌아옵니다.
+property string reactionKind = ""
 property number vrfLogTimer = 0
 
 -- 마지막으로 **실제로 쓴** 값. Scale / Color / ShadowSize 는 전부 동기화되는
@@ -26,6 +28,18 @@ property number lastTintB = -1
 property number lastFoamAlpha = -1
 property integer lastFoamOn = -1
 property string lastDeco = "@none"
+-- 장식의 원래 크기(모델에 적힌 값). 몸의 가로/세로 비율을 되돌려 곱할 기준입니다.
+property Vector3 decoBaseScale = Vector3(0, 0, 0)
+-- 장식의 원래 위치(모델 값). 점프하는 동안만 머리를 따라 옮겼다가 여기로 되돌립니다.
+property Vector3 decoBasePos = Vector3(0, 0, 0)
+-- 모델에 적힌 장식 크기·위치. CSV 에 값이 없는 장식의 기본값입니다.
+property Vector3 modelDecoScale = Vector3(0, 0, 0)
+property Vector3 modelDecoPos = Vector3(0, 0, 0)
+property number lastDecoTintR = -1
+property number lastDecoTintG = -1
+property number lastDecoTintB = -1
+property number lastDecoFixX = -1
+property number lastDecoFixY = -1
 
 method void OnBeginPlay()
     -- 양쪽에서 돕니다: 클라는 터치를 듣고, 서버는 시각을 소유합니다.
@@ -37,6 +51,13 @@ method void OnBeginPlay()
         self.lastReactionTick = 0
         self.reactionLeft = 0
         self.vrfLogTimer = 0
+        local deco = self.Entity:GetChildByName("Deco", false)
+        if deco ~= nil then
+            self.modelDecoScale = deco.TransformComponent.Scale
+            self.modelDecoPos = deco.TransformComponent.Position
+            self.decoBaseScale = self.modelDecoScale
+            self.decoBasePos = self.modelDecoPos
+        end
         log("[VRF] SlimeView server ready base=" .. _SlimeConfig.BaseScale)
     end
 end
@@ -104,8 +125,17 @@ method void ApplyScale()
 
     -- 최종 값으로 비교합니다. 중간 값(나이/체중/잠)으로 비교하면 서로 상쇄돼서
     -- 바뀐 걸 놓치는 조합이 생깁니다.
-    local scaleX = sizeScale * width * squashX
-    local scaleY = sizeScale * squashY
+    -- 장식을 입은 직후에는 "뽀잉" -- 반응 시간 동안 사인 곡선으로 부풀었다 돌아옵니다.
+    -- 이 0.7초 동안만 Scale 이 매 프레임 바뀝니다 (0.01 단위로 끊어서 동기화 수를 줄임).
+    local pop = 1
+    if self.reactionKind == "wear" and self.reactionLeft > 0 then
+        local t = 1 - self.reactionLeft / _SlimeConfig.ReactionSeconds
+        pop = 1 + _SlimeConfig.WearPopAmount * math.sin(t * math.pi)
+        pop = math.floor(pop * 100 + 0.5) / 100
+    end
+
+    local scaleX = sizeScale * width * squashX * pop
+    local scaleY = sizeScale * squashY * pop
     if scaleX == self.lastScaleX and scaleY == self.lastScaleY then
         return
     end
@@ -113,6 +143,18 @@ method void ApplyScale()
     self.lastScaleY = scaleY
 
     self.Entity.TransformComponent.Scale = Vector3(scaleX, scaleY, 1)
+
+    -- 장식은 자식이라 몸의 Scale 을 그대로 물려받습니다. 그러면 통통해질수록
+    -- 리본·왕관이 옆으로 납작해지고, 잘 때는 찌그러집니다.
+    -- 몸의 가로/세로 **비율**(체중·잠)만 되돌려서, 장식은 전체 크기(나이·뽀잉)만 따라가게 합니다.
+    -- 위치는 손대지 않습니다 -- 머리 꼭대기도 같은 Scale 로 움직이므로 같이 따라갑니다.
+    local fixX = 1 / (width * squashX)
+    local fixY = 1 / squashY
+    if fixX ~= self.lastDecoFixX or fixY ~= self.lastDecoFixY then
+        self.lastDecoFixX = fixX
+        self.lastDecoFixY = fixY
+        self:WriteDecoScale()
+    end
 
     -- Kinematicbody 그림자는 타일 단위라 Scale 을 안 따라갑니다. 그냥 두면
     -- 다 자란 펫이 아기 그림자 위에 떠 있게 됩니다.
@@ -164,11 +206,19 @@ method void ApplyTint()
     end
 
     -- 불 끄고 자는 중이면 펫도 같이 어두워집니다. 밤 장면에서 혼자 빛나면 안 되니까.
+    -- 장식도 **밤 감광만** 같이 받습니다 (더러움·배고픔 색은 몸의 상태라 장식엔 안 줌).
+    local nr = 1
+    local ng = 1
+    local nb = 1
     if _SlimeGameLogic.LightsOff then
-        r = r * 0.35
-        g = g * 0.38
-        b = b * 0.55
+        nr = 0.35
+        ng = 0.38
+        nb = 0.55
+        r = r * nr
+        g = g * ng
+        b = b * nb
     end
+    self:ApplyDecoTint(nr, ng, nb)
 
     -- 색은 구간이 바뀔 때만 달라집니다. 같은 값을 매 프레임 다시 쓸 이유가 없습니다.
     if r == self.lastTintR and g == self.lastTintG and b == self.lastTintB then
@@ -238,8 +288,8 @@ method void ApplyDeco()
         return
     end
 
-    -- RUID 는 CSV 에서 가져옵니다. 여기에 하드코딩하지 않습니다.
-    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    -- RUID·크기·자리는 장식 표(DecoTable)에서 가져옵니다. 여기에 하드코딩하지 않습니다.
+    local ds = _DataService:GetTable(_SlimeConfig.DecoTableName)
     if ds == nil then
         return
     end
@@ -252,10 +302,76 @@ method void ApplyDeco()
     local renderer = deco.SpriteRendererComponent
     if renderer ~= nil then
         renderer.SpriteRUID = row:GetItem("ruid")
-        renderer.Color = Color(1, 1, 1, 1)
     end
+
+    -- 장식마다 크기·자리가 다릅니다 (안경은 눈, 모자는 머리 전체). DecoTable 의 scale / x / y.
+    -- 비어 있으면 모델에 적힌 값(처음 읽어 둔 값)을 씁니다.
+    local s = tonumber(row:GetItem("scale"))
+    local x = tonumber(row:GetItem("x"))
+    local y = tonumber(row:GetItem("y"))
+    if s ~= nil then
+        self.decoBaseScale = Vector3(s, s, 1)
+    else
+        self.decoBaseScale = self.modelDecoScale
+    end
+    if x ~= nil and y ~= nil then
+        self.decoBasePos = Vector3(x, y, self.modelDecoPos.z)
+    else
+        self.decoBasePos = self.modelDecoPos
+    end
+    self:WriteDecoScale()
+    self:SetDecoOffset(0, 0)
     deco.Enable = true
-    log("[VRF] deco applied id=" .. self.lastDeco .. " ruid=" .. row:GetItem("ruid"))
+    -- 색은 ApplyDecoTint 가 정합니다 (밤이면 어둡게). 새로 입었으니 다시 칠하게 합니다.
+    self.lastDecoTintR = -1
+    log("[VRF] deco applied id=" .. self.lastDeco .. " ruid=" .. row:GetItem("ruid")
+        .. " scale=" .. self.decoBaseScale.x .. " pos=" .. tostring(self.decoBasePos))
+end
+
+@ExecSpace("ServerOnly")
+method void WriteDecoScale()
+    -- 장식 크기 = 이 장식의 기준 크기 × 몸의 체중/잠 비율 보정 (ApplyScale 이 구해 둔 값).
+    local deco = self.Entity:GetChildByName("Deco", false)
+    if deco == nil or self.decoBaseScale.x == 0 then
+        return
+    end
+    local fx = self.lastDecoFixX
+    local fy = self.lastDecoFixY
+    if fx <= 0 then
+        fx = 1
+    end
+    if fy <= 0 then
+        fy = 1
+    end
+    deco.TransformComponent.Scale = Vector3(self.decoBaseScale.x * fx,
+        self.decoBaseScale.y * fy, self.decoBaseScale.z)
+end
+
+@ExecSpace("ServerOnly")
+method void SetDecoOffset(number dx, number dy)
+    -- 장식 위치 = 모델 위치 + (dx, dy). 슬라임 내부 좌표라 몸이 커지면 같이 커집니다.
+    local deco = self.Entity:GetChildByName("Deco", false)
+    if deco == nil then
+        return
+    end
+    local p = self.decoBasePos
+    deco.TransformComponent.Position = Vector3(p.x + dx, p.y + dy, p.z)
+end
+
+@ExecSpace("ServerOnly")
+method void ApplyDecoTint(number r, number g, number b)
+    -- 장식 색. 밤에는 몸과 같은 비율로 어두워집니다. 바뀔 때만 씁니다.
+    if r == self.lastDecoTintR and g == self.lastDecoTintG and b == self.lastDecoTintB then
+        return
+    end
+    local deco = self.Entity:GetChildByName("Deco", false)
+    if deco == nil or deco.SpriteRendererComponent == nil then
+        return
+    end
+    self.lastDecoTintR = r
+    self.lastDecoTintG = g
+    self.lastDecoTintB = b
+    deco.SpriteRendererComponent.Color = Color(r, g, b, 1)
 end
 
 @ExecSpace("ServerOnly")
@@ -270,7 +386,10 @@ method void ApplyReaction(number delta)
     if _SlimeGameLogic.ReactionTick ~= self.lastReactionTick then
         self.lastReactionTick = _SlimeGameLogic.ReactionTick
         self.reactionLeft = _SlimeConfig.ReactionSeconds
+        self.reactionKind = _SlimeGameLogic.ReactionKind
         renderer.SpriteRUID = _SlimeConfig.SlimeJumpClip
+        -- 점프 그림은 머리가 위·왼쪽으로 가 있습니다. 장식도 같이 옮깁니다 (시작/끝 두 번만 씀).
+        self:SetDecoOffset(_SlimeConfig.DecoJumpOffsetX, _SlimeConfig.DecoJumpOffsetY)
     end
 
     if self.reactionLeft > 0 then
@@ -278,6 +397,7 @@ method void ApplyReaction(number delta)
         if self.reactionLeft <= 0 then
             self.reactionLeft = 0
             renderer.SpriteRUID = _SlimeConfig.SlimeStandClip
+            self:SetDecoOffset(0, 0)
         end
     end
 end

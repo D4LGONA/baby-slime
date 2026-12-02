@@ -1,0 +1,8 @@
+﻿id,name,ruid,price,scale,x,y,#memo
+deco_ribbon,리본,bda3fa8698e44515b7828895e3e6c3bf,40,0.55,-0.08,0.36,장식 - 한 번 사면 계속 남음. 탭하면 입고 벗음
+deco_ribbon_black,검은 리본,304845558bef4d24abb52d607c1a21b7,55,0.55,-0.08,0.36,장식
+deco_glasses,안경,93a04a588cb44d23b3c84a0662109443,70,0.55,-0.08,0.36,장식
+deco_party,파티 고깔,741762e033ae4e44861dbd697c1d3a9c,90,0.55,-0.08,0.36,장식
+deco_fedora,밀짚 페도라,f3e9f6ef1cd7464e81c74f6f97adb6b5,110,0.55,-0.08,0.36,장식
+deco_crown,플라스틱 왕관,dca059b0d5cf47749bdfaefc2958be35,160,0.55,-0.08,0.36,장식
+deco_crown_king,페페킹의 왕관,abdfa6fc14ec40f5849dddb59456cda8,250,0.55,-0.08,0.36,장식 - 제일 비쌈

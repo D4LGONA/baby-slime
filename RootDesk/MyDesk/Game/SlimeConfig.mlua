@@ -153,6 +153,9 @@ script SlimeConfig extends Logic
 
 	property string ItemTableName = "ItemTable"
 
+	-- 장식(꾸미기) 표. 음식과 열이 전혀 달라서(크기·자리) 따로 둡니다
+	property string DecoTableName = "DecoTable"
+
 	property string SlimeStandClip = "50faf654ee5d479cb2958edce9feaef0"
 
 	property string FoamRuid = "cd5214688056470eb9608de111f9e9e4"
@@ -172,6 +175,29 @@ script SlimeConfig extends Logic
 	property string LifeLostSoundRuid = "bcffbcf1bd1a4f278f8325954eb09bff"
 
 	property number UiVolume = 0.55
+
+	-- 장식을 입을 때: 반짝 효과음 + 점프하면서 몸이 이만큼 부풀었다 돌아옴 (0.18 = 18%)
+	property string WearSoundRuid = "0d6430a6450f4edd9147216a6284de64"
+
+	property number WearPopAmount = 0.18
+
+	-- 반응 점프 프레임에서 머리 꼭대기가 움직이는 만큼 장식을 옮깁니다 (슬라임 내부 좌표 = 그림 px / 100).
+	-- 프레임 그림을 재서 나온 값: 대기 대비 위 5px, 왼쪽 7px. 대기 3프레임끼리는 1px 이내라 안 옮깁니다.
+	property number DecoJumpOffsetX = -0.07
+
+	property number DecoJumpOffsetY = 0.05
+
+	-- 배경음악. 타이틀 / 방 / 잘 때 / 미니게임
+	property string BgmTitle = "fbc4290f54894595a3e507c2cdad4117"
+
+	property string BgmHome = "e29a9b42178c42baa50cc1eb6e130b2d"
+
+	property string BgmSleep = "fbc4290f54894595a3e507c2cdad4117"
+
+	property string BgmMiniGame = "ff5c0a90d4c8455faee0f6507055a075"
+
+	-- 배경음악 볼륨 (0 이면 끔). 효과음(UiVolume)보다 낮게 둬야 효과음이 묻히지 않습니다
+	property number BgmVolume = 0.35
 
 	-- 오프닝 그림 (1장: 알 / 2장: 금 간 알 / 3장: 깨어난 슬라임). 원본은 Art/Title/
 	property string IntroImage1 = "4c8438dba2a9444ba24a26a719bce871"

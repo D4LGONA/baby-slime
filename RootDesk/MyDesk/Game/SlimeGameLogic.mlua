@@ -150,23 +150,35 @@ end
 
 @ExecSpace("Server")
 method void RequestBuy(string itemId)
-    -- 상점 구매. 가격은 **서버가 CSV 에서 읽습니다** -- 클라는 id 만 보냅니다.
-    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
-    if ds == nil then
-        return
+    -- 구매. 가격은 **서버가 CSV 에서 읽습니다** -- 클라는 id 만 보냅니다.
+    -- 음식은 ItemTable(여러 개), 장식은 DecoTable(한 번만). 도구는 처음부터 주므로 팔지 않습니다.
+    local isDeco = false
+    local row = nil
+    local items = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    if items ~= nil then
+        row = items:FindRow("id", itemId)
     end
-    local row = ds:FindRow("id", itemId)
+    if row == nil then
+        local decos = _DataService:GetTable(_SlimeConfig.DecoTableName)
+        if decos ~= nil then
+            row = decos:FindRow("id", itemId)
+            isDeco = (row ~= nil)
+        end
+    end
     if row == nil then
         log("[VRF] buy REJECTED unknown id=" .. itemId)
         return
     end
 
     local price = tonumber(row:GetItem("price")) or 0
-    local isTool = (row:GetItem("mode") == "scrub")
-
-    if isTool and (self.stock[itemId] or 0) > 0 then
+    if not isDeco and row:GetItem("mode") ~= "drop" then
         self:AnnounceBuy("owned")
-        log("[VRF] buy REJECTED already own tool id=" .. itemId)
+        log("[VRF] buy REJECTED not for sale id=" .. itemId)
+        return
+    end
+    if isDeco and (self.stock[itemId] or 0) > 0 then
+        self:AnnounceBuy("owned")
+        log("[VRF] buy REJECTED already own deco id=" .. itemId)
         return
     end
     if price > self.Coins then
@@ -177,13 +189,19 @@ method void RequestBuy(string itemId)
     end
 
     self.Coins = self.Coins - price
-    if isTool then
-        self.stock[itemId] = _SlimeConfig.ToolOwnedCount
+    if isDeco then
+        self.stock[itemId] = 1
     else
         self.stock[itemId] = (self.stock[itemId] or 0) + _SlimeConfig.ShopBuyCount
     end
     self:PushStock()
-    self:React("pet")
+    if isDeco then
+        -- 장식은 사자마자 입혀 줍니다. 꾸미기 탭에서 사고 또 눌러야 입는 건 번거롭습니다.
+        self.WornDeco = itemId
+        self:React("wear")
+    else
+        self:React("pet")
+    end
     self:AnnounceBuy("ok")
     log("[VRF] buy OK id=" .. itemId .. " price=" .. price
         .. " coins=" .. self.Coins .. " have=" .. self.stock[itemId])
@@ -237,16 +255,18 @@ method void RequestWear(string itemId)
     -- 가진 것만 입을 수 있고, 보유 확인은 **서버**가 합니다.
     if itemId == "" or itemId == self.WornDeco then
         self.WornDeco = ""
+        -- 벗을 때는 점프 없이 작은 소리만. 입을 때와 구분되게 합니다.
+        _SoundService:PlaySound(_SlimeConfig.TabSoundRuid, _SlimeConfig.UiVolume)
         log("[VRF] wear OFF")
         return
     end
 
-    local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
+    local ds = _DataService:GetTable(_SlimeConfig.DecoTableName)
     if ds == nil then
         return
     end
     local row = ds:FindRow("id", itemId)
-    if row == nil or row:GetItem("mode") ~= "wear" then
+    if row == nil then
         log("[VRF] wear REJECTED not a deco id=" .. itemId)
         return
     end
@@ -256,7 +276,8 @@ method void RequestWear(string itemId)
     end
 
     self.WornDeco = itemId
-    self:React("pet")
+    -- 입을 때는 전용 반응: 반짝 소리 + 뽀잉 (SlimeView 가 "wear" 를 보고 부풀림)
+    self:React("wear")
     log("[VRF] wear ON id=" .. itemId .. " (" .. row:GetItem("name") .. ")")
 end
 
@@ -347,8 +368,40 @@ method boolean ConsumeOne(string itemId, string mode)
     return true
 end
 
+method table GetShopItems()
+    -- 상점(음식) 목록 = 소모품(mode=drop)만. 도구(scrub)는 처음부터 무제한으로 주므로 팔지 않고,
+    -- 장식은 꾸미기 탭에서 따로 팝니다(DecoTable).
+    local result = {}
+    for _, it in ipairs(self:GetAllItems()) do
+        if it.mode == "drop" then
+            table.insert(result, it)
+        end
+    end
+    return result
+end
+
+method table GetDecoItems()
+    -- 장식 표 전체. 꾸미기 탭(가진 것 = 입기, 안 가진 것 = 사기)과 렌더가 씁니다.
+    local result = {}
+    local ds = _DataService:GetTable(_SlimeConfig.DecoTableName)
+    if ds == nil then
+        log_error("[VRF] GetDecoItems: DecoTable not found")
+        return result
+    end
+    for _, row in ipairs(ds:GetAllRow()) do
+        table.insert(result, {
+            id = row:GetItem("id"),
+            name = row:GetItem("name"),
+            ruid = row:GetItem("ruid"),
+            price = tonumber(row:GetItem("price")) or 0,
+            mode = "wear",
+        })
+    end
+    return result
+end
+
 method table GetAllItems()
-    -- CSV 전체. 상점 목록과 시작 지급이 씁니다.
+    -- ItemTable 의 쓸 수 있는 아이템(음식·도구). 시작 지급과 상점 목록이 씁니다.
     local result = {}
     local ds = _DataService:GetTable(_SlimeConfig.ItemTableName)
     if ds == nil then
@@ -356,7 +409,7 @@ method table GetAllItems()
     end
     for _, row in ipairs(ds:GetAllRow()) do
         local mode = row:GetItem("mode")
-        if mode == "drop" or mode == "scrub" or mode == "wear" then
+        if mode == "drop" or mode == "scrub" then
             table.insert(result, {
                 id = row:GetItem("id"),
                 name = row:GetItem("name"),
@@ -568,6 +621,8 @@ method void React(string kind)
     -- kind 는 "pet" 이거나 CSV 의 room 값("food"/"bath")입니다.
     if kind == "food" or kind == "eat" then
         _SoundService:PlaySound(_SlimeConfig.EatSoundRuid, 0.7)
+    elseif kind == "wear" then
+        _SoundService:PlaySound(_SlimeConfig.WearSoundRuid, 0.8)
     elseif kind == "pet" then
         _SoundService:PlaySound(_SlimeConfig.PetSoundRuid, 0.7)
     else

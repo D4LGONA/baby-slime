@@ -43,6 +43,9 @@ property boolean lastInGame = false
 property TextGUIRendererComponent titleBoxText = "bfa4cca5-a8e3-4803-aef5-d67c85951fa0"
 property string shownName = ""
 
+-- 지금 틀고 있는 배경음악. 상황이 바뀔 때만 PlayBGM 을 부릅니다 (매 프레임 부르면 곡이 처음부터 다시 시작).
+property string currentBgm = ""
+
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
     -- Gauges are pulled every frame in OnUpdate; nothing to wire here.
@@ -99,6 +102,38 @@ method void TickAwayReport(number delta)
             end
         end
     end
+end
+
+@ExecSpace("ClientOnly")
+method void TickBgm()
+    -- 상황에 맞는 곡: 타이틀 > 미니게임 > 잘 때 > 방.
+    local want = _SlimeConfig.BgmHome
+    local title = _EntityService:GetEntityByPath(_SlimeConfig.TitleRootPath)
+    local player = _UserService.LocalPlayer
+    local mapName = ""
+    if player ~= nil and player.CurrentMap ~= nil then
+        mapName = player.CurrentMap.Name
+    end
+    if title ~= nil and isvalid(title) and title.Enable then
+        want = _SlimeConfig.BgmTitle
+    elseif mapName == _SlimeConfig.MiniGameMapName then
+        want = _SlimeConfig.BgmMiniGame
+    elseif _SlimeGameLogic.LightsOff then
+        want = _SlimeConfig.BgmSleep
+    end
+    if _SlimeConfig.BgmVolume <= 0 then
+        want = ""
+    end
+    if want == self.currentBgm then
+        return
+    end
+    self.currentBgm = want
+    if want == "" then
+        _SoundService:StopBGM(false)
+    else
+        _SoundService:PlayBGM(want, _SlimeConfig.BgmVolume)
+    end
+    log("[VRF] bgm -> " .. want .. " map=" .. mapName .. " lightsOff=" .. tostring(_SlimeGameLogic.LightsOff))
 end
 
 @ExecSpace("ClientOnly")
@@ -173,6 +208,7 @@ method void OnUpdate(number delta)
         log("[VRF] titleBox name=[" .. displayName .. "]")
     end
 
+    self:TickBgm()
     self:TickGrowth()
     self:TickAwayReport(delta)
     self:ApplyGauge(self.fillFullness, self.valFullness, _SlimeGameLogic.Fullness)

@@ -14,11 +14,12 @@
 | 아이템 데이터 | UserDataSet | `MyDesk/Data/ItemTable.csv` + `.userdataset` | `mode` 열이 `drop`(1회) / `scrub`(초당) 결정. 줄 추가 = 아이템 추가 |
 | 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 나이=전체배율 × 체중=가로배율 |
 | 펫 모델 | `.model` + 자식 `Foam` · `Deco` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품·장식 둘 다 자식이라 부모 Scale 추종. ⚠️ 자식을 추가하면 **두 맵 모두 재배치**해야 함 |
-| 꾸미기 (장식) | CSV `room=deco, mode=wear` + `@Sync WornDeco` | `MyDesk/Data/ItemTable.csv` · `SlimeGameLogic` | 슬롯 1개(하나만 착용). 상점에서 사고 꾸미기 탭에서 **탭=착용/해제**. 렌더는 `SlimeView.ApplyDeco` |
+| 꾸미기 (장식) | **별도 표 `DecoTable`**(id·name·ruid·price·scale·x·y) + `@Sync WornDeco` | `MyDesk/Data/DecoTable.csv` · `SlimeGameLogic.GetDecoItems` | 슬롯 1개(하나만 착용). **꾸미기 탭 = 옷장 + 옷 상점**: 가진 것 탭=착용/해제, 안 가진 것 탭=구매(한 번만, 사면 바로 착용). 상점 탭은 음식만(`GetShopItems` = mode drop). 꾸미기 목록은 한 번만 만듦(다시 만들면 핸들러 중복). 렌더는 `SlimeView.ApplyDeco`. 입으면 `React("wear")` = 반짝 소리 + ×1.18 뽀잉, 벗으면 탭 소리만. ⚠️ 장식은 자식이라 몸 Scale 을 물려받음 → `ApplyScale` 이 체중/잠 비율을 **되돌려** 곱하고, `ApplyDecoTint` 가 밤 감광만 입힘. 몸 모양을 바꾸는 요소를 추가하면 여기도 같이 |
 | 타이틀·오프닝 그림 | 사용자 업로드 sprite 5장 | `ui/SlimeHUD.ui` `TitleRoot/Bg`·`TitleRoot/Logo` · `TitleIntro/Scene/{Img,Band,Line}` · RUID는 `SlimeConfig.IntroImage1~3` | 원본 PNG는 **`Art/Title/`** (RootDesk 밖 백업). 기존 글자 제목 `TitleRoot/Title`과 부제 `Sub`는 숨김. ⚠️ **`TitleRoot/Logo` 크기·위치(약 1306×445, y≈212)는 사용자가 Maker에서 직접 맞춘 값** — 빌더로 다시 만들거나 덮어쓰지 말 것. 오프닝은 `TitleIntro`(검은 바탕) 위 `Scene`의 CanvasGroup만 장마다 페이드 |
 | 슬라임 이름 | `@Sync SlimeName` + `RequestSetName` (서버가 `CleanName`으로 재정리) | `SlimeGameLogic` · `SlimeTitle`(창 `TitleName`) · `SlimeHUD`(상단 `TitleBox`) · 저장 `name` | 빈 이름 = 기본 이름(`SlimeConfig.DefaultSlimeName`). 오프닝 뒤 / 이름 없는 저장은 시작 버튼 뒤에 창. 최대 `NameMaxChars`=8 (UTF-8 글자 단위). ⚠️ 엔진에 금칙어 필터 없음 — 남에게 보이게 하면 재검토 |
+| 배경음악 | 클라 `SlimeHUD.TickBgm` → `_SoundService:PlayBGM` | `SlimeConfig.Bgm*` | 우선순위: 타이틀 > 미니게임 맵 > 불 끔 > 방. **곡이 바뀔 때만** 호출(매 프레임 부르면 처음부터 재시작). `BgmVolume=0` 이면 끔 |
 | HUD 게이지 | `@Component` | `MyDesk/UI/SlimeHUD.mlua` + `ui/SlimeHUD.ui` | 읽기 전용. Sliced 채움의 **폭**을 바꿔 표현 |
-| 방·트레이·드래그·상점 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 5개(밥/샤워/잠/게임/상점). 슬롯은 빈 껍데기(트레이 12칸·상점 18칸) — CSV가 채움. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px), **상점은 탭=구매**. ⚠️ 방을 추가하면 `TrayOf`에도 넣어야 함 — 빠지면 조용히 밥 트레이가 와서 슬롯이 전부 (0,0)에 겹침 |
+| 방·트레이·드래그·상점 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 6개(밥/샤워/잠/꾸미기/게임/상점). 슬롯은 빈 껍데기(트레이 12칸·상점 18칸) — CSV가 채움. **상점은 물건이 칸보다 많으면 첫 칸을 `Clone`해 늘림**(2026-12-03, 전에는 넘친 왕관 2개가 조용히 빠졌음). 밥/샤워 트레이는 아직 12칸 고정. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px), **상점은 탭=구매**. ⚠️ 방을 추가하면 `TrayOf`에도 넣어야 함 — 빠지면 조용히 밥 트레이가 와서 슬롯이 전부 (0,0)에 겹침 |
 | 재고·구매 | `@Logic` (SlimeGameLogic 내) | `MyDesk/Game/SlimeGameLogic.mlua` | `@Sync string StockJson`(JSON 한 줄). `SyncTable`이 없어서 이렇게. 소모품/도구는 CSV `mode`에서 파생 |
 | 저장·오프라인 정산 | `@Logic` | `MyDesk/Game/SlimeSave.mlua` | `_DataStorageService`. 입장 시 로드 / 2분 자동저장 / 퇴장 시 블로킹. **첫 방문은 errorCode 0 + 값 nil 로도 옴** — 둘 다 막아야 저장이 영구히 꺼지지 않음 |
 | 미니게임 | `@Component` (UI) | `MyDesk/UI/SlimeMiniGame.mlua` | 목숨 3개·시간 무제한·코인. 낙하물은 UI 스프라이트 풀 10개, **끄지 않고 투명도로** 숨김 |
@@ -39,6 +40,15 @@
 | **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그
+
+### 2026-12-03 M3 Phase 2 — 상점 칸 · 착용 반응 · 장식 크기 (⏳ 사용자 테스트 대기)
+
+- **상점에 왕관 2개가 안 나오던 버그**: 칸 18 < 물건 20. 매 실행 경고가 떴는데 Phase 1 검증에서 놓쳤음 → 칸이 모자라면 `Clone`으로 늘림.
+- **입을 때 전용 반응**: 전에는 찌르기와 똑같은 소리·점프였음 → 반짝 효과음 + ×1.18 뽀잉. 벗기는 탭 소리만. 소리는 서버가 결과를 보고 냄(클라 중복 제거).
+- **장식이 몸을 따라 찌그러지던 것**: 자식이라 체중(가로 ×1.35)·잠(눌림)을 그대로 받음 → 그 비율만 되돌려 곱함. 스크린샷 4조합으로 확인.
+- **밤에 장식만 밝던 것**: 밤 감광을 장식에도. 더러움·배고픔 색은 장식엔 안 줌.
+- 시험은 매번 원래 값을 저장해 두고 되돌린 뒤 `stop`(끌 때 저장되므로 순서가 중요).
+- 세션 중 사용자가 "처음부터 다시"로 새로 시작함(나이 0.1시간, 이름 **푸딩이**).
 
 ### 2026-12-02 M3 Phase 2 — 이름 짓기 (🟡 사용자 입력 테스트 대기)
 
