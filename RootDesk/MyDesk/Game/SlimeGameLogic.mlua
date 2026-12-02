@@ -582,11 +582,6 @@ method void PaintOneBackground(string path, string roomKey, boolean dim)
         return
     end
 
-    local p = self.roomPalette[roomKey]
-    if p == nil then
-        p = self.roomPalette["food"]
-    end
-
     -- 밤은 적/녹보다 청을 덜 깎습니다. 그냥 어두운 게 아니라 달빛처럼 보이게.
     local dr = 1
     local dg = 1
@@ -597,6 +592,33 @@ method void PaintOneBackground(string path, string roomKey, boolean dim)
         db = 0.42
     end
 
+    -- 방마다 그림이 있으면 그림으로. (미니게임 맵은 떨어지는 음식이 잘 보이게 그라데이션 유지)
+    -- ⚠️ BackgroundComponent 의 SpriteRUID/Type 은 **실행 중에 못 바꿉니다**("no such field").
+    -- 그래서 맵에 둔 배경 그림 엔티티(RoomBackdrop)의 SpriteRUID 를 바꿉니다. 그라데이션은 그 뒤에 그대로.
+    local ruid = self:RoomBgRuid(roomKey)
+    local backdrop = nil
+    if bgEntity.Parent ~= nil then
+        backdrop = bgEntity.Parent:GetChildByName("RoomBackdrop", false)
+    end
+    if backdrop ~= nil and backdrop.SpriteRendererComponent ~= nil then
+        if ruid ~= "" then
+            backdrop.SpriteRendererComponent.SpriteRUID = ruid
+            -- 밤 감광은 몸·장식과 같은 방식(색 곱하기)
+            backdrop.SpriteRendererComponent.Color = Color(dr, dg, db, 1)
+            backdrop.Enable = true
+        else
+            backdrop.Enable = false
+        end
+    end
+
+    local p = self.roomPalette[roomKey]
+    if p == nil and roomKey == "minigame" then
+        p = self.roomPalette["game"]
+    end
+    if p == nil then
+        p = self.roomPalette["food"]
+    end
+
     bg:ChangeBackgroundByGradient(
         Color(p[1][1] * dr, p[1][2] * dg, p[1][3] * db, 1),
         Color(p[2][1] * dr, p[2][2] * dg, p[2][3] * db, 1),
@@ -605,12 +627,26 @@ method void PaintOneBackground(string path, string roomKey, boolean dim)
         0.62, 0.34)
 end
 
+method string RoomBgRuid(string roomKey)
+    -- 탭 이름 -> 배경 그림. 모르는 방(미니게임 등)은 "" = 그라데이션.
+    local map = {
+        food = _SlimeConfig.RoomBgFood,
+        bath = _SlimeConfig.RoomBgBath,
+        sleep = _SlimeConfig.RoomBgSleep,
+        deco = _SlimeConfig.RoomBgDeco,
+        game = _SlimeConfig.RoomBgGame,
+        shop = _SlimeConfig.RoomBgShop,
+    }
+    return map[roomKey] or ""
+end
+
 method void PaintBackground()
     -- 집과 미니게임 맵 **둘 다** 칠합니다. 하나만 칠하면 전용 맵으로 넘어갔을 때
     -- 템플릿 기본 배경이 그대로 보입니다 (경로를 하나로 박아두면 생기는 문제).
     self:PaintOneBackground(_SlimeConfig.BackgroundPath, self.CurrentRoom, self.LightsOff)
     -- 미니게임 맵은 항상 게임방 색이고, 밤이어도 어둡게 하지 않습니다 (플레이에 방해).
-    self:PaintOneBackground(_SlimeConfig.MiniGameBackgroundPath, "game", false)
+    -- "minigame" 은 그림이 없는 키라 게임방 색 그라데이션이 됩니다 (떨어지는 음식이 잘 보이게).
+    self:PaintOneBackground(_SlimeConfig.MiniGameBackgroundPath, "minigame", false)
 end
 
 method void React(string kind)

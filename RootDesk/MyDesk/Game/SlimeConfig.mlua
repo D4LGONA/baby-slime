@@ -187,6 +187,20 @@ script SlimeConfig extends Logic
 
 	property number DecoJumpOffsetY = 0.05
 
+	-- 방 배경 그림 (탭마다). 비우면 예전 그라데이션. 원본은 Art/Rooms/
+	-- ⚠️ 가구가 그려진 그림입니다. 가구 배치(로드맵 M5)를 하면 빈 방 그림으로 바꿔야 합니다
+	property string RoomBgFood = "c5163268d4784aceb5f27d6d2035c2b9"
+
+	property string RoomBgBath = "aceeb671967e40529ac9167d64dc5e96"
+
+	property string RoomBgSleep = "6e32a9a15a6740b793e2e75888b6d9d6"
+
+	property string RoomBgDeco = "13dbc77b073245ebb0ad4ebe470875c2"
+
+	property string RoomBgGame = "52237743778944249d1821e65a01ae3f"
+
+	property string RoomBgShop = "d851c430c73b4e57872bf9bd8fead449"
+
 	-- 배경음악. 타이틀 / 방 / 잘 때 / 미니게임
 	property string BgmTitle = "fbc4290f54894595a3e507c2cdad4117"
 

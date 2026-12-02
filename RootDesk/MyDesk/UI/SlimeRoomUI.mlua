@@ -72,8 +72,14 @@ property boolean dragMoved = false
 property string currentRoom = "food"
 -- 플레이어가 탭을 한 번이라도 눌렀는가. 누른 뒤에는 방 선택에 간섭하지 않습니다.
 property boolean userPickedRoom = false
--- 꾸미기 목록을 이미 만들었는가. 한 번만 만들고 이후엔 칠하기만 합니다 (핸들러 중복 방지).
-property boolean decoBuilt = false
+-- 상점 안의 작은 탭: [음식] [장식] [가구]. 트레이 바로 위에 있습니다.
+property Entity shopCats = "19ddc7fd-5be6-430a-9e2e-06817a25c567"
+property ButtonComponent btnCatFood = "96ef0498-8e8f-4e0e-a6ab-be73a4df3010"
+property ButtonComponent btnCatDeco = "b7f48459-03ad-490d-82cb-0f0c9a6a7ecb"
+property ButtonComponent btnCatFurniture = "95707c9d-b24b-4a3f-9ced-d3e0bdbc6e08"
+property string shopCat = "food"
+-- [가구] 를 골랐을 때 빈 트레이 위에 뜨는 "곧 열려요" (가구 배치는 로드맵 M5)
+property Entity shopSoonText = "dc91174d-4f13-4f46-aadd-5944dce39d6d"
 property boolean isMobile = false
 -- 들고 있는 동안 숨겨둔 원래 슬롯 아이콘
 property any dragIcon = nil
@@ -162,6 +168,26 @@ method void OnBeginPlay()
 
     local foodCount = self:BuildTray(self.trayFood, "food")
     local bathCount = self:BuildTray(self.trayBath, "bath")
+
+    -- 상점·옷장 칸: 필요한 만큼 늘린 뒤 **한 번만** 연결하고, 목록은 그때그때 채웁니다.
+    local need = #_SlimeGameLogic:GetShopItems()
+    local decoCount = #_SlimeGameLogic:GetDecoItems()
+    if decoCount > need then
+        need = decoCount
+    end
+    self:EnsureSlots(self.trayShop, need, "")
+    self:EnsureSlots(self.trayDeco, decoCount, "Empty")
+    self:WireIndexSlots("shop", self.trayShop, "")
+    self:WireIndexSlots("deco", self.trayDeco, "Empty")
+    local cats = { { self.btnCatFood, "food" }, { self.btnCatDeco, "deco" }, { self.btnCatFurniture, "furniture" } }
+    for _, c in ipairs(cats) do
+        local btn = c[1]
+        local cat = c[2]
+        if isvalid(btn) then
+            local h = btn.Entity:ConnectEvent(ButtonClickEvent, function() self:SetShopCat(cat) end)
+            table.insert(self.dragHandlers, { ent = btn.Entity, ev = ButtonClickEvent, h = h })
+        end
+    end
     local shopCount = self:BuildShopTray()
     self:BuildDecoTray()
 
@@ -181,142 +207,188 @@ method void OnBeginPlay()
 end
 
 @ExecSpace("ClientOnly")
-method integer BuildDecoTray()
-    -- 꾸미기 탭 = 옷장 + 옷 상점. 장식을 **전부** 늘어놓고,
-    -- 가진 건 탭=입기/벗기, 안 가진 건 흐리게 + 가격, 탭=구매 (PaintDecoBadges / OnReleaseSlot).
-    -- 목록은 **한 번만** 만듭니다. 전에는 탭을 열 때마다 다시 만들면서 터치 핸들러를
-    -- 또 연결해서, 두 번 연 뒤 한 번 누르면 입었다 벗었다가 같이 일어났습니다.
-    if not isvalid(self.trayDeco) or _SlimeGameLogic == nil then
-        return 0
+method void EnsureSlots(Entity tray, integer need, string skipName)
+    -- 칸이 모자라면 첫 칸을 복제해 채웁니다. skipName 은 칸이 아닌 자식(안내 글자)입니다.
+    -- 전에는 .ui 에 만든 칸 수에서 잘려서 왕관 두 개가 **상점에 아예 안 나왔습니다**.
+    if not isvalid(tray) then
+        return
     end
-    if self.decoBuilt then
-        self:PaintDecoBadges()
-        return self.trayCount["deco"] or 0
+    local slots = self:SlotsOf(tray, skipName)
+    if #slots == 0 then
+        return
     end
-    self.decoBuilt = true
-
-    local owned = _SlimeGameLogic:GetDecoItems()
-
-    local slots = self.trayDeco.Children:ToTable()
-    local count = #owned
-    -- 마지막 자식은 "비었습니다" 안내 글자라 슬롯이 아닙니다.
-    local slotMax = #slots - 1
-    if count > slotMax then
-        count = slotMax
-    end
-    self.trayCount["deco"] = count
-    self.trayScroll["deco"] = 0
-    self.roomItemIds["deco"] = {}
-
-    for i, slot in ipairs(slots) do
-        if slot.Name ~= "Empty" then
-            local item = owned[i]
-            if item == nil then
-                slot.Enable = false
-            else
-                slot.Enable = true
-                self.roomItemIds["deco"][i] = item.id
-                self.itemRuid[item.id] = item.ruid
-                self.itemMode[item.id] = item.mode
-                self.itemName[item.id] = item.name
-                self.itemPrice[item.id] = item.price
-
-                local icon = slot:GetChildByName("Icon", false)
-                if icon ~= nil then
-                    icon.SpriteGUIRendererComponent.ImageRUID = DataRef(item.ruid)
-                end
-                local label = slot:GetChildByName("Label", false)
-                if label ~= nil then
-                    label.TextGUIRendererComponent.Text = item.name
-                end
-                self:WireSlot(slot, item.id)
-            end
+    local added = 0
+    while #slots < need do
+        local clone = slots[1]:Clone("Slot" .. (#slots + 1))
+        if clone == nil then
+            break
         end
+        -- Clone 은 원본과 같은 부모 아래 생깁니다. 아니면 칸이 엉뚱한 데 생긴 것이니 멈춥니다.
+        if clone.Parent ~= tray then
+            log_warning("[VRF] EnsureSlots clone landed outside the tray -> stop")
+            clone:Destroy()
+            break
+        end
+        added = added + 1
+        slots = self:SlotsOf(tray, skipName)
     end
-
-    -- 이제 안 가진 장식도 다 보이므로 "상점에서 사세요" 안내는 표가 빌 때만.
-    if isvalid(self.decoEmptyText) then
-        self.decoEmptyText.Enable = (count == 0)
+    if added > 0 then
+        log("[VRF] EnsureSlots " .. tray.Name .. " cloned " .. added .. " -> " .. #slots)
     end
-    log("[VRF] BuildDecoTray decos=" .. count)
-
-    self:LayoutTray("deco")
-    -- 목록을 다시 만들었으면 "착용" 표시도 바로 다시 칠해야 합니다.
-    -- RefreshStock 은 재고/코인/착용이 **바뀔 때만** 도는데, 탭을 열기만 한
-    -- 경우에는 아무것도 안 바뀌어서 뱃지가 비어 보입니다.
-    self:PaintDecoBadges()
-    return count
 end
 
 @ExecSpace("ClientOnly")
-method integer BuildShopTray()
-    -- 상점은 CSV **전체**를 늘어놓습니다. 라벨에 "이름 가격"을 같이 적어
-    -- 130px 슬롯 안에서 가격까지 읽히게 합니다.
-    if not isvalid(self.trayShop) or _SlimeGameLogic == nil then
-        return 0
-    end
-
-    -- 음식만 팝니다. 도구(비누·물·빗)는 처음부터 주고, 장식은 꾸미기 탭에서 팝니다.
-    local items = _SlimeGameLogic:GetShopItems()
-    local slots = self.trayShop.Children:ToTable()
-    -- 칸이 모자라면 첫 칸을 복제해 채웁니다. 전에는 .ui 에 만든 18칸에서 잘려서
-    -- 장식이 늘자 맨 뒤의 왕관 두 개가 **상점에 아예 안 나왔습니다**.
-    -- CSV 에 줄을 더하면 상점도 알아서 늘어납니다.
-    local added = 0
-    if #slots > 0 then
-        while #slots < #items do
-            local clone = slots[1]:Clone("Slot" .. (#slots + 1))
-            if clone == nil then
-                break
-            end
-            -- Clone 은 원본과 같은 부모 아래 생깁니다. 아니면 칸이 엉뚱한 데 생긴 것이니 멈춥니다.
-            if clone.Parent ~= self.trayShop then
-                log_warning("[VRF] BuildShopTray clone landed outside the tray -> stop")
-                clone:Destroy()
-                break
-            end
-            added = added + 1
-            slots = self.trayShop.Children:ToTable()
+method table SlotsOf(Entity tray, string skipName)
+    -- 트레이의 칸 목록 (안내 글자 같은 칸 아닌 자식은 뺌). 순서 = 화면 순서.
+    local result = {}
+    for _, child in ipairs(tray.Children:ToTable()) do
+        if child.Name ~= skipName then
+            table.insert(result, child)
         end
     end
+    return result
+end
+
+@ExecSpace("ClientOnly")
+method void WireIndexSlots(string room, Entity tray, string skipName)
+    -- 상점·꾸미기 칸은 **몇 번째 칸인지로 한 번만** 연결합니다. 목록(음식/장식, 가진 장식)이
+    -- 바뀌어도 다시 연결하지 않습니다 -- 전에는 목록을 다시 만들 때마다 핸들러가 또 붙어서
+    -- 한 번 눌러도 입었다 벗었다가 같이 일어났습니다. 눌린 칸의 id 는 누르는 순간에 찾습니다.
+    for i, slot in ipairs(self:SlotsOf(tray, skipName)) do
+        local index = i
+        local s = slot
+        local h1 = s:ConnectEvent(UITouchDownEvent, function(event)
+            local ids = self.roomItemIds[room]
+            local itemId = ids and ids[index]
+            if itemId ~= nil then
+                self:OnPressSlot(itemId, s, event)
+            end
+        end)
+        local h2 = s:ConnectEvent(UITouchDragEvent, function(event) self:OnDragMove(event) end)
+        local h3 = s:ConnectEvent(UITouchUpEvent, function() self:OnReleaseSlot() end)
+        local h4 = s:ConnectEvent(UITouchEndDragEvent, function() self:OnReleaseSlot() end)
+        table.insert(self.dragHandlers, { ent = s, ev = UITouchDownEvent, h = h1 })
+        table.insert(self.dragHandlers, { ent = s, ev = UITouchDragEvent, h = h2 })
+        table.insert(self.dragHandlers, { ent = s, ev = UITouchUpEvent, h = h3 })
+        table.insert(self.dragHandlers, { ent = s, ev = UITouchEndDragEvent, h = h4 })
+    end
+end
+
+@ExecSpace("ClientOnly")
+method integer FillTray(string room, Entity tray, string skipName, table items)
+    -- 칸에 아이템을 채웁니다 (아이콘·이름·id). 남는 칸은 끕니다. 연결은 건드리지 않습니다.
+    local slots = self:SlotsOf(tray, skipName)
     local count = #items
     if count > #slots then
         count = #slots
     end
-    if added > 0 then
-        log("[VRF] BuildShopTray cloned " .. added .. " slot(s) -> " .. #slots)
-    end
-    self.trayCount["shop"] = count
-    self.trayScroll["shop"] = 0
-    self.roomItemIds["shop"] = {}
-
+    self.trayCount[room] = count
+    self.trayScroll[room] = 0
+    self.roomItemIds[room] = {}
     for i, slot in ipairs(slots) do
         local item = items[i]
         if item == nil then
             slot.Enable = false
         else
             slot.Enable = true
-            self.roomItemIds["shop"][i] = item.id
+            self.roomItemIds[room][i] = item.id
             self.itemRuid[item.id] = item.ruid
             self.itemMode[item.id] = item.mode
             self.itemName[item.id] = item.name
             self.itemPrice[item.id] = item.price
-
             local icon = slot:GetChildByName("Icon", false)
             if icon ~= nil then
                 icon.SpriteGUIRendererComponent.ImageRUID = DataRef(item.ruid)
             end
-            self:WireSlot(slot, item.id)
+            local label = slot:GetChildByName("Label", false)
+            if label ~= nil then
+                label.TextGUIRendererComponent.Text = item.name
+            end
         end
     end
-
-    self:LayoutTray("shop")
-
+    self:LayoutTray(room)
     if #items > #slots then
-        log_warning("[VRF] BuildShopTray: CSV has " .. #items
-            .. " items but only " .. #slots .. " shop slots exist.")
+        log_warning("[VRF] FillTray " .. room .. ": " .. #items .. " items but only " .. #slots .. " slots")
     end
     return count
+end
+
+@ExecSpace("ClientOnly")
+method integer BuildDecoTray()
+    -- 꾸미기 탭 = **옷장**. 가진 장식만 늘어놓고 탭=입기/벗기. 사는 건 상점의 [장식].
+    -- 장식을 사면(재고가 바뀌면) RefreshStock 이 다시 부릅니다.
+    if not isvalid(self.trayDeco) or _SlimeGameLogic == nil then
+        return 0
+    end
+    local owned = {}
+    for _, it in ipairs(_SlimeGameLogic:GetDecoItems()) do
+        if _SlimeGameLogic:GetStock(it.id) > 0 then
+            table.insert(owned, it)
+        end
+    end
+    local count = self:FillTray("deco", self.trayDeco, "Empty", owned)
+    -- 하나도 없으면 빈 트레이만 보여주지 않고 어디서 사는지 알려줍니다.
+    if isvalid(self.decoEmptyText) then
+        self.decoEmptyText.Enable = (count == 0)
+    end
+    self:PaintDecoBadges()
+    return count
+end
+
+@ExecSpace("ClientOnly")
+method integer BuildShopTray()
+    -- 상점 = 지금 고른 작은 탭([음식]/[장식]/[가구])의 목록. 라벨에 "이름 가격".
+    -- 도구(비누·물·빗)는 처음부터 주므로 팔지 않습니다.
+    if not isvalid(self.trayShop) or _SlimeGameLogic == nil then
+        return 0
+    end
+    local items = {}
+    if self.shopCat == "food" then
+        items = _SlimeGameLogic:GetShopItems()
+    elseif self.shopCat == "deco" then
+        items = _SlimeGameLogic:GetDecoItems()
+    end
+    -- [가구]는 아직 없습니다 (로드맵 M5). 빈 목록 + 안내.
+    if isvalid(self.shopSoonText) then
+        self.shopSoonText.Enable = (self.shopCat == "furniture")
+    end
+    local count = self:FillTray("shop", self.trayShop, "", items)
+    self:PaintBadges(self.trayShop, "shop", true)
+    self:PaintShopCats()
+    log("[VRF] BuildShopTray cat=" .. self.shopCat .. " items=" .. count)
+    return count
+end
+
+@ExecSpace("ClientOnly")
+method void SetShopCat(string cat)
+    -- 상점 안의 작은 탭 전환.
+    if cat == self.shopCat then
+        return
+    end
+    self.shopCat = cat
+    if _SlimeConfig.UiVolume > 0 then
+        _SoundService:PlaySound(_SlimeConfig.TabSoundRuid, _SlimeConfig.UiVolume)
+    end
+    self:BuildShopTray()
+end
+
+@ExecSpace("ClientOnly")
+method void PaintShopCats()
+    -- 고른 작은 탭만 진하게.
+    local pairsList = { { self.btnCatFood, "food" }, { self.btnCatDeco, "deco" }, { self.btnCatFurniture, "furniture" } }
+    for _, p in ipairs(pairsList) do
+        local btn = p[1]
+        if isvalid(btn) then
+            local r = btn.Entity.SpriteGUIRendererComponent
+            if r ~= nil then
+                if p[2] == self.shopCat then
+                    r.Color = Color(0.98, 0.84, 0.42, 1)
+                else
+                    r.Color = Color(0.98, 0.93, 0.78, 0.75)
+                end
+            end
+        end
+    end
 end
 
 @ExecSpace("ClientOnly")
@@ -331,7 +403,8 @@ method void RefreshStock()
     self:PaintBadges(self.trayFood, "food", false)
     self:PaintBadges(self.trayBath, "bath", false)
     self:PaintBadges(self.trayShop, "shop", true)
-    self:PaintDecoBadges()
+    -- 옷장은 "가진 것" 목록이라 장식을 사면 칸이 늘어야 합니다 (칠하기 포함).
+    self:BuildDecoTray()
 
     if isvalid(self.coinText) then
         self.coinText.Text = "코인  " .. _SlimeGameLogic.Coins
@@ -445,11 +518,17 @@ method void PaintBadges(Entity tray, string room, boolean isShop)
         if itemId ~= nil then
             local have = _SlimeGameLogic:GetStock(itemId)
             local isTool = (self.itemMode[itemId] == "scrub")
+            -- 장식은 한 번만 사는 물건이라 "x1" 대신 "보유" 로 보여줍니다.
+            local isDeco = (self.itemMode[itemId] == "wear")
 
             local badge = slot:GetChildByName("Badge", false)
             if badge ~= nil then
                 local text = ""
-                if isTool then
+                if isDeco then
+                    if have > 0 then
+                        text = "보유"
+                    end
+                elseif isTool then
                     if have <= 0 then
                         text = "잠김"
                     end
@@ -473,13 +552,14 @@ method void PaintBadges(Entity tray, string room, boolean isShop)
             if label ~= nil and isShop then
                 local nm = self.itemName[itemId] or ""
                 local pr = self.itemPrice[itemId] or 0
-                if isTool and have > 0 then
+                local ownedOnce = (isTool or isDeco) and have > 0
+                if ownedOnce then
                     label.TextGUIRendererComponent.Text = nm .. " 보유"
                 else
                     label.TextGUIRendererComponent.Text = nm .. " " .. pr
                 end
                 -- 살 수 없으면 빨갛게
-                if pr > _SlimeGameLogic.Coins and not (isTool and have > 0) then
+                if pr > _SlimeGameLogic.Coins and not ownedOnce then
                     label.TextGUIRendererComponent.FontColor = Color(1, 0.45, 0.45, 1)
                 else
                     label.TextGUIRendererComponent.FontColor = Color(1, 1, 1, 1)
@@ -660,6 +740,12 @@ method void SelectRoom(string room)
     end
     if isvalid(self.trayShop) then
         self.trayShop.Enable = (room == "shop")
+    end
+    if isvalid(self.shopCats) then
+        self.shopCats.Enable = (room == "shop")
+    end
+    if isvalid(self.shopSoonText) then
+        self.shopSoonText.Enable = (room == "shop" and self.shopCat == "furniture")
     end
     if isvalid(self.trayDeco) then
         self.trayDeco.Enable = (room == "deco")
