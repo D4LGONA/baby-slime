@@ -39,6 +39,10 @@ property Entity metersPanel = "3ba939d8-df83-4837-bc83-676dcd4a2333"
 property Entity titleBox = "bfa4cca5-a8e3-4803-aef5-d67c85951fa0"
 property boolean lastInGame = false
 
+-- 상단 이름표 글자 (TitleBox 와 같은 엔티티). 이름이 바뀔 때만 다시 씁니다.
+property TextGUIRendererComponent titleBoxText = "bfa4cca5-a8e3-4803-aef5-d67c85951fa0"
+property string shownName = ""
+
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
     -- Gauges are pulled every frame in OnUpdate; nothing to wire here.
@@ -160,6 +164,13 @@ method void OnUpdate(number delta)
         if isvalid(self.titleBox) then
             self.titleBox.Enable = not self.lastInGame
         end
+    end
+
+    local displayName = _SlimeGameLogic:GetDisplayName()
+    if displayName ~= self.shownName and isvalid(self.titleBoxText) then
+        self.shownName = displayName
+        self.titleBoxText.Text = displayName
+        log("[VRF] titleBox name=[" .. displayName .. "]")
     end
 
     self:TickGrowth()

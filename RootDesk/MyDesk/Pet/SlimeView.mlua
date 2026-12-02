@@ -44,10 +44,23 @@ end
 @ExecSpace("ClientOnly")
 method void OnTouchSlime(TouchEvent event)
     -- 찌르기. 반응 자체는 서버가 소유해서 바운스/소리/기분이 한 군데 모입니다.
+    -- 월드 터치는 위에 덮인 UI 와 상관없이 들어옵니다. 타이틀(오프닝·이름 짓기 포함)이
+    -- 떠 있는 동안 화면 가운데를 누르면 뒤의 슬라임이 찔리므로, 그동안은 무시합니다.
+    if self:IsTitleOpen() then
+        log("[VRF] slimeTouched IGNORED (title open)")
+        return
+    end
     log("[VRF] slimeTouched")
     if _SlimeGameLogic ~= nil then
         _SlimeGameLogic:RequestPet()
     end
+end
+
+@ExecSpace("ClientOnly")
+method boolean IsTitleOpen()
+    -- 타이틀 루트는 "시작"으로 걷어낼 때(페이드가 끝난 뒤) 꺼집니다. 켜져 있으면 아직 타이틀 중.
+    local title = _EntityService:GetEntityByPath(_SlimeConfig.TitleRootPath)
+    return title ~= nil and isvalid(title) and title.Enable
 end
 
 method number WeightWidthFactor(number weight)

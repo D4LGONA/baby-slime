@@ -7,7 +7,7 @@
 
 | 시스템 | 구현 형태 | 위치 | 메모 / 함정 |
 |---|---|---|---|
-| 맵 (집) | RectTile(`1`), 타일 레이어는 `visible=false`로 숨김 | `map/slimeroom.map` | 검증된 RectTile 템플릿에서 생성. 기존 `map01`(MapleTile)은 미사용 — Phase 5에서 삭제/유지 확인 |
+| 맵 (집) | RectTile(`1`), 타일 레이어는 `visible=false`로 숨김 | `map/slimeroom.map` | 검증된 RectTile 템플릿에서 생성. **시작 맵** — `DefaultUserEnterLeaveLogic.StartPoint = /maps/slimeroom` (Maker가 `Global/defaultuserenterleavelogic.logic`에 저장). 옛 `map01`은 2026-12-02 삭제 |
 | 맵 (미니게임) | RectTile(`1`), 같은 템플릿 | `map/minigame.map` | 전용 맵. `TeleportToMapPosition`으로 왕복. 배경을 **두 맵 다** 칠해야 함(`PaintOneBackground`) |
 | 펫 상태 (서버 권위) | `@Logic` | `MyDesk/Game/SlimeGameLogic.mlua` | 미터 4종·체중·나이·거품·불·방. 전부 `@Sync` |
 | 튜닝 값 | `@Logic` | `MyDesk/Game/SlimeConfig.mlua` | **모든 숫자가 여기 한 곳**. `TimeScale = 1`(실시간, 출시값). 테스트할 때만 올리고 **되돌릴 것** — 오프라인 정산에도 곱해져서 100 으로 두고 하룻밤 끄면 100일치가 정산됨 |
@@ -15,6 +15,8 @@
 | 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 나이=전체배율 × 체중=가로배율 |
 | 펫 모델 | `.model` + 자식 `Foam` · `Deco` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품·장식 둘 다 자식이라 부모 Scale 추종. ⚠️ 자식을 추가하면 **두 맵 모두 재배치**해야 함 |
 | 꾸미기 (장식) | CSV `room=deco, mode=wear` + `@Sync WornDeco` | `MyDesk/Data/ItemTable.csv` · `SlimeGameLogic` | 슬롯 1개(하나만 착용). 상점에서 사고 꾸미기 탭에서 **탭=착용/해제**. 렌더는 `SlimeView.ApplyDeco` |
+| 타이틀·오프닝 그림 | 사용자 업로드 sprite 5장 | `ui/SlimeHUD.ui` `TitleRoot/Bg`·`TitleRoot/Logo` · `TitleIntro/Scene/{Img,Band,Line}` · RUID는 `SlimeConfig.IntroImage1~3` | 원본 PNG는 **`Art/Title/`** (RootDesk 밖 백업). 기존 글자 제목 `TitleRoot/Title`과 부제 `Sub`는 숨김. ⚠️ **`TitleRoot/Logo` 크기·위치(약 1306×445, y≈212)는 사용자가 Maker에서 직접 맞춘 값** — 빌더로 다시 만들거나 덮어쓰지 말 것. 오프닝은 `TitleIntro`(검은 바탕) 위 `Scene`의 CanvasGroup만 장마다 페이드 |
+| 슬라임 이름 | `@Sync SlimeName` + `RequestSetName` (서버가 `CleanName`으로 재정리) | `SlimeGameLogic` · `SlimeTitle`(창 `TitleName`) · `SlimeHUD`(상단 `TitleBox`) · 저장 `name` | 빈 이름 = 기본 이름(`SlimeConfig.DefaultSlimeName`). 오프닝 뒤 / 이름 없는 저장은 시작 버튼 뒤에 창. 최대 `NameMaxChars`=8 (UTF-8 글자 단위). ⚠️ 엔진에 금칙어 필터 없음 — 남에게 보이게 하면 재검토 |
 | HUD 게이지 | `@Component` | `MyDesk/UI/SlimeHUD.mlua` + `ui/SlimeHUD.ui` | 읽기 전용. Sliced 채움의 **폭**을 바꿔 표현 |
 | 방·트레이·드래그·상점 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 5개(밥/샤워/잠/게임/상점). 슬롯은 빈 껍데기(트레이 12칸·상점 18칸) — CSV가 채움. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px), **상점은 탭=구매**. ⚠️ 방을 추가하면 `TrayOf`에도 넣어야 함 — 빠지면 조용히 밥 트레이가 와서 슬롯이 전부 (0,0)에 겹침 |
 | 재고·구매 | `@Logic` (SlimeGameLogic 내) | `MyDesk/Game/SlimeGameLogic.mlua` | `@Sync string StockJson`(JSON 한 줄). `SyncTable`이 없어서 이렇게. 소모품/도구는 CSV `mode`에서 파생 |
@@ -32,9 +34,21 @@
 | 시뮬레이터는 **OS 커서를 못 움직임** | `_InputService:GetCursorPosition()` 경로는 AI가 검증 불가. 검사할 땐 모바일 경로(`isMobile=true`)로 바꿔 터치 이벤트로 측정 | 2 | 12-01 → 12-01 |
 | `maker_mouse_input` 이 **세션 도중 입력을 아예 안 보내게 될 수 있음** | 새 UI 가 안 눌린다고 단정하기 전에, **이미 되던 버튼**을 같은 방식으로 눌러보고 그것도 안 되면 도구 문제. `stop`→`play` 로도 안 돌아오면 그 세션에서는 클릭 검증 포기 | 1 | 12-01 |
 | UI 그룹을 **새로 만들면 입력이 안 잡힐 수 있음** | 원인 미해명. 새 전체화면 UI 는 **입력이 확인된 기존 `.ui` 그룹 안에** 만드는 쪽이 안전 (타이틀을 `SlimeTitle.ui` → `SlimeHUD.ui` 로 옮김) | 1 | 12-01 |
+| **플레이는 Maker에 "열려 있는 맵"에서 시작** — `map01`이 열려 있으면 슬라임 없는 빈 맵에서 시작해 "슬라임이 안 보임" | 작업 시작 시 `maker_get_current_map` 확인 → `slimeroom`이 아니면 `set_map slimeroom` (`stop` 완료 후 edit 모드에서만 됨). ⚠️ 같은 원인으로 **실제 월드 시작 맵도 기본값 `/maps/map01`** 이었음 → `StartPoint`를 `slimeroom`으로 바꾸고(사용자 Maker 작업) `map01` 삭제. 맵을 새로 만들거나 이름을 바꾸면 `StartPoint`도 같이 확인 | 1 | 12-02 |
+| **월드 터치(`TouchEvent`)는 위에 덮인 UI를 무시하고 들어옴** — 타이틀/오프닝 중 화면 가운데를 누르면 뒤의 슬라임이 찔림 | `SlimeView.IsTitleOpen()`(`SlimeConfig.TitleRootPath`가 켜져 있으면 무시). 새 전체화면 UI를 만들면 같은 문제가 생기므로 여기에 조건을 추가할 것 | 1 | 12-03 |
 | **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그
+
+### 2026-12-02 M3 Phase 2 — 이름 짓기 (🟡 사용자 입력 테스트 대기)
+
+- 오프닝 3장 → **이름 짓기 창** → 게임. 이미 오프닝을 본 저장은 이름이 없으면 시작 버튼 뒤에 한 번 묻습니다.
+- 이름은 서버 소유. 클라도 같은 `CleanName`으로 "비었나"만 미리 보고, 최종 정리는 서버가 다시 합니다(클라를 우회한 입력도 막힘).
+- `<>` 제거: `TextGUIRenderer`가 리치텍스트라 `<color>` 같은 태그가 이름표에서 해석됩니다.
+- `string.gsub`는 값을 2개 돌려줍니다. `(gsub(...))`로 감싸도 Maker 빌드 경고(LWA-1111)는 남고, `local s, n = ...`으로 받아야 사라집니다.
+- `TextInputSubmitEvent`의 필드는 `Text`(대문자)입니다. 문서 예시의 `event.text`와 다르므로, 이벤트 대신 입력칸의 `.Text`를 직접 읽습니다.
+- 금칙어 필터 API는 엔진에 없습니다. 지금은 본인에게만 보이니 괜찮고, 랭킹/광장에서는 다시 봐야 합니다(로드맵에 메모).
+- **폰트**: `SlimeHUD.ui`의 글자 149개를 전부 `Bazzi`(배찌체)로 바꿨습니다. 새 글자를 추가할 때도 `Font: "Bazzi"`로 맞추세요(빌더 기본값은 `Default`). 엔진 내장 폰트는 `Default`/`Maple`/`Bazzi`/`Football` 4종입니다.
 
 ### 2026-12-01 M1 Phase 5 — 핸드오프 정리 (M1 ⏳ 사용자 테스트 대기)
 

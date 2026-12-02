@@ -1,4 +1,4 @@
-id,room,name,ruid,mode,drop,price,fullness,hygiene,mood,energy,weight,soap,rinse,#memo
+﻿id,room,name,ruid,mode,drop,price,fullness,hygiene,mood,energy,weight,soap,rinse,#memo
 food_apple,food,사과,263b7db3067545a7acf7bbe5c3b61a4c,drop,good,10,15,0,2,0,1,0,0,한 번 주면 끝 - 가벼운 간식 거의 안 찜
 food_bun,food,호빵,15baa6d07f77442ab47a1526b26b5cd6,drop,good,25,30,0,4,0,3,0,0,한 번 주면 끝 - 균형 잡힌 한 끼
 food_cake,food,케이크,becb96b1defc4053aac42f9432c6c48f,drop,good,40,20,0,12,0,6,0,0,한 번 주면 끝 - 기분 최고 대신 살

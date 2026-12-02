@@ -1162,10 +1162,22 @@
           "displayOrder": 4,
           "pathConstraints": "///",
           "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "babyslime",
+            "sub_entity_id": null,
+            "root_entity_id": "ea691fcf-5b4a-481c-8738-499f53f430da",
+            "replaced_model_id": null
+          },
           "modelId": "babyslime",
           "@components": [
             {
               "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
               "Position": {
                 "x": 0.0,
                 "y": -0.8,
@@ -1178,31 +1190,33 @@
                 "w": 1.0
               },
               "Scale": {
-                "$type": "MOD.Core.MODVector3, MOD.Core",
                 "x": 3.0,
                 "y": 3.0,
                 "z": 1.0
               },
+              "ZRotation": 0.0,
               "Enable": true
             },
             {
               "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "OrderInLayer": 10,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
               "SpriteRUID": "50faf654ee5d479cb2958edce9feaef0",
+              "StartFrameIndex": 0,
               "Color": {
                 "r": 1.0,
                 "g": 1.0,
                 "b": 1.0,
                 "a": 1.0
               },
-              "DrawMode": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "PlayRate": 1.0,
-              "OrderInLayer": 10,
-              "StartFrameIndex": 0,
-              "EndFrameIndex": 2147483647,
-              "Enable": true,
-              "SortingLayer": "MapLayer0"
+              "Enable": true
             },
             {
               "@type": "MOD.Core.KinematicbodyComponent",
@@ -1210,30 +1224,19 @@
                 "x": 0.0,
                 "y": 0.0
               },
-              "RealMoveVelocity": {
-                "x": 0.0,
-                "y": 0.0
-              },
               "Enable": true
             },
             {
               "@type": "MOD.Core.TouchReceiveComponent",
-              "Enable": true,
-              "AutoFitToSize": true
+              "AutoFitToSize": true,
+              "Enable": true
             },
             {
               "@type": "script.SlimeView",
               "Enable": true
             }
           ],
-          "@version": 1,
-          "origin": {
-            "type": "Model",
-            "entry_id": "babyslime",
-            "sub_entity_id": null,
-            "root_entity_id": "ea691fcf-5b4a-481c-8738-499f53f430da",
-            "replaced_model_id": null
-          }
+          "@version": 1
         }
       },
       {
@@ -1247,15 +1250,26 @@
           "enable": true,
           "visible": true,
           "localize": false,
-          "displayOrder": 9,
+          "displayOrder": 0,
           "pathConstraints": "////",
           "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "babyslime",
+            "sub_entity_id": "foam",
+            "root_entity_id": "ea691fcf-5b4a-481c-8738-499f53f430da",
+            "replaced_model_id": null
+          },
           "modelId": "foam",
           "@components": [
             {
               "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
               "Position": {
-                "$type": "MOD.Core.MODVector3, MOD.Core",
                 "x": -0.3,
                 "y": 0.02,
                 "z": 0.0
@@ -1267,41 +1281,36 @@
                 "w": 1.0
               },
               "Scale": {
-                "$type": "MOD.Core.MODVector3, MOD.Core",
                 "x": 1.9,
                 "y": 1.5,
                 "z": 1.0
               },
+              "ZRotation": 0.0,
               "Enable": true
             },
             {
               "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "OrderInLayer": 11,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
               "SpriteRUID": "cd5214688056470eb9608de111f9e9e4",
+              "StartFrameIndex": 0,
               "Color": {
                 "r": 1.0,
                 "g": 1.0,
                 "b": 1.0,
                 "a": 1.0
               },
-              "DrawMode": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "PlayRate": 1.0,
-              "OrderInLayer": 11,
-              "StartFrameIndex": 0,
-              "EndFrameIndex": 2147483647,
-              "Enable": true,
-              "SortingLayer": "MapLayer0"
+              "Enable": true
             }
           ],
-          "@version": 1,
-          "origin": {
-            "type": "Model",
-            "entry_id": "babyslime",
-            "sub_entity_id": "foam",
-            "root_entity_id": "ea691fcf-5b4a-481c-8738-499f53f430da",
-            "replaced_model_id": null
-          }
+          "@version": 1
         }
       },
       {
@@ -1315,15 +1324,26 @@
           "enable": true,
           "visible": true,
           "localize": false,
-          "displayOrder": 10,
+          "displayOrder": 1,
           "pathConstraints": "////",
           "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "babyslime",
+            "sub_entity_id": "deco",
+            "root_entity_id": "ea691fcf-5b4a-481c-8738-499f53f430da",
+            "replaced_model_id": null
+          },
           "modelId": "deco",
           "@components": [
             {
               "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
               "Position": {
-                "$type": "MOD.Core.MODVector3, MOD.Core",
                 "x": -0.08,
                 "y": 0.36,
                 "z": 0.0
@@ -1335,41 +1355,36 @@
                 "w": 1.0
               },
               "Scale": {
-                "$type": "MOD.Core.MODVector3, MOD.Core",
                 "x": 0.55,
                 "y": 0.55,
                 "z": 1.0
               },
+              "ZRotation": 0.0,
               "Enable": true
             },
             {
               "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "OrderInLayer": 12,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
               "SpriteRUID": "bda3fa8698e44515b7828895e3e6c3bf",
+              "StartFrameIndex": 0,
               "Color": {
                 "r": 1.0,
                 "g": 1.0,
                 "b": 1.0,
                 "a": 1.0
               },
-              "DrawMode": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "PlayRate": 1.0,
-              "OrderInLayer": 12,
-              "StartFrameIndex": 0,
-              "EndFrameIndex": 2147483647,
-              "Enable": true,
-              "SortingLayer": "MapLayer0"
+              "Enable": true
             }
           ],
-          "@version": 1,
-          "origin": {
-            "type": "Model",
-            "entry_id": "babyslime",
-            "sub_entity_id": "deco",
-            "root_entity_id": "ea691fcf-5b4a-481c-8738-499f53f430da",
-            "replaced_model_id": null
-          }
+          "@version": 1
         }
       }
     ]
