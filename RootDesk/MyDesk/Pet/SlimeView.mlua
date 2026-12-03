@@ -412,6 +412,12 @@ method void ApplyMiniGameMove(number delta)
         return
     end
 
+    -- 화면 쪽에서 직접 옮기는 모드면 서버는 손대지 않습니다. 서버 위치가 바뀌지
+    -- 않으니 동기화가 클라 위치를 되돌리지도 않습니다.
+    if _SlimeConfig.MiniGameClientMove then
+        return
+    end
+
     local pos = self.Entity.TransformComponent.WorldPosition
     local targetX = 0
     if _SlimeGameLogic.MiniGameActive then

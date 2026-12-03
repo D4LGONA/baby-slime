@@ -251,6 +251,29 @@ method void SendAim(number delta)
 end
 
 @ExecSpace("ClientOnly")
+method void MoveSlimeLocal()
+    -- 슬라임을 이번 프레임에 바로 커서 가로 위치로 옮깁니다 (Y 는 그대로).
+    -- 서버는 이 모드에서 슬라임을 옮기지 않으므로 동기화가 되돌리지 않습니다.
+    -- 받기 판정도 이 화면 위치로 하므로 보이는 그대로 받힙니다.
+    if not isvalid(self.slimeEnt) then
+        return
+    end
+    local x = self.aimX
+    if x < _SlimeConfig.MiniGameSlimeMinX then
+        x = _SlimeConfig.MiniGameSlimeMinX
+    end
+    if x > _SlimeConfig.MiniGameSlimeMaxX then
+        x = _SlimeConfig.MiniGameSlimeMaxX
+    end
+    -- 클라에서는 body:SetWorldPosition 이 아무 일도 안 합니다(측정으로 확인).
+    -- 그래서 클라에서는 위치를 직접 씁니다. 이 경우 물리가 덮어쓰지 않습니다.
+    local pos = self.slimeEnt.TransformComponent.WorldPosition
+    if pos.x ~= x then
+        self.slimeEnt.TransformComponent.WorldPosition = Vector3(x, pos.y, pos.z)
+    end
+end
+
+@ExecSpace("ClientOnly")
 method number SlimeUIY()
     if not isvalid(self.slimeEnt) then
         return -200
@@ -361,7 +384,11 @@ method void OnUpdate(number delta)
     self.survived = self.survived + delta
     self:CacheSlime()
     self:TrackCursor()
-    self:SendAim(delta)
+    if _SlimeConfig.MiniGameClientMove then
+        self:MoveSlimeLocal()
+    else
+        self:SendAim(delta)
+    end
 
     -- 오래 버틸수록 조금씩 빨라집니다.
     local interval = _SlimeConfig.MiniGameSpawnInterval

@@ -159,6 +159,10 @@ script SlimeConfig extends Logic
 
 	property number MiniGameMoveTickSeconds = 0.06
 
+	-- 미니게임 슬라임을 내 화면에서 바로 커서 위치로 옮깁니다 (서버 왕복 없음 = 즉시 따라옴).
+	-- false 면 예전처럼 서버가 MiniGameSlimeSpeed 로 따라 옮깁니다
+	property boolean MiniGameClientMove = true
+
 	property number CoinPerSecond = 1.0
 
 	property integer CoinPerCatch = 2
