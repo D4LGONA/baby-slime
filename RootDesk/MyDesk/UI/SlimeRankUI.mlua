@@ -160,9 +160,9 @@ method void Paint()
             slot.rank.Text = tostring(item.r)
             slot.name.Text = name
             slot.value.Text = item.v .. unit
-            local c = Color(1, 1, 1, 1)
+            local c = _SlimeConfig.HudTextColor
             if item.me then
-                c = Color(1, 0.85, 0.3, 1)
+                c = _SlimeConfig.HudAccentColor
             end
             slot.rank.FontColor = c
             slot.name.FontColor = c

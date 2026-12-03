@@ -19,8 +19,9 @@ property TextGUIRendererComponent valMood = "500ec339-d071-4460-a04d-a5aa7066545
 property TextGUIRendererComponent valEnergy = "ed61d272-04ff-47c0-8865-d3170438b93b"
 
 -- Must match the Bar rect authored in ui/SlimeHUD.ui.
-property number barFullWidth = 320
-property number barHeight = 32
+-- (Fill sits 6px inside the 330x36 track art, so it is narrower/shorter than the Bar.)
+property number barFullWidth = 318
+property number barHeight = 24
 
 property number vrfLogTimer = 0
 
@@ -167,23 +168,24 @@ method void TickGrowth(number delta)
 
     local rate = g.GrowthRate
     local text = ""
-    local color = Color(0.72, 0.92, 0.65, 1)
+    -- 연두색 패널 위라 진한 색만 씁니다 (SlimeConfig.Hud*Color)
+    local color = _SlimeConfig.HudGoodColor
     if self.titleFlashLeft > 0 then
         self.titleFlashLeft = self.titleFlashLeft - delta
         text = "* " .. title .. "이 됐어요! *  " .. cm .. "cm"
-        -- 노랑 <-> 흰색으로 깜빡임
+        -- 황갈색 <-> 갈색으로 깜빡임
         local blink = math.floor(self.titleFlashLeft * 4) % 2
         if blink == 0 then
-            color = Color(1, 0.9, 0.35, 1)
+            color = _SlimeConfig.HudAccentColor
         else
-            color = Color(1, 1, 1, 1)
+            color = _SlimeConfig.HudTextColor
         end
     elseif rate <= 0 then
         text = "성장 멈춤 - 돌봐주세요  " .. size
-        color = Color(1, 0.45, 0.45, 1)
+        color = _SlimeConfig.HudWarnColor
     elseif rate < 0.75 then
         text = "천천히 자라는 중  " .. size
-        color = Color(1, 0.82, 0.42, 1)
+        color = _SlimeConfig.HudAccentColor
     else
         text = "쑥쑥 자라는 중  " .. size
     end

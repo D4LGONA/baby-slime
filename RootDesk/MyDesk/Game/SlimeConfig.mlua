@@ -233,6 +233,12 @@ script SlimeConfig extends Logic
 	-- 상점 분류 버튼: 안 고른 버튼은 그림을 이만큼 어둡고 흐리게 (고른 버튼은 그림 그대로)
 	property Color ShopCatOffTint = Color(0.8, 0.8, 0.8, 0.65)
 
+	-- 밝은 크림색 패널(M4 Phase 3) 위 글자색. 스크립트가 바꾸는 글자는 여기 색만 씁니다
+	property Color HudTextColor = Color(0.357, 0.251, 0.196, 1)
+	property Color HudAccentColor = Color(0.541, 0.353, 0.086, 1)
+	property Color HudWarnColor = Color(0.80, 0.22, 0.20, 1)
+	property Color HudGoodColor = Color(0.22, 0.45, 0.18, 1)
+
 	-- 장식을 입을 때: "통통" 효과음 + 점프하면서 몸이 이만큼 부풀었다 돌아옴 (0.18 = 18%)
 	property string WearSoundRuid = "6e4f704a85e64fc3a7485c8d1a15e650"
 

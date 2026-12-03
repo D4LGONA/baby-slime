@@ -155,20 +155,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 210.0,
+                "x": 220.0,
                 "y": -30.0
               },
               "OffsetMin": {
-                "x": -210.0,
-                "y": -106.0
+                "x": -220.0,
+                "y": -110.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 420.0,
-                "y": 76.0
+                "x": 440.0,
+                "y": 80.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -211,7 +211,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "e5d4827f5d4e4e478c81a21bbbd6e932"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -229,10 +229,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.06,
-                "g": 0.06,
-                "b": 0.12,
-                "a": 0.55
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -273,9 +273,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 40.0,
@@ -406,7 +406,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "830c93c7ff5942959461a73644eb7ec7"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -424,10 +424,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.06,
-                "g": 0.06,
-                "b": 0.12,
-                "a": 0.55
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -650,9 +650,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 28.0,
@@ -787,20 +787,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 460.0,
-                "y": 16.0
+                "x": 470.0,
+                "y": 18.0
               },
               "OffsetMin": {
                 "x": 140.0,
-                "y": -16.0
+                "y": -18.0
               },
               "Pivot": {
                 "x": 0.0,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 320.0,
-                "y": 32.0
+                "x": 330.0,
+                "y": 36.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -843,7 +843,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "f0911af597259044aa624a11332c0595"
+                "DataId": "e10e0d74d9724345bf6ffc248cb94763"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -861,10 +861,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.5
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -938,20 +938,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 320.0,
-                "y": 16.0
+                "x": 324.0,
+                "y": 12.0
               },
               "OffsetMin": {
-                "x": 0.0,
-                "y": -16.0
+                "x": 6.0,
+                "y": -12.0
               },
               "Pivot": {
                 "x": 0.0,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 320.0,
-                "y": 32.0
+                "x": 318.0,
+                "y": 24.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -961,7 +961,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
+                "x": 6.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -970,7 +970,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 0.0,
+                "x": 6.0,
                 "y": 0.0,
                 "z": 0.0
               },
@@ -1147,9 +1147,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -1433,9 +1433,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 28.0,
@@ -1570,20 +1570,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 460.0,
-                "y": 16.0
+                "x": 470.0,
+                "y": 18.0
               },
               "OffsetMin": {
                 "x": 140.0,
-                "y": -16.0
+                "y": -18.0
               },
               "Pivot": {
                 "x": 0.0,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 320.0,
-                "y": 32.0
+                "x": 330.0,
+                "y": 36.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -1626,7 +1626,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "f0911af597259044aa624a11332c0595"
+                "DataId": "e10e0d74d9724345bf6ffc248cb94763"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -1644,10 +1644,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.5
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -1721,20 +1721,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 320.0,
-                "y": 16.0
+                "x": 324.0,
+                "y": 12.0
               },
               "OffsetMin": {
-                "x": 0.0,
-                "y": -16.0
+                "x": 6.0,
+                "y": -12.0
               },
               "Pivot": {
                 "x": 0.0,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 320.0,
-                "y": 32.0
+                "x": 318.0,
+                "y": 24.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -1744,7 +1744,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
+                "x": 6.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -1753,7 +1753,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 0.0,
+                "x": 6.0,
                 "y": 0.0,
                 "z": 0.0
               },
@@ -1930,9 +1930,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -2216,9 +2216,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 28.0,
@@ -2353,20 +2353,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 460.0,
-                "y": 16.0
+                "x": 470.0,
+                "y": 18.0
               },
               "OffsetMin": {
                 "x": 140.0,
-                "y": -16.0
+                "y": -18.0
               },
               "Pivot": {
                 "x": 0.0,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 320.0,
-                "y": 32.0
+                "x": 330.0,
+                "y": 36.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -2409,7 +2409,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "f0911af597259044aa624a11332c0595"
+                "DataId": "e10e0d74d9724345bf6ffc248cb94763"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -2427,10 +2427,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.5
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -2504,20 +2504,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 320.0,
-                "y": 16.0
+                "x": 324.0,
+                "y": 12.0
               },
               "OffsetMin": {
-                "x": 0.0,
-                "y": -16.0
+                "x": 6.0,
+                "y": -12.0
               },
               "Pivot": {
                 "x": 0.0,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 320.0,
-                "y": 32.0
+                "x": 318.0,
+                "y": 24.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -2527,7 +2527,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
+                "x": 6.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -2536,7 +2536,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 0.0,
+                "x": 6.0,
                 "y": 0.0,
                 "z": 0.0
               },
@@ -2713,9 +2713,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -2999,9 +2999,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 28.0,
@@ -3136,20 +3136,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 460.0,
-                "y": 16.0
+                "x": 470.0,
+                "y": 18.0
               },
               "OffsetMin": {
                 "x": 140.0,
-                "y": -16.0
+                "y": -18.0
               },
               "Pivot": {
                 "x": 0.0,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 320.0,
-                "y": 32.0
+                "x": 330.0,
+                "y": 36.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -3192,7 +3192,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "f0911af597259044aa624a11332c0595"
+                "DataId": "e10e0d74d9724345bf6ffc248cb94763"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -3210,10 +3210,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.5
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -3287,20 +3287,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 320.0,
-                "y": 16.0
+                "x": 324.0,
+                "y": 12.0
               },
               "OffsetMin": {
-                "x": 0.0,
-                "y": -16.0
+                "x": 6.0,
+                "y": -12.0
               },
               "Pivot": {
                 "x": 0.0,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 320.0,
-                "y": 32.0
+                "x": 318.0,
+                "y": 24.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -3310,7 +3310,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
+                "x": 6.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -3319,7 +3319,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 0.0,
+                "x": 6.0,
                 "y": 0.0,
                 "z": 0.0
               },
@@ -3496,9 +3496,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -3689,7 +3689,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "710ca619b19c4ca78518f83e1e206eed"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -3707,10 +3707,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.15,
-                "g": 0.12,
-                "b": 0.05,
-                "a": 0.72
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -39841,7 +39841,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "778d4ae46bed40dea80c408bcc63d224"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -39859,10 +39859,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.15,
-                "g": 0.12,
-                "b": 0.05,
-                "a": 0.78
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -39903,9 +39903,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 0.8235294,
-                "b": 0.2901961,
+                "r": 0.541,
+                "g": 0.353,
+                "b": 0.086,
                 "a": 1.0
               },
               "FontSize": 30.0,
@@ -54961,7 +54961,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "c81439d2d7614c2bab37121908d8d851"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -54980,10 +54980,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.06,
-                "g": 0.06,
-                "b": 0.12,
-                "a": 0.62
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -55057,20 +55057,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 170.0,
-                "y": -12.0
+                "x": 210.0,
+                "y": -14.0
               },
               "OffsetMin": {
-                "x": -170.0,
-                "y": -62.0
+                "x": -210.0,
+                "y": -70.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 340.0,
-                "y": 50.0
+                "x": 420.0,
+                "y": 56.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -55081,7 +55081,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -12.0
+                "y": -14.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -55090,7 +55090,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -12.0,
+                "y": -14.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -55115,9 +55115,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.42,
+                "g": 0.29,
+                "b": 0.184,
                 "a": 1.0
               },
               "FontSize": 30.0,
@@ -55156,7 +55156,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": ""
+                "DataId": "13c8e4013c9243a8b0566a2f8f43cfaa"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -55175,10 +55175,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.101960786,
-                "g": 0.101960786,
-                "b": 0.101960786,
-                "a": 0.0
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -55208,7 +55208,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": false,
-              "Type": 0,
+              "Type": 1,
               "Enable": true
             }
           ],
@@ -55401,9 +55401,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -55596,9 +55596,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -55791,9 +55791,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -56077,9 +56077,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -56272,9 +56272,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -56467,9 +56467,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -56753,9 +56753,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -56948,9 +56948,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -57143,9 +57143,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -57429,9 +57429,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -57624,9 +57624,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -57819,9 +57819,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -58105,9 +58105,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -58300,9 +58300,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -58495,9 +58495,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -58781,9 +58781,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -58976,9 +58976,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -59171,9 +59171,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -59457,9 +59457,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -59652,9 +59652,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -59847,9 +59847,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -60133,9 +60133,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -60328,9 +60328,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -60523,9 +60523,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -60809,9 +60809,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -61004,9 +61004,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -61199,9 +61199,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -61485,9 +61485,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -61680,9 +61680,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -61875,9 +61875,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 26.0,
@@ -62070,9 +62070,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 0.8666667,
-                "g": 0.8666667,
-                "b": 0.8666667,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 24.0,
@@ -62265,9 +62265,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 0.8235294,
-                "b": 0.2901961,
+                "r": 0.541,
+                "g": 0.353,
+                "b": 0.086,
                 "a": 1.0
               },
               "FontSize": 24.0,
