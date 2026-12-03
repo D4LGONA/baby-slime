@@ -15,7 +15,7 @@
 | 아이템 데이터 | UserDataSet | `MyDesk/Data/ItemTable.csv` + `.userdataset` | `mode` 열이 `drop`(1회) / `scrub`(초당) 결정. 줄 추가 = 아이템 추가 |
 | 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 나이=전체배율 × 체중=가로배율 |
 | 펫 모델 | `.model` + 자식 `Foam` · `Deco` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품·장식 둘 다 자식이라 부모 Scale 추종. ⚠️ 자식을 추가하면 **두 맵 모두 재배치**해야 함 |
-| 꾸미기 (장식) | **별도 표 `DecoTable`**(id·name·ruid·price·scale·x·y) + `@Sync WornDeco` | `MyDesk/Data/DecoTable.csv` · `SlimeGameLogic.GetDecoItems` | 슬롯 1개(하나만 착용). **상점 탭 안 작은 탭 [음식][장식][가구]**(가구는 "곧 열려요", M5) / **꾸미기 탭 = 옷장**(가진 것만, 탭=착용/해제). 장식은 한 번만 구매, 사면 바로 착용. 상점·옷장 칸은 `WireIndexSlots` 로 **"몇 번째 칸"에 한 번만** 연결하고 목록만 갈아끼움(다시 연결하면 핸들러 중복 → 입었다 벗었다 동시 발생). 렌더는 `SlimeView.ApplyDeco`. 입으면 `React("wear")` = 반짝 소리 + ×1.18 뽀잉, 벗으면 탭 소리만. ⚠️ 장식은 자식이라 몸 Scale 을 물려받음 → `ApplyScale` 이 체중/잠 비율을 **되돌려** 곱하고, `ApplyDecoTint` 가 밤 감광만 입힘. 몸 모양을 바꾸는 요소를 추가하면 여기도 같이 |
+| 꾸미기 (장식) | **별도 표 `DecoTable`**(id·name·ruid·price·scale·x·y) + `@Sync WornDeco` | `MyDesk/Data/DecoTable.csv` · `SlimeGameLogic.GetDecoItems` | 슬롯 1개(하나만 착용). **상점 탭 안 작은 탭 [음식][장식][가구]**(가구는 "곧 열려요", 로드맵 M6) / **꾸미기 탭 = 옷장**(가진 것만, 탭=착용/해제). 장식은 한 번만 구매, 사면 바로 착용. 상점·옷장 칸은 `WireIndexSlots` 로 **"몇 번째 칸"에 한 번만** 연결하고 목록만 갈아끼움(다시 연결하면 핸들러 중복 → 입었다 벗었다 동시 발생). 렌더는 `SlimeView.ApplyDeco`. 입으면 `React("wear")` = 반짝 소리 + ×1.18 뽀잉, 벗으면 탭 소리만. ⚠️ 장식은 자식이라 몸 Scale 을 물려받음 → `ApplyScale` 이 체중/잠 비율을 **되돌려** 곱하고, `ApplyDecoTint` 가 밤 감광만 입힘. 몸 모양을 바꾸는 요소를 추가하면 여기도 같이 |
 | 타이틀·오프닝 그림 | 사용자 업로드 sprite 5장 | `ui/SlimeHUD.ui` `TitleRoot/Bg`·`TitleRoot/Logo` · `TitleIntro/Scene/{Img,Band,Line}` · RUID는 `SlimeConfig.IntroImage1~3` | 원본 PNG는 **`Art/Title/`** (RootDesk 밖 백업). 기존 글자 제목 `TitleRoot/Title`과 부제 `Sub`는 숨김. ⚠️ **`TitleRoot/Logo` 크기·위치(약 1306×445, y≈212)는 사용자가 Maker에서 직접 맞춘 값** — 빌더로 다시 만들거나 덮어쓰지 말 것. 오프닝은 `TitleIntro`(검은 바탕) 위 `Scene`의 CanvasGroup만 장마다 페이드 |
 | 슬라임 이름 | `@Sync SlimeName` + `RequestSetName` (서버가 `CleanName`으로 재정리) | `SlimeGameLogic` · `SlimeTitle`(창 `TitleName`) · `SlimeHUD`(상단 `TitleBox`) · 저장 `name` | 빈 이름 = 기본 이름(`SlimeConfig.DefaultSlimeName`). 오프닝 뒤 / 이름 없는 저장은 시작 버튼 뒤에 창. 최대 `NameMaxChars`=8 (UTF-8 글자 단위). ⚠️ 엔진에 금칙어 필터 없음 — 남에게 보이게 하면 재검토 |
 | 배경음악 | 클라 `SlimeHUD.TickBgm` → `_SoundService:PlayBGM` | `SlimeConfig.Bgm*` | 우선순위: 타이틀 > 미니게임 맵 > 불 끔 > 방. **곡이 바뀔 때만** 호출(매 프레임 부르면 처음부터 재시작). `BgmVolume=0` 이면 끔 |
@@ -41,6 +41,13 @@
 | **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그
+
+### 2026-12-03 M3 → ⏳ 사용자 테스트 대기 / M4(밸런스·랭킹·출시) 시작
+
+- M3 Phase 2 마무리: 착용음 "통통", 장식별 크기·위치(`DecoTable`), **안경 삭제**(비스듬한 아이콘이라 어색) → 장식 6종. 표에서 빠진 장식을 입은 저장은 `SlimeSave.LoadFor` 가 벗김. 밥·샤워 트레이에 빠져 있던 반투명 배경 추가.
+- **M3에 남은 것(사용자 확인)**: 통통 소리 / 방 배경 6장 가독성 / 배경음악 4곡 / 구매→착용→재접속. M4 Phase 3 "출시 전 사용자 테스트 일괄"에서 함께 받음.
+- **M4 착수 전 대조에서 찾은 것** (M4 Phase 1·3에 반영): ① 미니게임 점수·버틴 시간을 **클라가 보내고 서버가 그대로 믿음** — 코인도 이 값으로 지급 ② 게임 상태가 `@Logic` 하나라 **한 방에 2명이면 슬라임이 섞임** → 출시 시 최대 인원 1명. `WorldConfig.PlayerEntityAuthorityCheck` 는 이미 `true`(랭킹 패키지 조건 충족).
+- 테스트 중 저장이 "되돌린 상태"가 아니었던 일: 원인은 **사용자가 그 사이 직접 플레이**(안경 구매 포함). 시험 상태를 되돌릴 땐 사용자 플레이와 겹칠 수 있음을 염두에.
 
 ### 2026-12-03 M3 Phase 2 — 상점 칸 · 착용 반응 · 장식 크기 (⏳ 사용자 테스트 대기)
 
