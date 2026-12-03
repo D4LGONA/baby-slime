@@ -115,6 +115,7 @@ method void LoadFor(string profileCode)
         self.loaded = true
         self.HasAwayReport = false
         log("[VRF] save LOAD first-visit profile=" .. profileCode .. " code=" .. errorCode)
+        _SlimeRanking:LoadFor(profileCode)
         return
     end
 
@@ -196,6 +197,11 @@ method void LoadFor(string profileCode)
         .. " full " .. beforeFull .. " -> " .. g.Fullness
         .. " energy " .. beforeEnergy .. " -> " .. g.Energy
         .. " age=" .. g.AgeHours .. " lightsOff=" .. tostring(g.LightsOff))
+
+    -- 랭킹판에 있는 내 기록을 읽고(최고 기록 비교용), 오프라인 동안 큰 만큼 바로 올립니다.
+    -- ⚠️ 저장 불러오기가 **끝난 뒤에** 부릅니다 -- 랭킹에서 문제가 나도 펫 저장은 살아 있게.
+    _SlimeRanking:LoadFor(profileCode)
+    _SlimeRanking:SubmitSize(false)
 end
 
 @ExecSpace("ServerOnly")
@@ -226,6 +232,9 @@ method void Flush(boolean isLeaving)
             end
         end)
     end
+
+    -- 크기 랭킹 등록. 기록이 올랐거나 이름이 바뀌었을 때만 실제로 씁니다.
+    _SlimeRanking:SubmitSize(isLeaving)
 end
 
 @ExecSpace("ServerOnly")

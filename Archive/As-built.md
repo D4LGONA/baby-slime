@@ -23,6 +23,7 @@
 | 방·트레이·드래그·상점 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 6개(밥/샤워/잠/꾸미기/게임/상점). 슬롯은 빈 껍데기(트레이 12칸·상점 18칸) — CSV가 채움. **상점은 물건이 칸보다 많으면 첫 칸을 `Clone`해 늘림**(2026-12-03, 전에는 넘친 왕관 2개가 조용히 빠졌음). 밥/샤워 트레이는 아직 12칸 고정. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px), **상점은 탭=구매**. ⚠️ 방을 추가하면 `TrayOf`에도 넣어야 함 — 빠지면 조용히 밥 트레이가 와서 슬롯이 전부 (0,0)에 겹침 |
 | 재고·구매 | `@Logic` (SlimeGameLogic 내) | `MyDesk/Game/SlimeGameLogic.mlua` | `@Sync string StockJson`(JSON 한 줄). `SyncTable`이 없어서 이렇게. 소모품/도구는 CSV `mode`에서 파생 |
 | 저장·오프라인 정산 | `@Logic` | `MyDesk/Game/SlimeSave.mlua` | `_DataStorageService`. 입장 시 로드 / 2분 자동저장 / 퇴장 시 블로킹. **첫 방문은 errorCode 0 + 값 nil 로도 옴** — 둘 다 막아야 저장이 영구히 꺼지지 않음 |
+| 랭킹 | `@Logic` (서버) + `@Component` (UI) | `MyDesk/Ranking/SlimeRanking.mlua` · `MyDesk/UI/SlimeRankUI.mlua` | `SortableDataStorage` 직접 (`rank_size` cm · `rank_mini` 점수). 키 = 프로필 코드, **태그 = 표시 이름**(조회 결과에 돌아옴 — 이름 따로 저장 안 함). 등록은 `SlimeSave` 로드 직후·Flush·미니게임 끝에서 **오를 때만**, 조회는 화면을 볼 때 + 60초 캐시 → `@Sync` JSON. 화면은 `SlimeHUD.ui` 의 `RankRoot`(오른쪽) — 게임 탭 = 미니게임 판, 다른 탭 = "크기 랭킹" 버튼 |
 | 미니게임 | `@Component` (UI) | `MyDesk/UI/SlimeMiniGame.mlua` | 목숨 3개·시간 무제한·코인. 낙하물은 UI 스프라이트 풀 10개, **끄지 않고 투명도로** 숨김. **점수·버틴 시간은 서버가 셈**(M4) — 클라가 보내는 값은 대조 로그용, 판 밖 끝내기·받기 연타는 무시 |
 | 플레이어 | `Global/DefaultPlayer.model` 값 override | — | 아바타·조작 비활성, 카메라 정중앙(`cameraScreen 0.5,0.5`) |
 
@@ -42,6 +43,13 @@
 | **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그
+
+### 2026-12-03 M4 Phase 2 — 랭킹 (⏳ 화면 사용자 확인 대기)
+
+- 저장 수단은 **직접**: 공식 패키지는 `PlayerDBManager` 로 저장을 따로 해서 `SlimeSave` 와 두 갈래가 됨.
+- 저장소 `GetAndWait` 는 판에 내 줄이 없을 때 **errorCode 0 + 값 nil** 로 옴(사용자 저장과 같은 함정) → 첫 시도에서 `math.max(nil)` 로 터지며 **펫 저장 불러오기까지 멈춤**(저장은 안 됐음). 고침: nil = 0, 그리고 랭킹 읽기를 **펫 불러오기가 끝난 뒤**로 옮김.
+- 태그는 `GetAndWait` 로는 못 읽어서, 접속마다 판 2개에 이름을 한 번씩 다시 씀(Set 2회/접속, 허용).
+- **남은 것(사용자)**: 랭킹 패널 글자 크기(모바일), 최대 크기 슬라임과 패널이 살짝 겹치는 것.
 
 ### 2026-12-03 M3 → ⏳ 사용자 테스트 대기 / M4(밸런스·랭킹·출시) 시작
 

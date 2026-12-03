@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "directory://cb3fd9bb864f466aa7c48e062bcae8f6",
+  "ContentType": "x-mod/directory",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "26.11.0.0",
+  "StudioVersion": "",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "entry_id": "directory://cb3fd9bb864f466aa7c48e062bcae8f6",
+      "name": "Ranking",
+      "lock": false,
+      "folding": false,
+      "nameEditable": true
+    }
+  }
+}

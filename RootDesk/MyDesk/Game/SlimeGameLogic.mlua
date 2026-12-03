@@ -1015,6 +1015,8 @@ method void RequestMiniGameEnd(integer score, number survivedSeconds)
         self.BestScore = score
         isNewBest = true
     end
+    -- 미니게임 랭킹. 판의 기록보다 높을 때만 등록합니다 ("처음부터 다시" 뒤에도 판은 안 내려감).
+    _SlimeRanking:SubmitMini(score)
 
     self.LastScore = score
     self.LastCoins = earned

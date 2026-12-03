@@ -81,6 +81,31 @@ script SlimeConfig extends Logic
 	-- 판정 범위는 기준 크기 판정의 이 배수 아래로 줄이지 않습니다
 	property number MinHitScaleRatio = 0.7
 
+	-- ===== 랭킹 (M4 Phase 2) =====
+	-- 판 이름 (SortableDataStorage). 바꾸면 새 빈 판이 됩니다 -- 출시 후엔 건드리지 말 것
+	property string RankSizeStorage = "rank_size"
+
+	property string RankMiniStorage = "rank_mini"
+
+	-- 화면에 보일 줄 수 / 내 순위를 찾을 범위 (이 안에 없으면 "N위 밖")
+	property integer RankShowCount = 10
+
+	property integer RankFetchCount = 50
+
+	-- 같은 판을 이 시간(초) 안에 다시 열면 저장소를 다시 읽지 않습니다 (Credit 절약)
+	property number RankCacheSeconds = 60
+
+	-- 금칙어 표 (Data/BannedWords.csv). 랭킹 표시 이름에서 가립니다
+	property string BannedWordsTableName = "BannedWords"
+
+	-- 랭킹 패널 윗변 위치 (화면 오른쪽 위 기준, 아래로 음수). 크기 판은 "크기 랭킹" 버튼 아래에 붙습니다
+	property number RankPanelTopY = -130
+
+	property number RankPanelTopYUnderButton = -225
+
+	-- 랭킹 이름 태그 한도 (저장소 규칙 64바이트, 한글 1자 = 3바이트)
+	property integer RankNameMaxBytes = 60
+
 	property number PetMoodGain = 1
 
 	property number PetMoodCooldown = 1.5
