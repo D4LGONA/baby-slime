@@ -142,6 +142,14 @@ method void LoadFor(string profileCode)
     g.Coins = t["coins"] or 0
     g.SeenIntro = t["intro"] or false
     g.WornDeco = t["deco"] or ""
+    -- 장식 표에서 빠진 장식(예: 안경, 2026-12-03 삭제)을 입은 채 저장됐으면 벗깁니다.
+    if g.WornDeco ~= "" then
+        local decoTable = _DataService:GetTable(_SlimeConfig.DecoTableName)
+        if decoTable ~= nil and decoTable:FindRow("id", g.WornDeco) == nil then
+            log("[VRF] load: worn deco removed from table -> cleared id=" .. g.WornDeco)
+            g.WornDeco = ""
+        end
+    end
     -- 이름이 생기기 전 저장에는 키가 없습니다 -> 빈 이름 -> 시작할 때 한 번 묻습니다.
     g.SlimeName = t["name"] or ""
     -- 재고를 되돌립니다. 저장 이전 버전에는 이 키가 없으므로, 없으면

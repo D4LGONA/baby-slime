@@ -176,8 +176,8 @@ script SlimeConfig extends Logic
 
 	property number UiVolume = 0.55
 
-	-- 장식을 입을 때: 반짝 효과음 + 점프하면서 몸이 이만큼 부풀었다 돌아옴 (0.18 = 18%)
-	property string WearSoundRuid = "0d6430a6450f4edd9147216a6284de64"
+	-- 장식을 입을 때: "통통" 효과음 + 점프하면서 몸이 이만큼 부풀었다 돌아옴 (0.18 = 18%)
+	property string WearSoundRuid = "6e4f704a85e64fc3a7485c8d1a15e650"
 
 	property number WearPopAmount = 0.18
 
