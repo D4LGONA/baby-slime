@@ -1,0 +1,6 @@
+﻿id,minCm,title,#memo
+size_baby,0,아기 슬라임,처음 (잘 돌봤을 때 기준 도달 시점)
+size_kid,30,꼬마 슬라임,약 1일
+size_adult,100,어른 슬라임,약 4일
+size_giant,300,거대 슬라임,약 12일
+size_legend,1000,전설의 슬라임,약 41일. 줄 추가 = 칭호 추가 (minCm 오름차순으로)

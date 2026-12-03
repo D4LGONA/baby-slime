@@ -58,7 +58,7 @@ method void OnBeginPlay()
             self.decoBaseScale = self.modelDecoScale
             self.decoBasePos = self.modelDecoPos
         end
-        log("[VRF] SlimeView server ready base=" .. _SlimeConfig.BaseScale)
+        log("[VRF] SlimeView server ready scale=" .. _SlimeGameLogic:SizeScaleOf(_SlimeGameLogic.GrowthHours))
     end
 end
 
@@ -104,11 +104,8 @@ method void ApplyScale()
     -- 같은 3일생이어도 통통이와 홀쭉이가 다르게 보입니다.
     -- 크기는 **AgeHours 가 아니라 GrowthHours** 를 씁니다.
     -- 방치하면 함께한 기간은 늘어나도 몸은 안 커집니다.
-    local age = _SlimeGameLogic.GrowthHours / _SlimeConfig.FullGrownHours
-    if age > 1 then
-        age = 1
-    end
-    local sizeScale = _SlimeConfig.BaseScale * (1 + age * _SlimeConfig.GrowthFactor)
+    -- "다 자람"은 없습니다 -- 처음엔 빠르게, 갈수록 느리게 커집니다 (SlimeGameLogic.SizeScaleOf).
+    local sizeScale = _SlimeGameLogic:SizeScaleOf(_SlimeGameLogic.GrowthHours)
     local width = self:WeightWidthFactor(_SlimeGameLogic.Weight)
 
     -- 자는 동안에는 가로로 퍼지고 세로로 낮아집니다. 누워 있는 느낌.
@@ -160,7 +157,7 @@ method void ApplyScale()
     -- 다 자란 펫이 아기 그림자 위에 떠 있게 됩니다.
     local body = self.Entity.KinematicbodyComponent
     if body ~= nil then
-        local k = sizeScale / _SlimeConfig.BaseScale
+        local k = sizeScale / _SlimeConfig.RefScale
         body.ShadowSize = Vector2(0.7 * k * width * squashX, 0.3 * k)
     end
 end

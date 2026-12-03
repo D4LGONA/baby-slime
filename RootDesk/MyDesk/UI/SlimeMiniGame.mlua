@@ -256,9 +256,32 @@ method number SlimeUIY()
         return -200
     end
     local wp = self.slimeEnt.TransformComponent.WorldPosition
-    local centerOffsetY = 0.26 * _SlimeConfig.BaseScale
+    -- 지금 크기 기준 (슬라임은 끝없이 자람)
+    local centerOffsetY = 0.26 * self.slimeEnt.TransformComponent.Scale.y
     local sp = _UILogic:WorldToScreenPosition(Vector2(wp.x, wp.y + centerOffsetY))
     return _UILogic:ScreenToUIPosition(sp).y
+end
+
+@ExecSpace("ClientOnly")
+method Vector2 CatchHalfSize()
+    -- (반환: x = 가로 반폭, y = 세로 반높이)
+    -- 받기 판정 범위(UI px). 기준 크기(RefScale)에서 맞춘 값을 지금 크기에 비례시킵니다 --
+    -- 슬라임은 끝없이 자라서, 고정값이면 작을 땐 그림보다 넓고 클 땐 좁아집니다.
+    -- 아주 작을 때 너무 어려워지지 않게 MinHitScaleRatio 배 아래로는 안 줄입니다.
+    local kx = 1
+    local ky = 1
+    if isvalid(self.slimeEnt) then
+        local scale = self.slimeEnt.TransformComponent.Scale
+        kx = scale.x / _SlimeConfig.RefScale
+        ky = scale.y / _SlimeConfig.RefScale
+    end
+    if kx < _SlimeConfig.MinHitScaleRatio then
+        kx = _SlimeConfig.MinHitScaleRatio
+    end
+    if ky < _SlimeConfig.MinHitScaleRatio then
+        ky = _SlimeConfig.MinHitScaleRatio
+    end
+    return Vector2(_SlimeConfig.MiniGameCatchHalfWidth * kx, _SlimeConfig.MiniGameCatchHalfHeight * ky)
 end
 
 @ExecSpace("ClientOnly")
@@ -355,6 +378,9 @@ method void OnUpdate(number delta)
 
     local slimeY = self:SlimeUIY()
     local slimeX = self:SlimeUIX()
+    local catchHalf = self:CatchHalfSize()
+    local catchHalfW = catchHalf.x
+    local catchHalfH = catchHalf.y
     for _, d in ipairs(self.drops) do
         if d.alive and self.playing then
             d.y = d.y - _SlimeConfig.MiniGameFallSpeed * delta
@@ -369,7 +395,7 @@ method void OnUpdate(number delta)
                 dx = -dx
             end
 
-            if dy <= _SlimeConfig.MiniGameCatchHalfHeight and dx <= _SlimeConfig.MiniGameCatchHalfWidth then
+            if dy <= catchHalfH and dx <= catchHalfW then
                 d.alive = false
                 self:ShowDrop(d.ent, false)
                 if d.bad then

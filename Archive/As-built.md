@@ -13,7 +13,7 @@
 | 펫 상태 (서버 권위) | `@Logic` | `MyDesk/Game/SlimeGameLogic.mlua` | 미터 4종·체중·나이·거품·불·방. 전부 `@Sync` |
 | 튜닝 값 | `@Logic` | `MyDesk/Game/SlimeConfig.mlua` | **모든 숫자가 여기 한 곳**. `TimeScale = 1`(실시간, 출시값). 테스트할 때만 올리고 **되돌릴 것** — 오프라인 정산에도 곱해져서 100 으로 두고 하룻밤 끄면 100일치가 정산됨 |
 | 아이템 데이터 | UserDataSet | `MyDesk/Data/ItemTable.csv` + `.userdataset` | `mode` 열이 `drop`(1회) / `scrub`(초당) 결정. 줄 추가 = 아이템 추가 |
-| 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 나이=전체배율 × 체중=가로배율 |
+| 펫 외형·반응 | `@Component` (모델에 부착) | `MyDesk/Pet/SlimeView.mlua` | 서버가 Scale·틴트·거품·점프 소유. 크기=**`SlimeGameLogic.SizeScaleOf(GrowthHours)`**(1.5→5.5배 곡선, M4 — "다 자람" 없음) × 체중=가로배율. cm·칭호(`SizeCmOf`·`SizeTitleTable.csv`)도 같은 곳. ⚠️ 크기를 3배 고정으로 가정하지 말 것 — 판정·그림자는 `RefScale` 기준 비례 |
 | 펫 모델 | `.model` + 자식 `Foam` · `Deco` | `MyDesk/Models/Pets/BabySlime.model` | `TouchReceiveComponent(AutoFitToSize)` + `script.SlimeView`. 거품·장식 둘 다 자식이라 부모 Scale 추종. ⚠️ 자식을 추가하면 **두 맵 모두 재배치**해야 함 |
 | 꾸미기 (장식) | **별도 표 `DecoTable`**(id·name·ruid·price·scale·x·y) + `@Sync WornDeco` | `MyDesk/Data/DecoTable.csv` · `SlimeGameLogic.GetDecoItems` | 슬롯 1개(하나만 착용). **상점 탭 안 작은 탭 [음식][장식][가구]**(가구는 "곧 열려요", 로드맵 M6) / **꾸미기 탭 = 옷장**(가진 것만, 탭=착용/해제). 장식은 한 번만 구매, 사면 바로 착용. 상점·옷장 칸은 `WireIndexSlots` 로 **"몇 번째 칸"에 한 번만** 연결하고 목록만 갈아끼움(다시 연결하면 핸들러 중복 → 입었다 벗었다 동시 발생). 렌더는 `SlimeView.ApplyDeco`. 입으면 `React("wear")` = 반짝 소리 + ×1.18 뽀잉, 벗으면 탭 소리만. ⚠️ 장식은 자식이라 몸 Scale 을 물려받음 → `ApplyScale` 이 체중/잠 비율을 **되돌려** 곱하고, `ApplyDecoTint` 가 밤 감광만 입힘. 몸 모양을 바꾸는 요소를 추가하면 여기도 같이 |
 | 타이틀·오프닝 그림 | 사용자 업로드 sprite 5장 | `ui/SlimeHUD.ui` `TitleRoot/Bg`·`TitleRoot/Logo` · `TitleIntro/Scene/{Img,Band,Line}` · RUID는 `SlimeConfig.IntroImage1~3` | 원본 PNG는 **`Art/Title/`** (RootDesk 밖 백업). 기존 글자 제목 `TitleRoot/Title`과 부제 `Sub`는 숨김. ⚠️ **`TitleRoot/Logo` 크기·위치(약 1306×445, y≈212)는 사용자가 Maker에서 직접 맞춘 값** — 빌더로 다시 만들거나 덮어쓰지 말 것. 오프닝은 `TitleIntro`(검은 바탕) 위 `Scene`의 CanvasGroup만 장마다 페이드 |
@@ -23,7 +23,7 @@
 | 방·트레이·드래그·상점 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 6개(밥/샤워/잠/꾸미기/게임/상점). 슬롯은 빈 껍데기(트레이 12칸·상점 18칸) — CSV가 채움. **상점은 물건이 칸보다 많으면 첫 칸을 `Clone`해 늘림**(2026-12-03, 전에는 넘친 왕관 2개가 조용히 빠졌음). 밥/샤워 트레이는 아직 12칸 고정. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px), **상점은 탭=구매**. ⚠️ 방을 추가하면 `TrayOf`에도 넣어야 함 — 빠지면 조용히 밥 트레이가 와서 슬롯이 전부 (0,0)에 겹침 |
 | 재고·구매 | `@Logic` (SlimeGameLogic 내) | `MyDesk/Game/SlimeGameLogic.mlua` | `@Sync string StockJson`(JSON 한 줄). `SyncTable`이 없어서 이렇게. 소모품/도구는 CSV `mode`에서 파생 |
 | 저장·오프라인 정산 | `@Logic` | `MyDesk/Game/SlimeSave.mlua` | `_DataStorageService`. 입장 시 로드 / 2분 자동저장 / 퇴장 시 블로킹. **첫 방문은 errorCode 0 + 값 nil 로도 옴** — 둘 다 막아야 저장이 영구히 꺼지지 않음 |
-| 미니게임 | `@Component` (UI) | `MyDesk/UI/SlimeMiniGame.mlua` | 목숨 3개·시간 무제한·코인. 낙하물은 UI 스프라이트 풀 10개, **끄지 않고 투명도로** 숨김 |
+| 미니게임 | `@Component` (UI) | `MyDesk/UI/SlimeMiniGame.mlua` | 목숨 3개·시간 무제한·코인. 낙하물은 UI 스프라이트 풀 10개, **끄지 않고 투명도로** 숨김. **점수·버틴 시간은 서버가 셈**(M4) — 클라가 보내는 값은 대조 로그용, 판 밖 끝내기·받기 연타는 무시 |
 | 플레이어 | `Global/DefaultPlayer.model` 값 override | — | 아바타·조작 비활성, 카메라 정중앙(`cameraScreen 0.5,0.5`) |
 
 ## 상시 이슈 & 인수인계 규칙 *(제자리 갱신 — 새로 덧붙이지 말 것)*
@@ -38,6 +38,7 @@
 | UI 그룹을 **새로 만들면 입력이 안 잡힐 수 있음** | 원인 미해명. 새 전체화면 UI 는 **입력이 확인된 기존 `.ui` 그룹 안에** 만드는 쪽이 안전 (타이틀을 `SlimeTitle.ui` → `SlimeHUD.ui` 로 옮김) | 1 | 12-01 |
 | **플레이는 Maker에 "열려 있는 맵"에서 시작** — `map01`이 열려 있으면 슬라임 없는 빈 맵에서 시작해 "슬라임이 안 보임" | 작업 시작 시 `maker_get_current_map` 확인 → `slimeroom`이 아니면 `set_map slimeroom` (`stop` 완료 후 edit 모드에서만 됨). ⚠️ 같은 원인으로 **실제 월드 시작 맵도 기본값 `/maps/map01`** 이었음 → `StartPoint`를 `slimeroom`으로 바꾸고(사용자 Maker 작업) `map01` 삭제. 맵을 새로 만들거나 이름을 바꾸면 `StartPoint`도 같이 확인 | 1 | 12-02 |
 | **월드 터치(`TouchEvent`)는 위에 덮인 UI를 무시하고 들어옴** — 타이틀/오프닝 중 화면 가운데를 누르면 뒤의 슬라임이 찔림 | `SlimeView.IsTitleOpen()`(`SlimeConfig.TitleRootPath`가 켜져 있으면 무시). 새 전체화면 UI를 만들면 같은 문제가 생기므로 여기에 조건을 추가할 것 | 1 | 12-03 |
+| **첫 Refresh 에 타입 에러가 한 번 뜨면 Maker 가 메모리의 `.ui` 에서 스크립트 컴포넌트를 떨어뜨림** — 빌드·런타임 에러 0인데 해당 UI 스크립트가 아예 안 돎 (12-03: `SlimeRoomUI`·`SlimeMiniGame`) | 플레이 전 `list_components -path World/ui/SlimeHUD -name Slime` 로 4개(SlimeHUD·SlimeRoomUI·SlimeMiniGame·SlimeTitle) 확인. 빠졌으면 UIBuilder 로 `.ui` 를 그대로 다시 써서 Refresh. ⚠️ 그 상태로 Maker 저장 금지(디스크에서도 지워짐). 상세 EngineeringNotes §2.19 | 1 | 12-03 |
 | **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그

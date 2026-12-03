@@ -53,11 +53,33 @@ script SlimeConfig extends Logic
 
 	property number GrowthFullMeter = 70
 
-	property number BaseScale = 3
+	-- ===== 끝없는 성장 (M4) =====
+	-- "다 자람"이 없습니다. GrowthHours(잘 돌본 시간)는 상한 없이 쌓이고,
+	--  * 크기 숫자(cm) = StartSizeCm + GrowthHours * CmPerCareHour   -> 상한 없음, 크기 랭킹 점수
+	--  * 화면 크기     = ScaleMin + (ScaleMax - ScaleMin) * (1 - e^(-GrowthHours / ScaleTauHours))
+	--    -> 처음엔 빠르게, 갈수록 느리게. ScaleMax 에 다가가기만 합니다 (화면 폭은 무한하지 않음).
+	-- 잘 돌봤을 때(GrowthRate 1): 처음 1.5 / 1일 2.2 / 3일 3.3 / 7일 4.5 / 14일 5.2 배.
+	-- 계산은 SlimeGameLogic.SizeScaleOf / SizeCmOf 한 곳에서만 합니다.
+	property number ScaleMin = 1.5
 
-	property number GrowthFactor = 0.6
+	property number ScaleMax = 5.5
 
-	property number FullGrownHours = 72
+	property number ScaleTauHours = 121
+
+	property number StartSizeCm = 10
+
+	property number CmPerCareHour = 1
+
+	-- 크기 칭호 표 (Data/SizeTitleTable.csv). minCm 오름차순.
+	property string SizeTitleTableName = "SizeTitleTable"
+
+	-- 그림자·미니게임 받기 판정의 기준 크기. 원래 이 크기에서 맞춰 둔 값들이라
+	-- 지금 크기 / 기준 크기 만큼 비례해서 늘이고 줄입니다.
+	property number RefScale = 3
+
+	-- 아주 작을 때(1.5배)도 먹이 놓기·미니게임 받기가 너무 어렵지 않게,
+	-- 판정 범위는 기준 크기 판정의 이 배수 아래로 줄이지 않습니다
+	property number MinHitScaleRatio = 0.7
 
 	property number PetMoodGain = 1
 
@@ -102,6 +124,10 @@ script SlimeConfig extends Logic
 	property number MiniGameCatchHalfWidth = 150
 
 	property number MiniGameCatchHalfHeight = 110
+
+	-- 받기 연타 방지. 낙하물은 MiniGameSpawnIntervalMin 보다 빨리 생기지 않으므로
+	-- 그 간격 x 이 비율보다 짧게 들어온 받기는 서버가 무시합니다 (점수 조작 방지)
+	property number MiniGameCatchMinGapRatio = 0.8
 
 	property number MiniGameCatchFullness = 2
 
@@ -181,6 +207,12 @@ script SlimeConfig extends Logic
 
 	property number WearPopAmount = 0.18
 
+	-- 크기 칭호가 오를 때 (예: 아기 -> 꼬마). 임시로 구매 성공음 -- 귀로 듣고 바꿀 것
+	property string TitleUpSoundRuid = "718526843e9841ccb649cb4b45583c0a"
+
+	-- 칭호가 오를 때 HUD 성장 문구가 반짝이는 시간(초)
+	property number TitleUpFlashSeconds = 3
+
 	-- 반응 점프 프레임에서 머리 꼭대기가 움직이는 만큼 장식을 옮깁니다 (슬라임 내부 좌표 = 그림 px / 100).
 	-- 프레임 그림을 재서 나온 값: 대기 대비 위 5px, 왼쪽 7px. 대기 3프레임끼리는 1px 이내라 안 옮깁니다.
 	property number DecoJumpOffsetX = -0.07
@@ -236,7 +268,8 @@ script SlimeConfig extends Logic
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		    -- 값이 실제로 적용됐는지 확인용. TimeScale 을 바꿨는데 로그가 1이면 Refresh 안 된 것.
-		    log("[VRF] SlimeConfig loaded timeScale=" .. self.TimeScale .. " fullGrownHours=" .. self.FullGrownHours)
+		    log("[VRF] SlimeConfig loaded timeScale=" .. self.TimeScale .. " scale=" .. self.ScaleMin .. "~" .. self.ScaleMax
+		        .. " tau=" .. self.ScaleTauHours .. " cmPerHour=" .. self.CmPerCareHour)
 	end
 
 end

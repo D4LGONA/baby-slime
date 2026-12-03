@@ -136,6 +136,10 @@ method void LoadFor(string profileCode)
     -- 그때는 지금까지 잘 키운 걸로 쳐서 AgeHours 를 그대로 물려줍니다
     -- (없다고 0 을 주면 다 자란 슬라임이 갑자기 아기로 돌아갑니다).
     g.GrowthHours = t["growth"] or g.AgeHours
+    -- 칭호 단계는 저장하지 않고 크기에서 다시 계산합니다. 조용히(축하 없이) 맞춥니다.
+    -- 이 뒤의 오프라인 정산에서 구간을 넘으면 그때 한 번 축하합니다.
+    g.TitleLevel = 0
+    g:UpdateTitleLevel(false)
     g.Soapy = t["soapy"] or 0
     g.LightsOff = t["lights"] or false
     g.BestScore = t["best"] or 0

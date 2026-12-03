@@ -24,6 +24,10 @@ script SlimeGameLogic extends Logic
 -- 지금 몇 배로 자라는 중인지(0~1). 화면에 보여주려고 들고 있습니다 --
 -- 안 보여주면 "왜 안 커지지?" 를 알 방법이 없습니다.
 @Sync property number GrowthRate = 1
+-- 크기 칭호 단계(0 = 표의 첫 줄). 오를 때만 바뀌고, 오르면 TitleUpTick 이 1 증가 --
+-- 클라 HUD 는 tick 이 바뀌는 순간 한 번 반짝입니다 (ReactionTick 과 같은 방식).
+@Sync property integer TitleLevel = 0
+@Sync property integer TitleUpTick = 0
 
 -- 몸에 묻은 거품(0~100). 비누로 묻히고 물로 헹굽니다. 헹군 만큼만 청결이 오릅니다.
 @Sync property number Soapy = 0
@@ -71,6 +75,13 @@ script SlimeGameLogic extends Logic
 @Sync property string BuyResult = ""
 
 property table stock = {}
+-- 크기 칭호 표 캐시 ({minCm, title} 오름차순). 서버·클라가 각자 한 번 읽습니다.
+property table sizeTitles = {}
+-- 미니게임 점수는 서버가 셉니다. 클라가 보내는 점수·시간은 대조용으로만 씁니다.
+property number miniStartTime = 0
+property number miniLastCatchTime = 0
+property integer miniCatches = 0
+property integer miniIgnoredCatches = 0
 property number petCooldownLeft = 0
 property number vrfLogTimer = 0
 property table roomPalette = {}
@@ -86,6 +97,7 @@ method void OnBeginPlay()
     self.AgeHours = 0
     self.GrowthHours = 0
     self.GrowthRate = 1
+    self.TitleLevel = 0
     self.Soapy = 0
     self.ReactionTick = 0
     self.ReactionKind = ""
@@ -221,6 +233,7 @@ method void RequestResetAll()
     self.AgeHours = 0
     self.GrowthHours = 0
     self.GrowthRate = 1
+    self.TitleLevel = 0
     self.Soapy = 0
     self.LightsOff = false
     self.CurrentRoom = "food"
@@ -488,6 +501,96 @@ method number ComputeGrowthRate()
     return (avg - lo) / (hi - lo)
 end
 
+-- ===== 끝없는 성장: 크기 계산은 이 함수들에서만 합니다 =====
+-- 서버(SlimeView 의 Scale)·클라(HUD 의 cm·칭호)가 같은 식을 쓰도록 ExecSpace 를 두지 않습니다.
+
+method number SizeScaleOf(number growthHours)
+    -- 화면 배율. 처음엔 빠르게, 갈수록 느리게 ScaleMax 에 다가갑니다 (넘지 않음).
+    local c = _SlimeConfig
+    if growthHours < 0 then
+        growthHours = 0
+    end
+    local tau = c.ScaleTauHours
+    if tau <= 0 then
+        return c.ScaleMax
+    end
+    return c.ScaleMin + (c.ScaleMax - c.ScaleMin) * (1 - math.exp(-growthHours / tau))
+end
+
+method number SizeCmOf(number growthHours)
+    -- 크기 숫자(cm). 상한이 없습니다 -- 이게 크기 랭킹 점수입니다.
+    if growthHours < 0 then
+        growthHours = 0
+    end
+    return _SlimeConfig.StartSizeCm + growthHours * _SlimeConfig.CmPerCareHour
+end
+
+method void LoadSizeTitles()
+    -- 칭호 표를 한 번만 읽어 둡니다 (매 프레임 표를 뒤지지 않게). minCm 오름차순으로 정렬.
+    if #self.sizeTitles > 0 then
+        return
+    end
+    local ds = _DataService:GetTable(_SlimeConfig.SizeTitleTableName)
+    if ds == nil then
+        log_warning("[VRF] size titles: table missing name=" .. _SlimeConfig.SizeTitleTableName)
+        return
+    end
+    local list = {}
+    for i = 1, ds:GetRowCount() do
+        local row = ds:GetRow(i)
+        local minCm = tonumber(row:GetItem("minCm"))
+        local title = row:GetItem("title")
+        if minCm ~= nil and title ~= nil and title ~= "" then
+            table.insert(list, { minCm = minCm, title = title })
+        end
+    end
+    table.sort(list, function(a, b) return a.minCm < b.minCm end)
+    self.sizeTitles = list
+end
+
+method integer TitleLevelOf(number cm)
+    -- cm 가 몇 번째 칭호 구간인지 (0 부터). 표가 비었으면 0.
+    self:LoadSizeTitles()
+    local level = 0
+    for i, t in ipairs(self.sizeTitles) do
+        if cm >= t.minCm then
+            level = i - 1
+        end
+    end
+    return level
+end
+
+method string TitleNameOf(integer level)
+    -- 칭호 이름. 표가 비었으면 빈 문자열.
+    self:LoadSizeTitles()
+    local t = self.sizeTitles[level + 1]
+    if t == nil then
+        return ""
+    end
+    return t.title
+end
+
+@ExecSpace("ServerOnly")
+method void UpdateTitleLevel(boolean announce)
+    -- 칭호 구간이 올라갔으면 기록합니다. announce = 축하(소리·뽀잉·HUD 반짝)를 할지.
+    -- 불러오기 직후에는 announce=false 로 조용히 맞춥니다 -- 안 그러면
+    -- 접속할 때마다 "꼬마가 됐어요"를 다시 축하합니다.
+    -- 오프라인 정산으로 여러 단계를 한꺼번에 넘어도 축하는 한 번입니다.
+    local level = self:TitleLevelOf(self:SizeCmOf(self.GrowthHours))
+    if level == self.TitleLevel then
+        return
+    end
+    local up = level > self.TitleLevel
+    self.TitleLevel = level
+    if up and announce then
+        self.TitleUpTick = self.TitleUpTick + 1
+        self:React("titleup")
+    end
+    log("[VRF] title level=" .. level .. " (" .. self:TitleNameOf(level) .. ")"
+        .. " announce=" .. tostring(announce and up)
+        .. " cm=" .. math.floor(self:SizeCmOf(self.GrowthHours)))
+end
+
 method number ClampMeter(number value)
     -- 미터는 0과 100에서 멈춥니다. 죽는 상태는 설계상 없습니다.
     if value < 0 then
@@ -544,6 +647,7 @@ method void ApplyElapsedHours(number hours)
     -- 성장 정지라 너무 가혹합니다.
     self.GrowthRate = self:ComputeGrowthRate()
     self.GrowthHours = self.GrowthHours + hours * self.GrowthRate
+    self:UpdateTitleLevel(true)
 
     self.Weight = self:ClampMeter(self.Weight - _SlimeConfig.BasalWeightLossPerHour * hours)
 
@@ -659,6 +763,8 @@ method void React(string kind)
         _SoundService:PlaySound(_SlimeConfig.EatSoundRuid, 0.7)
     elseif kind == "wear" then
         _SoundService:PlaySound(_SlimeConfig.WearSoundRuid, 0.8)
+    elseif kind == "titleup" then
+        _SoundService:PlaySound(_SlimeConfig.TitleUpSoundRuid, 0.8)
     elseif kind == "pet" then
         _SoundService:PlaySound(_SlimeConfig.PetSoundRuid, 0.7)
     else
@@ -818,6 +924,11 @@ method void RequestMiniGameStart()
     -- 판 시작. 플레이어를 미니게임 전용 맵으로 보냅니다.
     self.MiniGameActive = true
     self.MiniGameTargetX = 0
+    -- 점수·버틴 시간은 서버가 잽니다. 클라가 보내는 값은 대조용.
+    self.miniStartTime = _UtilLogic.ElapsedSeconds
+    self.miniLastCatchTime = -1000
+    self.miniCatches = 0
+    self.miniIgnoredCatches = 0
 
     local moved = 0
     for _, user in ipairs(_UserService.UserEntities.Values) do
@@ -847,7 +958,20 @@ end
 
 @ExecSpace("Server")
 method void RequestMiniGameCatch()
-    -- 좋은 것 하나 받을 때마다. 점수는 클라가 세고, 효과는 서버가 넣습니다.
+    -- 좋은 것 하나 받을 때마다. **점수는 서버가 셉니다** (랭킹·코인의 근거).
+    -- 판이 안 돌 때, 또는 낙하물이 생길 수 없는 속도로 연달아 들어오면 무시합니다.
+    if not self.MiniGameActive then
+        return
+    end
+    local now = _UtilLogic.ElapsedSeconds
+    local minGap = _SlimeConfig.MiniGameSpawnIntervalMin * _SlimeConfig.MiniGameCatchMinGapRatio
+    if now - self.miniLastCatchTime < minGap then
+        self.miniIgnoredCatches = self.miniIgnoredCatches + 1
+        return
+    end
+    self.miniLastCatchTime = now
+    self.miniCatches = self.miniCatches + 1
+
     self.Fullness = self:ClampMeter(self.Fullness + _SlimeConfig.MiniGameCatchFullness)
     self.Mood = self:ClampMeter(self.Mood + _SlimeConfig.MiniGameCatchMood)
     self.Weight = self:ClampMeter(self.Weight + _SlimeConfig.MiniGameCatchWeight)
@@ -857,6 +981,24 @@ end
 @ExecSpace("Server")
 method void RequestMiniGameEnd(integer score, number survivedSeconds)
     -- 목숨이 다해 끝. 버틴 시간에 비례해 코인을 주고 집으로 돌려보냅니다.
+    -- score / survivedSeconds 는 클라가 센 값 -- **대조용으로만** 씁니다.
+    -- 판이 안 도는데 들어온 끝내기는 무시합니다 (반복 호출로 코인 벌기 방지).
+    if not self.MiniGameActive then
+        log_warning("[VRF] miniGame END ignored (not active) clientScore=" .. score)
+        return
+    end
+    local clientScore = score
+    local clientSurvived = survivedSeconds
+    score = self.miniCatches
+    survivedSeconds = _UtilLogic.ElapsedSeconds - self.miniStartTime
+    if survivedSeconds < 0 then
+        survivedSeconds = 0
+    end
+    if clientScore ~= score or math.abs(clientSurvived - survivedSeconds) > 3 then
+        log_warning("[VRF] miniGame END client/server mismatch client=" .. clientScore
+            .. "/" .. clientSurvived .. " server=" .. score .. "/" .. survivedSeconds
+            .. " ignoredCatches=" .. self.miniIgnoredCatches)
+    end
     self.MiniGameActive = false
     self.MiniGameTargetX = 0
     self.Weight = self:ClampMeter(self.Weight - _SlimeConfig.MiniGameEndWeightLoss)

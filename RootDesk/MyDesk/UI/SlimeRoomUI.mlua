@@ -44,6 +44,7 @@ property TextGUIRendererComponent coinText = "4f0f0015-1309-4c5d-9d97-64937e5627
 -- 구매 결과 피드백 (BuyTick 이 올라갈 때 한 번)
 property integer lastBuyTick = -1
 property number buyFlashLeft = 0
+-- 미니게임 패널 (게임방 탭에서 갱신)
 property SlimeMiniGame miniGame = "23ced45c-65fe-4fa8-9d62-289a742309a5"
 
 -- 미니게임 중에는 집 UI 를 통째로 가립니다 (전용 맵으로 넘어가 있으므로).
@@ -1038,7 +1039,9 @@ method boolean IsOverSlime()
     end
 
     -- 스프라이트 pivot 이 바닥이라 몸통 중심은 Position 보다 위에 있습니다.
-    local centerOffsetY = 0.26 * _SlimeConfig.BaseScale
+    -- 슬라임은 끝없이 자라므로(1.5~5.5배) 고정값이 아니라 **지금 크기**로 계산합니다.
+    local scale = slime.TransformComponent.Scale
+    local centerOffsetY = 0.26 * scale.y
     local wp = slime.TransformComponent.WorldPosition
     local screenPos = _UILogic:WorldToScreenPosition(Vector2(wp.x, wp.y + centerOffsetY))
     local uiPos = _UILogic:ScreenToUIPosition(screenPos)
@@ -1054,7 +1057,16 @@ method boolean IsOverSlime()
     end
 
     -- 매 프레임 호출되므로 여기서는 로그를 찍지 않습니다 (드래그 종료 시에만 요약).
-    return dx <= _SlimeConfig.DropHalfWidth and dy <= _SlimeConfig.DropHalfHeight
+    -- 판정 범위도 크기에 비례. 아주 작을 때는 놓기 힘들지 않게 최소 MinHitScaleRatio 배는 남깁니다.
+    local kx = scale.x / _SlimeConfig.RefScale
+    local ky = scale.y / _SlimeConfig.RefScale
+    if kx < _SlimeConfig.MinHitScaleRatio then
+        kx = _SlimeConfig.MinHitScaleRatio
+    end
+    if ky < _SlimeConfig.MinHitScaleRatio then
+        ky = _SlimeConfig.MinHitScaleRatio
+    end
+    return dx <= _SlimeConfig.DropHalfWidth * kx and dy <= _SlimeConfig.DropHalfHeight * ky
 end
 
 @ExecSpace("ClientOnly")

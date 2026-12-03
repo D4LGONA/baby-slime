@@ -33,6 +33,10 @@ property boolean awayShown = false
 -- 성장 상태 한 줄. 성장이 상태에 걸려 있는데 화면에 아무 말도 없으면
 -- "왜 안 커지지?" 를 알 방법이 없습니다 (재우기에서 똑같은 함정을 겪었습니다).
 property TextGUIRendererComponent growthText = "e74b4bd8-1b37-4392-8a1d-a78b66d2548d"
+-- 크기 칭호가 오를 때 한 번 반짝입니다. 처음 본 tick 은 축하가 아님(-1 = 아직 못 봄).
+property integer lastTitleUpTick = -1
+property number titleFlashLeft = 0
+property string shownGrowth = ""
 
 -- 미니게임 중에는 게이지와 타이틀을 가립니다.
 property Entity metersPanel = "3ba939d8-df83-4837-bc83-676dcd4a2333"
@@ -137,32 +141,59 @@ method void TickBgm()
 end
 
 @ExecSpace("ClientOnly")
-method void TickGrowth()
-    -- 지금 자라고 있는지, 안 자라면 왜 안 자라는지 한 줄로 알려줍니다.
+method void TickGrowth(number delta)
+    -- "칭호 · 크기" 한 줄 (예: "꼬마 슬라임 · 42cm"). "다 자람"은 없습니다 -- 끝없이 큽니다.
+    -- 성장이 멈췄거나 느리면 색과 문구로 알려줍니다 ("왜 안 커지지?"를 알 수 있게).
     if not isvalid(self.growthText) then
         return
     end
+    local g = _SlimeGameLogic
 
-    local rate = _SlimeGameLogic.GrowthRate
-    local pct = math.floor(rate * 100 + 0.5)
-    local grown = _SlimeGameLogic.GrowthHours / _SlimeConfig.FullGrownHours
-    if grown > 1 then
-        grown = 1
+    -- 칭호가 오른 순간 (서버의 TitleUpTick 이 증가). 접속 직후 처음 보는 값은 축하가 아님.
+    if self.lastTitleUpTick ~= g.TitleUpTick then
+        if self.lastTitleUpTick >= 0 then
+            self.titleFlashLeft = _SlimeConfig.TitleUpFlashSeconds
+            log("[VRF] HUD title up flash level=" .. g.TitleLevel .. " title=" .. g:TitleNameOf(g.TitleLevel))
+        end
+        self.lastTitleUpTick = g.TitleUpTick
     end
 
-    if grown >= 1 then
-        self.growthText.Text = "다 자랐어요"
-        self.growthText.FontColor = Color(0.62, 0.86, 0.55, 1)
+    local cm = math.floor(g:SizeCmOf(g.GrowthHours))
+    local title = g:TitleNameOf(g.TitleLevel)
+    local size = cm .. "cm"
+    if title ~= "" then
+        size = title .. " · " .. size
+    end
+
+    local rate = g.GrowthRate
+    local text = ""
+    local color = Color(0.72, 0.92, 0.65, 1)
+    if self.titleFlashLeft > 0 then
+        self.titleFlashLeft = self.titleFlashLeft - delta
+        text = "* " .. title .. "이 됐어요! *  " .. cm .. "cm"
+        -- 노랑 <-> 흰색으로 깜빡임
+        local blink = math.floor(self.titleFlashLeft * 4) % 2
+        if blink == 0 then
+            color = Color(1, 0.9, 0.35, 1)
+        else
+            color = Color(1, 1, 1, 1)
+        end
     elseif rate <= 0 then
-        self.growthText.Text = "성장 멈춤 - 돌봐주세요"
-        self.growthText.FontColor = Color(1, 0.45, 0.45, 1)
+        text = "성장 멈춤 - 돌봐주세요  " .. size
+        color = Color(1, 0.45, 0.45, 1)
     elseif rate < 0.75 then
-        self.growthText.Text = "성장 " .. pct .. "%  (" .. math.floor(grown * 100) .. "% 자람)"
-        self.growthText.FontColor = Color(1, 0.82, 0.42, 1)
+        text = "천천히 자라는 중  " .. size
+        color = Color(1, 0.82, 0.42, 1)
     else
-        self.growthText.Text = "쑥쑥 자라는 중  (" .. math.floor(grown * 100) .. "% 자람)"
-        self.growthText.FontColor = Color(0.72, 0.92, 0.65, 1)
+        text = "쑥쑥 자라는 중  " .. size
     end
+
+    -- 글자는 바뀔 때만 씁니다 (cm 는 1시간에 1 오르므로 대부분의 프레임은 그대로).
+    if text ~= self.shownGrowth then
+        self.shownGrowth = text
+        self.growthText.Text = text
+    end
+    self.growthText.FontColor = color
 end
 
 @ExecSpace("ClientOnly")
@@ -209,7 +240,7 @@ method void OnUpdate(number delta)
     end
 
     self:TickBgm()
-    self:TickGrowth()
+    self:TickGrowth(delta)
     self:TickAwayReport(delta)
     self:ApplyGauge(self.fillFullness, self.valFullness, _SlimeGameLogic.Fullness)
     self:ApplyGauge(self.fillHygiene, self.valHygiene, _SlimeGameLogic.Hygiene)
