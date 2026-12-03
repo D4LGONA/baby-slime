@@ -98,11 +98,6 @@ script SlimeConfig extends Logic
 	-- 금칙어 표 (Data/BannedWords.csv). 랭킹 표시 이름에서 가립니다
 	property string BannedWordsTableName = "BannedWords"
 
-	-- 랭킹 패널 윗변 위치 (화면 오른쪽 위 기준, 아래로 음수). 크기 판은 "크기 랭킹" 버튼 아래에 붙습니다
-	property number RankPanelTopY = -130
-
-	property number RankPanelTopYUnderButton = -225
-
 	-- 랭킹 이름 태그 한도 (저장소 규칙 64바이트, 한글 1자 = 3바이트)
 	property integer RankNameMaxBytes = 60
 

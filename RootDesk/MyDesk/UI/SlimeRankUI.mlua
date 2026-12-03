@@ -2,32 +2,27 @@
 script SlimeRankUI extends Component
 
 -- 화면 오른쪽 랭킹 패널 (클라 전용).
---   * 게임 탭(미니게임 중 아님)   -> 미니게임 판이 항상 보임
---   * 다른 탭                    -> 오른쪽 위 "크기 랭킹" 버튼으로 크기 판을 열고 닫음
+--   * 게임 탭(미니게임 중 아님)   -> 미니게임 판
+--   * 다른 탭                    -> 크기 판 (둘 다 항상 보임, 2026-12-03 사용자 요청)
 --   * 타이틀·이름 짓기·미니게임 중 -> 전부 숨김
 -- 데이터는 서버 SlimeRanking 이 @Sync JSON 으로 보내 줍니다. 여기서는 요청만 합니다
 -- (저장소 조회 횟수는 서버가 60초 캐시로 막습니다).
 
 property Entity rankRoot = "e7a51a28-7e9e-4f21-9da2-7116612d2757"
-property UITransformComponent rankTransform = "e7a51a28-7e9e-4f21-9da2-7116612d2757"
 property TextGUIRendererComponent rankTitle = "cdc45144-b01c-4e68-9c8e-beca8ae81484"
 property TextGUIRendererComponent rankMine = "5dd882c3-a48c-42bc-8bef-5fce91c40179"
 property TextGUIRendererComponent rankEmpty = "1f1884fe-15a8-4169-81d6-48334a810e4c"
-property ButtonComponent rankBtn = "50a93cff-7800-46e7-bea2-66b166b20182"
-property ButtonComponent rankClose = "48169dbe-3e06-4d44-bd37-16dba615cb05"
 
 property string mode = "none"
-property boolean sizeOpen = false
 property string shownKey = ""
 property number requestLeft = 0
 property integer lastBest = -1
 property table rowTexts = {}
-property table handlers = {}
 property table hideWhenOpen = {}
 
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
-    -- 줄(Row0~9)의 글자 컴포넌트를 미리 찾아 두고, 버튼을 연결합니다.
+    -- 줄(Row0~9)의 글자 컴포넌트를 미리 찾아 둡니다.
     self.rowTexts = {}
     if isvalid(self.rankRoot) then
         for i = 0, _SlimeConfig.RankShowCount - 1 do
@@ -43,15 +38,6 @@ method void OnBeginPlay()
         end
         self.rankRoot.Enable = false
     end
-    if isvalid(self.rankBtn) then
-        self.rankBtn.Entity.Enable = false
-        local h = self.rankBtn.Entity:ConnectEvent(ButtonClickEvent, function() self:ToggleSize() end)
-        table.insert(self.handlers, { e = self.rankBtn.Entity, h = h })
-    end
-    if isvalid(self.rankClose) then
-        local h = self.rankClose.Entity:ConnectEvent(ButtonClickEvent, function() self:ToggleSize() end)
-        table.insert(self.handlers, { e = self.rankClose.Entity, h = h })
-    end
     -- 이게 하나라도 켜져 있으면 랭킹을 숨깁니다 (타이틀·오프닝·이름 짓기·처음부터 다시 확인)
     self.hideWhenOpen = {}
     for _, name in ipairs({ "TitleRoot", "TitleIntro", "TitleName", "TitleConfirm" }) do
@@ -60,28 +46,7 @@ method void OnBeginPlay()
             table.insert(self.hideWhenOpen, e)
         end
     end
-    log("[VRF] SlimeRankUI ready rows=" .. #self.rowTexts .. " btn=" .. tostring(isvalid(self.rankBtn))
-        .. " blockers=" .. #self.hideWhenOpen)
-end
-
-@ExecSpace("ClientOnly")
-method void OnEndPlay()
-    for _, item in ipairs(self.handlers) do
-        if isvalid(item.e) then
-            item.e:DisconnectEvent(ButtonClickEvent, item.h)
-        end
-    end
-    self.handlers = {}
-end
-
-@ExecSpace("ClientOnly")
-method void ToggleSize()
-    -- "크기 랭킹" 버튼 / 닫기 버튼.
-    self.sizeOpen = not self.sizeOpen
-    if _SlimeConfig.UiVolume > 0 then
-        _SoundService:PlaySound(_SlimeConfig.TabSoundRuid, _SlimeConfig.UiVolume)
-    end
-    log("[VRF] rankUI size toggle open=" .. tostring(self.sizeOpen))
+    log("[VRF] SlimeRankUI ready rows=" .. #self.rowTexts .. " blockers=" .. #self.hideWhenOpen)
 end
 
 @ExecSpace("ClientOnly")
@@ -104,18 +69,13 @@ method void OnUpdate(number delta)
         return
     end
 
-    local blocked = self:Blocked()
-    local inGameRoom = (_SlimeGameLogic.CurrentRoom == "game")
     local want = "none"
-    if not blocked then
-        if inGameRoom then
+    if not self:Blocked() then
+        if _SlimeGameLogic.CurrentRoom == "game" then
             want = "mini"
-        elseif self.sizeOpen then
+        else
             want = "size"
         end
-    end
-    if isvalid(self.rankBtn) then
-        self.rankBtn.Entity.Enable = (not blocked) and (not inGameRoom)
     end
 
     if want ~= self.mode then
@@ -158,17 +118,6 @@ method void SetMode(string m)
         else
             self.rankTitle.Text = "크기 랭킹"
         end
-    end
-    if isvalid(self.rankClose) then
-        self.rankClose.Entity.Enable = (m == "size")
-    end
-    -- 게임 탭에는 "크기 랭킹" 버튼이 없으므로 그 자리까지 올립니다.
-    if isvalid(self.rankTransform) then
-        local y = _SlimeConfig.RankPanelTopY
-        if m == "size" then
-            y = _SlimeConfig.RankPanelTopYUnderButton
-        end
-        self.rankTransform.anchoredPosition = Vector2(self.rankTransform.anchoredPosition.x, y)
     end
     log("[VRF] rankUI show board=" .. m)
 end

@@ -23,7 +23,7 @@
 | 방·트레이·드래그·상점 | `@Component` | `MyDesk/UI/SlimeRoomUI.mlua` | 탭 6개(밥/샤워/잠/꾸미기/게임/상점). 슬롯은 빈 껍데기(트레이 12칸·상점 18칸) — CSV가 채움. **상점은 물건이 칸보다 많으면 첫 칸을 `Clone`해 늘림**(2026-12-03, 전에는 넘친 왕관 2개가 조용히 빠졌음). 밥/샤워 트레이는 아직 12칸 고정. **가로 끌기=스크롤 / 세로 끌기=집기**(문턱 22px), **상점은 탭=구매**. ⚠️ 방을 추가하면 `TrayOf`에도 넣어야 함 — 빠지면 조용히 밥 트레이가 와서 슬롯이 전부 (0,0)에 겹침 |
 | 재고·구매 | `@Logic` (SlimeGameLogic 내) | `MyDesk/Game/SlimeGameLogic.mlua` | `@Sync string StockJson`(JSON 한 줄). `SyncTable`이 없어서 이렇게. 소모품/도구는 CSV `mode`에서 파생 |
 | 저장·오프라인 정산 | `@Logic` | `MyDesk/Game/SlimeSave.mlua` | `_DataStorageService`. 입장 시 로드 / 2분 자동저장 / 퇴장 시 블로킹. **첫 방문은 errorCode 0 + 값 nil 로도 옴** — 둘 다 막아야 저장이 영구히 꺼지지 않음 |
-| 랭킹 | `@Logic` (서버) + `@Component` (UI) | `MyDesk/Ranking/SlimeRanking.mlua` · `MyDesk/UI/SlimeRankUI.mlua` | `SortableDataStorage` 직접 (`rank_size` cm · `rank_mini` 점수). 키 = 프로필 코드, **태그 = 표시 이름**(조회 결과에 돌아옴 — 이름 따로 저장 안 함). 등록은 `SlimeSave` 로드 직후·Flush·미니게임 끝에서 **오를 때만**, 조회는 화면을 볼 때 + 60초 캐시 → `@Sync` JSON. 화면은 `SlimeHUD.ui` 의 `RankRoot`(오른쪽) — 게임 탭 = 미니게임 판, 다른 탭 = "크기 랭킹" 버튼 |
+| 랭킹 | `@Logic` (서버) + `@Component` (UI) | `MyDesk/Ranking/SlimeRanking.mlua` · `MyDesk/UI/SlimeRankUI.mlua` | `SortableDataStorage` 직접 (`rank_size` cm · `rank_mini` 점수). 키 = 프로필 코드, **태그 = 표시 이름**(조회 결과에 돌아옴 — 이름 따로 저장 안 함). 등록은 `SlimeSave` 로드 직후·Flush·미니게임 끝에서 **오를 때만**, 조회는 화면을 볼 때 + 60초 캐시 → `@Sync` JSON. 화면은 `SlimeHUD.ui` 의 `RankRoot`(오른쪽) — 게임 탭 = 미니게임 판, 다른 탭 = 크기 판 (둘 다 항상 보임) |
 | 미니게임 | `@Component` (UI) | `MyDesk/UI/SlimeMiniGame.mlua` | 목숨 3개·시간 무제한·코인. 낙하물은 UI 스프라이트 풀 10개, **끄지 않고 투명도로** 숨김. **점수·버틴 시간은 서버가 셈**(M4) — 클라가 보내는 값은 대조 로그용, 판 밖 끝내기·받기 연타는 무시 |
 | 플레이어 | `Global/DefaultPlayer.model` 값 override | — | 아바타·조작 비활성, 카메라 정중앙(`cameraScreen 0.5,0.5`) |
 
