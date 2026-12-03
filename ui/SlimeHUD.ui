@@ -20907,11 +20907,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 190.0,
+                "x": 193.0,
                 "y": 60.0
               },
               "OffsetMin": {
-                "x": -190.0,
+                "x": -193.0,
                 "y": -60.0
               },
               "Pivot": {
@@ -20919,7 +20919,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 380.0,
+                "x": 386.0,
                 "y": 120.0
               },
               "UIMode": 1,
@@ -20963,7 +20963,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "96528a8eac5242769ce4e9206ec42e44"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -20981,9 +20981,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.7882353,
-                "g": 0.7647059,
-                "b": 0.9411765,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -21014,7 +21014,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -21097,8 +21097,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 100,
+                "right": 16,
                 "top": 0,
                 "bottom": 0
               },
@@ -21440,11 +21440,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 80.0,
+                "x": 50.0,
                 "y": 60.0
               },
               "OffsetMin": {
-                "x": -380.0,
+                "x": -350.0,
                 "y": -60.0
               },
               "Pivot": {
@@ -21452,7 +21452,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 460.0,
+                "x": 400.0,
                 "y": 120.0
               },
               "UIMode": 1,
@@ -21496,7 +21496,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "2c231fe5559148d48daf1bcfb21efd30"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -21514,9 +21514,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.545098066,
-                "g": 0.7647059,
-                "b": 0.2901961,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -21547,7 +21547,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -21630,8 +21630,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 96,
+                "right": 16,
                 "top": 0,
                 "bottom": 0
               },
@@ -24911,11 +24911,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 600.0,
+                "x": 630.0,
                 "y": 130.0
               },
               "OffsetMin": {
-                "x": -600.0,
+                "x": -630.0,
                 "y": 30.0
               },
               "Pivot": {
@@ -24923,7 +24923,7 @@
                 "y": 0.0
               },
               "RectSize": {
-                "x": 1200.0,
+                "x": 1260.0,
                 "y": 100.0
               },
               "UIMode": 1,
@@ -25002,20 +25002,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -405.0,
-                "y": 45.0
+                "x": -425.0,
+                "y": 44.0
               },
               "OffsetMin": {
-                "x": -595.0,
-                "y": -45.0
+                "x": -625.0,
+                "y": -44.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 190.0,
-                "y": 90.0
+                "x": 200.0,
+                "y": 88.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -25025,7 +25025,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -500.0,
+                "x": -525.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -25034,7 +25034,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -500.0,
+                "x": -525.0,
                 "y": 50.0,
                 "z": 0.0
               },
@@ -25058,7 +25058,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "261d01f937d54be9a6354614155acd8d"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -25076,9 +25076,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.9607843,
-                "g": 0.6509804,
-                "b": 0.137254909,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -25109,7 +25109,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -25192,8 +25192,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 70,
+                "right": 12,
                 "top": 0,
                 "bottom": 0
               },
@@ -25251,20 +25251,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -205.0,
-                "y": 45.0
+                "x": -215.0,
+                "y": 44.0
               },
               "OffsetMin": {
-                "x": -395.0,
-                "y": -45.0
+                "x": -415.0,
+                "y": -44.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 190.0,
-                "y": 90.0
+                "x": 200.0,
+                "y": 88.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -25274,7 +25274,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -300.0,
+                "x": -315.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -25283,7 +25283,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -300.0,
+                "x": -315.0,
                 "y": 50.0,
                 "z": 0.0
               },
@@ -25307,7 +25307,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "648b578d0da841e69130051d940803ae"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -25325,9 +25325,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.309803933,
-                "g": 0.7647059,
-                "b": 0.968627453,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -25358,7 +25358,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -25441,8 +25441,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 70,
+                "right": 12,
                 "top": 0,
                 "bottom": 0
               },
@@ -25501,19 +25501,19 @@
               "MobileOnly": false,
               "OffsetMax": {
                 "x": -5.0,
-                "y": 45.0
+                "y": 44.0
               },
               "OffsetMin": {
-                "x": -195.0,
-                "y": -45.0
+                "x": -205.0,
+                "y": -44.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 190.0,
-                "y": 90.0
+                "x": 200.0,
+                "y": 88.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -25523,7 +25523,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -100.0,
+                "x": -105.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -25532,7 +25532,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -100.0,
+                "x": -105.0,
                 "y": 50.0,
                 "z": 0.0
               },
@@ -25556,7 +25556,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "b45e4b31ec314535ab7f9c21b1026595"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -25574,9 +25574,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.7882353,
-                "g": 0.7647059,
-                "b": 0.9411765,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -25607,7 +25607,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -25690,8 +25690,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 70,
+                "right": 12,
                 "top": 0,
                 "bottom": 0
               },
@@ -25749,20 +25749,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 395.0,
-                "y": 45.0
+                "x": 415.0,
+                "y": 44.0
               },
               "OffsetMin": {
-                "x": 205.0,
-                "y": -45.0
+                "x": 215.0,
+                "y": -44.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 190.0,
-                "y": 90.0
+                "x": 200.0,
+                "y": 88.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -25772,7 +25772,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 300.0,
+                "x": 315.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -25781,7 +25781,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 300.0,
+                "x": 315.0,
                 "y": 50.0,
                 "z": 0.0
               },
@@ -25805,7 +25805,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "c3283fd58fc3455a96eee1b455b5b5ee"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -25823,9 +25823,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.545098066,
-                "g": 0.7647059,
-                "b": 0.2901961,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -25856,7 +25856,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -25939,8 +25939,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 70,
+                "right": 12,
                 "top": 0,
                 "bottom": 0
               },
@@ -25998,20 +25998,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 595.0,
-                "y": 45.0
+                "x": 625.0,
+                "y": 44.0
               },
               "OffsetMin": {
-                "x": 405.0,
-                "y": -45.0
+                "x": 425.0,
+                "y": -44.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 190.0,
-                "y": 90.0
+                "x": 200.0,
+                "y": 88.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -26021,7 +26021,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 500.0,
+                "x": 525.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -26030,7 +26030,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 500.0,
+                "x": 525.0,
                 "y": 50.0,
                 "z": 0.0
               },
@@ -26054,7 +26054,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "009641bb70fa43c284a8cab1406e900d"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -26072,9 +26072,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.98,
-                "g": 0.84,
-                "b": 0.42,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -26105,7 +26105,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -26188,8 +26188,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 70,
+                "right": 12,
                 "top": 0,
                 "bottom": 0
               },
@@ -26247,20 +26247,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 195.0,
-                "y": 45.0
+                "x": 205.0,
+                "y": 44.0
               },
               "OffsetMin": {
                 "x": 5.0,
-                "y": -45.0
+                "y": -44.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 190.0,
-                "y": 90.0
+                "x": 200.0,
+                "y": 88.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -26270,7 +26270,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 100.0,
+                "x": 105.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -26279,7 +26279,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 100.0,
+                "x": 105.0,
                 "y": 50.0,
                 "z": 0.0
               },
@@ -26303,7 +26303,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "90b4ed877da94f59b9ac977803f32417"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -26321,9 +26321,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.96,
-                "g": 0.72,
-                "b": 0.9,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -26354,7 +26354,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -26437,8 +26437,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 70,
+                "right": 12,
                 "top": 0,
                 "bottom": 0
               },
@@ -53873,11 +53873,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 350.0,
+                "x": 380.0,
                 "y": 382.0
               },
               "OffsetMin": {
-                "x": -350.0,
+                "x": -380.0,
                 "y": 312.0
               },
               "Pivot": {
@@ -53885,7 +53885,7 @@
                 "y": 0.0
               },
               "RectSize": {
-                "x": 700.0,
+                "x": 760.0,
                 "y": 70.0
               },
               "UIMode": 1,
@@ -53964,20 +53964,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -125.0,
-                "y": 35.0
+                "x": -130.0,
+                "y": 33.0
               },
               "OffsetMin": {
-                "x": -335.0,
-                "y": -35.0
+                "x": -370.0,
+                "y": -33.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 210.0,
-                "y": 70.0
+                "x": 240.0,
+                "y": 66.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -53987,7 +53987,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -230.0,
+                "x": -250.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -53996,7 +53996,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -230.0,
+                "x": -250.0,
                 "y": 35.0,
                 "z": 0.0
               },
@@ -54020,7 +54020,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "9907c070cb6447b1b1370763fc70ee7c"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -54038,9 +54038,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.98,
-                "g": 0.84,
-                "b": 0.42,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -54071,7 +54071,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -54154,8 +54154,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 56,
+                "right": 10,
                 "top": 0,
                 "bottom": 0
               },
@@ -54213,20 +54213,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 105.0,
-                "y": 35.0
+                "x": 120.0,
+                "y": 33.0
               },
               "OffsetMin": {
-                "x": -105.0,
-                "y": -35.0
+                "x": -120.0,
+                "y": -33.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 210.0,
-                "y": 70.0
+                "x": 240.0,
+                "y": 66.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -54269,7 +54269,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "67d6db371d2d46689a187e38f18aa26a"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -54287,9 +54287,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.98,
-                "g": 0.84,
-                "b": 0.42,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -54320,7 +54320,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -54403,8 +54403,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 56,
+                "right": 10,
                 "top": 0,
                 "bottom": 0
               },
@@ -54462,20 +54462,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 335.0,
-                "y": 35.0
+                "x": 370.0,
+                "y": 33.0
               },
               "OffsetMin": {
-                "x": 125.0,
-                "y": -35.0
+                "x": 130.0,
+                "y": -33.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 210.0,
-                "y": 70.0
+                "x": 240.0,
+                "y": 66.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -54485,7 +54485,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 230.0,
+                "x": 250.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -54494,7 +54494,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 230.0,
+                "x": 250.0,
                 "y": 35.0,
                 "z": 0.0
               },
@@ -54518,7 +54518,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "3d6bcc9c24a84a9b8b31fcf009eeeb75"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -54536,9 +54536,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.98,
-                "g": 0.84,
-                "b": 0.42,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -54569,7 +54569,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -54652,8 +54652,8 @@
               "Overflow": 0,
               "OverrideSorting": false,
               "Padding": {
-                "left": 0,
-                "right": 0,
+                "left": 56,
+                "right": 10,
                 "top": 0,
                 "bottom": 0
               },

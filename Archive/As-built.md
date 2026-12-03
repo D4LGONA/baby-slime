@@ -24,6 +24,7 @@
 | 재고·구매 | `@Logic` (SlimeGameLogic 내) | `MyDesk/Game/SlimeGameLogic.mlua` | `@Sync string StockJson`(JSON 한 줄). `SyncTable`이 없어서 이렇게. 소모품/도구는 CSV `mode`에서 파생 |
 | 저장·오프라인 정산 | `@Logic` | `MyDesk/Game/SlimeSave.mlua` | `_DataStorageService`. 입장 시 로드 / 2분 자동저장 / 퇴장 시 블로킹. **첫 방문은 errorCode 0 + 값 nil 로도 옴** — 둘 다 막아야 저장이 영구히 꺼지지 않음 |
 | 랭킹 | `@Logic` (서버) + `@Component` (UI) | `MyDesk/Ranking/SlimeRanking.mlua` · `MyDesk/UI/SlimeRankUI.mlua` | `SortableDataStorage` 직접 (`rank_size` cm · `rank_mini` 점수). 키 = 프로필 코드, **태그 = 표시 이름**(조회 결과에 돌아옴 — 이름 따로 저장 안 함). 등록은 `SlimeSave` 로드 직후·Flush·미니게임 끝에서 **오를 때만**, 조회는 화면을 볼 때 + 60초 캐시 → `@Sync` JSON. 화면은 `SlimeHUD.ui` 의 `RankRoot`(오른쪽) — 게임 탭 = 미니게임 판, 다른 탭 = 크기 판 (둘 다 항상 보임) |
+| 버튼 그림 (M4) | 사용자 업로드 sprite 12장 | `ui/SlimeHUD.ui` `RoomTabs/Tab*` · `ShopCats/Btn*` · `SleepPanel/BtnLight` · `GamePanel/BtnStart` | 원본 `Art/BabySlime_UI_12/Art/UI/`, 자르고 줄인 업로드본 `Art/BabySlime_UI_12/game/`. 9-slice 없이 **Simple + 그림 비율 크기**(탭 200×88, 분류 240×66, 불 386×120, 시작 400×120), 색 흰색, 글자는 `Padding.left` 로 아이콘 오른쪽. 불 버튼 그림은 `SlimeConfig.LightOn/OffButtonRuid` 로 `SlimeRoomUI` 가 상태 바뀔 때만 교체. 안 고른 상점 분류는 `ShopCatOffTint` |
 | 미니게임 | `@Component` (UI) | `MyDesk/UI/SlimeMiniGame.mlua` | 목숨 3개·시간 무제한·코인. 낙하물은 UI 스프라이트 풀 10개, **끄지 않고 투명도로** 숨김. **점수·버틴 시간은 서버가 셈**(M4) — 클라가 보내는 값은 대조 로그용, 판 밖 끝내기·받기 연타는 무시 |
 | 플레이어 | `Global/DefaultPlayer.model` 값 override | — | 아바타·조작 비활성, 카메라 정중앙(`cameraScreen 0.5,0.5`) |
 
@@ -43,6 +44,13 @@
 | **껐다 켜는 UI는 켜지는 프레임에 이전 그림을 한 번 내보냄** (좌표 값은 정상) | 풀링되는 UI는 `Enable` 토글 금지 — 투명도로 숨기고 `RaycastTarget=false`. 상세 `Docs/BabySlime-EngineeringNotes.md` §2.8 | 1 | 12-01 |
 
 ## 로그
+
+### 2026-12-03 M4 Phase 3 — 버튼 그림 12장 적용 (⏳ 보기 사용자 확인 대기)
+
+- 원본은 가로 1800~2200px + 바깥에 아주 옅은 픽셀 → alpha>16 기준으로 자르고 높이 180/140/240px 로 줄여 업로드(장당 60~180KB).
+- 업로드는 presigned URL 로 PUT 후, 완료 호출에는 **쿼리 없는 URL** 만 넘겨도 됨(긴 토큰을 다시 보낼 필요 없음).
+- 버튼이 그림 비율과 거의 같아 9-slice 대신 Simple + 비율 맞춘 크기. 글자는 같은 엔티티의 `TextGUIRendererComponent.Padding.left` 로 아이콘 오른쪽 영역에 둠(자식 엔티티 추가 없이, 기존 UUID 바인딩 유지).
+- 상점 분류의 "고른 칸 노랑 칠"은 그림 위에서 탁해져 → 고른 칸 = 흰색(그림 그대로), 나머지 = `ShopCatOffTint`.
 
 ### 2026-12-03 M4 Phase 2 — 랭킹 (⏳ 화면 사용자 확인 대기)
 

@@ -20,6 +20,7 @@ property Entity trayBath = "aec97b20-8a96-4e01-b7a6-d4b050f9f308"
 property Entity sleepPanel = "4d500762-0d94-46ca-b5c3-1fa949cf72ec"
 property ButtonComponent btnLight = "cb4c205d-f667-4a50-bf54-6fac23990c43"
 property TextGUIRendererComponent lightLabel = "cb4c205d-f667-4a50-bf54-6fac23990c43"
+property any lastLightsOff = nil
 -- 체력은 시간당으로 차서 1분을 봐도 게이지가 안 움직입니다. 그래서
 -- "지금 차고 있다"를 글자로 알려줘야 고장난 걸로 오해하지 않습니다.
 property TextGUIRendererComponent sleepStatus = "1b310c62-29da-4363-aad6-2afd5a5dde25"
@@ -375,7 +376,7 @@ end
 
 @ExecSpace("ClientOnly")
 method void PaintShopCats()
-    -- 고른 작은 탭만 진하게.
+    -- 고른 작은 탭은 그림 그대로, 나머지는 흐리게.
     local pairsList = { { self.btnCatFood, "food" }, { self.btnCatDeco, "deco" }, { self.btnCatFurniture, "furniture" } }
     for _, p in ipairs(pairsList) do
         local btn = p[1]
@@ -383,9 +384,9 @@ method void PaintShopCats()
             local r = btn.Entity.SpriteGUIRendererComponent
             if r ~= nil then
                 if p[2] == self.shopCat then
-                    r.Color = Color(0.98, 0.84, 0.42, 1)
+                    r.Color = Color(1, 1, 1, 1)
                 else
-                    r.Color = Color(0.98, 0.93, 0.78, 0.75)
+                    r.Color = _SlimeConfig.ShopCatOffTint
                 end
             end
         end
@@ -827,12 +828,18 @@ method void OnUpdate(number delta)
     end
 
     -- 불 스위치 라벨을 실제 상태에 맞춥니다.
-    if isvalid(self.lightLabel) then
+    if isvalid(self.lightLabel) and self.lastLightsOff ~= _SlimeGameLogic.LightsOff then
+        -- 바뀔 때만: 글자와 램프 그림(켜짐/꺼짐)을 실제 상태에 맞춥니다.
+        self.lastLightsOff = _SlimeGameLogic.LightsOff
+        local r = self.lightLabel.Entity.SpriteGUIRendererComponent
         if _SlimeGameLogic.LightsOff then
             self.lightLabel.Text = "불 켜기"
+            if r ~= nil then r.ImageRUID = DataRef(_SlimeConfig.LightOffButtonRuid) end
         else
             self.lightLabel.Text = "불 끄기"
+            if r ~= nil then r.ImageRUID = DataRef(_SlimeConfig.LightOnButtonRuid) end
         end
+        log("[VRF] light button art off=" .. tostring(self.lastLightsOff))
     end
 
     -- 체력은 **시간당**으로 차서 게이지가 1분을 봐도 안 움직입니다.
