@@ -190,6 +190,11 @@ method void OnBeginPlay()
             table.insert(self.dragHandlers, { ent = btn.Entity, ev = ButtonClickEvent, h = h })
         end
     end
+    -- [가구] 는 아직 팔 게 없어 "곧 열려요" 만 뜹니다. 출시본에선 버튼째 숨깁니다 (Config 로 켜기).
+    if isvalid(self.btnCatFurniture) then
+        self.btnCatFurniture.Entity.Enable = _SlimeConfig.ShopFurnitureTabEnabled
+    end
+    log("[VRF] shop furniture tab enabled=" .. tostring(_SlimeConfig.ShopFurnitureTabEnabled))
     local shopCount = self:BuildShopTray()
     self:BuildDecoTray()
 
@@ -365,6 +370,9 @@ end
 method void SetShopCat(string cat)
     -- 상점 안의 작은 탭 전환.
     if cat == self.shopCat then
+        return
+    end
+    if cat == "furniture" and not _SlimeConfig.ShopFurnitureTabEnabled then
         return
     end
     self.shopCat = cat

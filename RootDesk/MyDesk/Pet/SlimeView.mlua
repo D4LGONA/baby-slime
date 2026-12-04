@@ -157,9 +157,11 @@ method void ApplyScale()
     -- 다 자란 펫이 아기 그림자 위에 떠 있게 됩니다.
     local body = self.Entity.KinematicbodyComponent
     if body ~= nil then
-        local k = sizeScale / _SlimeConfig.RefScale
+        -- 몸과 똑같이 키우면 최대 크기에서 그림자가 아래 아이템 목록까지 덮습니다.
+        -- 제곱근 비슷하게(ShadowGrowthPower) 덜 커지게 합니다.
+        local k = (sizeScale / _SlimeConfig.RefScale) ^ _SlimeConfig.ShadowGrowthPower
         body.ShadowSize = Vector2(0.7 * k * width * squashX, 0.3 * k)
-    end
+        body.ShadowColor = _SlimeConfig.ShadowColor    end
 end
 
 @ExecSpace("ServerOnly")
@@ -456,7 +458,7 @@ method void OnUpdate(number delta)
     self:ApplyMiniGameMove(delta)
 
     self.vrfLogTimer = self.vrfLogTimer + delta
-    if self.vrfLogTimer >= 2 then
+    if _SlimeConfig.VerboseLogs and self.vrfLogTimer >= 2 then
         self.vrfLogTimer = 0
         local s = self.Entity.TransformComponent.Scale
         log("[VRF] slimeView scale=" .. s.x .. "," .. s.y)

@@ -3,6 +3,12 @@ script SlimeConfig extends Logic
 
 	property number TimeScale = 1
 
+	-- 2초마다 상태·크기·게이지를 찍는 확인용 로그. 출시본은 false, 디버깅할 때만 true.
+	property boolean VerboseLogs = false
+
+	-- 상점의 [가구] 작은 탭. 가구 배치(로드맵 M5)가 생기면 true.
+	property boolean ShopFurnitureTabEnabled = false
+
 	property number DecayFullnessPerHour = 8.33
 
 	property number DecayHygienePerHour = 4.17
@@ -80,6 +86,13 @@ script SlimeConfig extends Logic
 	-- 아주 작을 때(1.5배)도 먹이 놓기·미니게임 받기가 너무 어렵지 않게,
 	-- 판정 범위는 기준 크기 판정의 이 배수 아래로 줄이지 않습니다
 	property number MinHitScaleRatio = 0.7
+
+	-- 그림자는 몸만큼 커지지 않게 합니다: (지금 크기 / 기준 크기) ^ 이 값.
+	-- 1 이면 몸과 똑같이 커짐(최대 크기에서 아이템 목록까지 덮음). 0.6 이면 최대 크기에서 기준의 약 1.4배
+	property number ShadowGrowthPower = 0.6
+
+	-- 그림자 색 (엔진 기본은 0.3 회색 · 진하기 0.8 -- 큰 슬라임에선 너무 진함)
+	property Color ShadowColor = Color(0.3, 0.25, 0.25, 0.45)
 
 	-- ===== 랭킹 (M4 Phase 2) =====
 	-- 판 이름 (SortableDataStorage). 바꾸면 새 빈 판이 됩니다 -- 출시 후엔 건드리지 말 것
@@ -244,8 +257,8 @@ script SlimeConfig extends Logic
 
 	property number WearPopAmount = 0.18
 
-	-- 크기 칭호가 오를 때 (예: 아기 -> 꼬마). 임시로 구매 성공음 -- 귀로 듣고 바꿀 것
-	property string TitleUpSoundRuid = "718526843e9841ccb649cb4b45583c0a"
+	-- 크기 칭호가 오를 때 (예: 아기 -> 꼬마). 밝고 화려한 레벨업 효과음 (약 3.4초)
+	property string TitleUpSoundRuid = "51c0090fe47b4331ab9b936dbce94fbd"
 
 	-- 칭호가 오를 때 HUD 성장 문구가 반짝이는 시간(초)
 	property number TitleUpFlashSeconds = 3

@@ -667,7 +667,7 @@ method void OnUpdate(number delta)
     end
 
     self.vrfLogTimer = self.vrfLogTimer + delta
-    if self.vrfLogTimer >= 2 then
+    if _SlimeConfig.VerboseLogs and self.vrfLogTimer >= 2 then
         self.vrfLogTimer = 0
         log("[VRF] meters full=" .. self.Fullness .. " hyg=" .. self.Hygiene
             .. " mood=" .. self.Mood .. " energy=" .. self.Energy

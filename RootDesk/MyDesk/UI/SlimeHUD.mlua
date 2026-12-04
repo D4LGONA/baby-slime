@@ -250,7 +250,7 @@ method void OnUpdate(number delta)
     self:ApplyGauge(self.fillEnergy, self.valEnergy, _SlimeGameLogic.Energy)
 
     self.vrfLogTimer = self.vrfLogTimer + delta
-    if self.vrfLogTimer >= 2 then
+    if _SlimeConfig.VerboseLogs and self.vrfLogTimer >= 2 then
         self.vrfLogTimer = 0
         local w = -1
         if isvalid(self.fillFullness) then
