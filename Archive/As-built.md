@@ -46,6 +46,14 @@
 
 ## 로그
 
+### 2026-12-07 M4 Phase 3 — 2차 그림 적용 (⏳ 보기 사용자 확인 대기)
+- 사용자 그림 `Art/BabySlime_UI_2nd_7/` → 잘라서 `game/` 에 9장 업로드(계정 저장소). RUID는 `SlimeConfig`(RoomBgMiniGame · RankRow*/RankMedal* · CursorRuid/Offset), 게시판·리본 RUID만 SlimeHUD UI 파일에 박힘.
+- 미니게임 맵: `map/minigame.map` 에 `RoomBackdrop`(slimeroom 과 같은 값) 추가 → `PaintOneBackground` 의 "minigame" 키가 이제 그림을 씀.
+- 랭킹: `RankRoot` 460×560 게시판, 줄 `Row0~9` 에 띠 SpriteGUIRenderer + `Medal` 자식. `SlimeRankUI` 가 1~3위 메달/숫자 전환, `item.me` 면 연두 띠.
+- 결과 창: 상태창 크림 패널 + 시작 버튼 그림.
+- 커서: `SlimeHUD.OnBeginPlay`(PC만) `_InputService:SetCursor`.
+- 참고: 새 RUID UI 그림은 처음 뜰 때 1초쯤 늦게 보임(로딩). 실패 아님.
+
 ### 2026-12-03 M4 Phase 3 — 버튼 그림 12장 적용 (⏳ 보기 사용자 확인 대기)
 
 - 원본은 가로 1800~2200px + 바깥에 아주 옅은 픽셀 → alpha>16 기준으로 자르고 높이 180/140/240px 로 줄여 업로드(장당 60~180KB).

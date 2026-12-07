@@ -22135,7 +22135,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "830c93c7ff5942959461a73644eb7ec7"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -22153,10 +22153,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.06,
-                "g": 0.06,
-                "b": 0.12,
-                "a": 0.85
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -22288,9 +22288,9 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
+                "r": 0.357,
+                "g": 0.251,
+                "b": 0.196,
                 "a": 1.0
               },
               "FontSize": 38.0,
@@ -22425,11 +22425,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 140.0,
+                "x": 150.0,
                 "y": -15.0
               },
               "OffsetMin": {
-                "x": -140.0,
+                "x": -150.0,
                 "y": -105.0
               },
               "Pivot": {
@@ -22437,7 +22437,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 280.0,
+                "x": 300.0,
                 "y": 90.0
               },
               "UIMode": 1,
@@ -22481,7 +22481,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "2860136c06ab075439721c027de365af"
+                "DataId": "2c231fe5559148d48daf1bcfb21efd30"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -22499,9 +22499,9 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.545098066,
-                "g": 0.7647059,
-                "b": 0.2901961,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
               "DropShadow": false,
@@ -22532,7 +22532,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -54911,7 +54911,7 @@
               },
               "OffsetMin": {
                 "x": -500.0,
-                "y": -670.0
+                "y": -690.0
               },
               "Pivot": {
                 "x": 1.0,
@@ -54919,7 +54919,7 @@
               },
               "RectSize": {
                 "x": 460.0,
-                "y": 540.0
+                "y": 560.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -54962,7 +54962,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "c81439d2d7614c2bab37121908d8d851"
+                "DataId": "8f7f9fb13c0343798e14b13ffc22eae7"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -55057,20 +55057,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 210.0,
-                "y": -14.0
+                "x": 165.0,
+                "y": -16.0
               },
               "OffsetMin": {
-                "x": -210.0,
-                "y": -70.0
+                "x": -165.0,
+                "y": -75.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 420.0,
-                "y": 56.0
+                "x": 330.0,
+                "y": 59.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -55081,7 +55081,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -14.0
+                "y": -16.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -55090,7 +55090,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -14.0,
+                "y": -16.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -55115,12 +55115,12 @@
               "FaceDilate": 0.0,
               "Font": "Bazzi",
               "FontColor": {
-                "r": 0.42,
-                "g": 0.29,
-                "b": 0.184,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
               },
-              "FontSize": 30.0,
+              "FontSize": 28.0,
               "FontStyle": 1,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -55157,7 +55157,157 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": "13c8e4013c9243a8b0566a2f8f43cfaa"
+                "DataId": "144295751b36474fa70aacdad34212f3"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "e64104f1-0c4e-46c9-9c3d-eff35b9f93b9",
+        "path": "/ui/SlimeHUD/RankRoot/Row0",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Row0",
+          "path": "/ui/SlimeHUD/RankRoot/Row0",
+          "nameEditable": true,
+          "enable": false,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 1,
+          "pathConstraints": "////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UIEmpty",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uiempty",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 3,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 200.0,
+                "y": -84.0
+              },
+              "OffsetMin": {
+                "x": -200.0,
+                "y": -122.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "RectSize": {
+                "x": 400.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -84.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -230.0,
+                "y": -84.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -55209,98 +55359,8 @@
               "OutlineWidth": 3.0,
               "RaycastTarget": false,
               "Type": 1,
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
-        "id": "e64104f1-0c4e-46c9-9c3d-eff35b9f93b9",
-        "path": "/ui/SlimeHUD/RankRoot/Row0",
-        "componentNames": "MOD.Core.UITransformComponent",
-        "jsonString": {
-          "name": "Row0",
-          "path": "/ui/SlimeHUD/RankRoot/Row0",
-          "nameEditable": true,
-          "enable": false,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 1,
-          "pathConstraints": "////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UIEmpty",
-            "sub_entity_id": null,
-            "root_entity_id": null,
-            "replaced_model_id": null
-          },
-          "modelId": "uiempty",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "ActivePlatform": 255,
-              "AlignmentOption": 3,
-              "AnchorsMax": {
-                "x": 0.5,
-                "y": 1.0
-              },
-              "AnchorsMin": {
-                "x": 0.5,
-                "y": 1.0
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": 220.0,
-                "y": -70.0
-              },
-              "OffsetMin": {
-                "x": -220.0,
-                "y": -108.0
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 1.0
-              },
-              "RectSize": {
-                "x": 440.0,
-                "y": 38.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 0.0,
-                "y": -70.0
-              },
-              "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-              },
-              "Position": {
-                "x": -230.0,
-                "y": -70.0,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "ZRotation": 0.0,
-              "Enable": true
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -55343,11 +55403,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -55355,7 +55415,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -55366,7 +55426,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -55375,7 +55435,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -55406,7 +55466,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -55538,11 +55598,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -55550,7 +55610,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -55561,7 +55621,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -55570,7 +55630,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -55601,7 +55661,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -55733,11 +55793,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -55756,7 +55816,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -55765,7 +55825,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -55796,7 +55856,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -55894,7 +55954,7 @@
       {
         "id": "a20dc665-7464-494b-9ae0-1aebc674f1ce",
         "path": "/ui/SlimeHUD/RankRoot/Row1",
-        "componentNames": "MOD.Core.UITransformComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "Row1",
           "path": "/ui/SlimeHUD/RankRoot/Row1",
@@ -55928,19 +55988,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": -110.0
+                "x": 200.0,
+                "y": -124.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": -148.0
+                "x": -200.0,
+                "y": -162.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -55952,7 +56012,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -110.0
+                "y": -124.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -55961,7 +56021,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -110.0,
+                "y": -124.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -55977,6 +56037,66 @@
               },
               "ZRotation": 0.0,
               "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -56019,11 +56139,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -56031,7 +56151,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -56042,7 +56162,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -56051,7 +56171,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -56082,7 +56202,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -56214,11 +56334,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -56226,7 +56346,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -56237,7 +56357,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -56246,7 +56366,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -56277,7 +56397,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -56409,11 +56529,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -56432,7 +56552,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -56441,7 +56561,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -56472,7 +56592,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -56570,7 +56690,7 @@
       {
         "id": "93575895-3d8d-401b-8990-4ff8122b8509",
         "path": "/ui/SlimeHUD/RankRoot/Row2",
-        "componentNames": "MOD.Core.UITransformComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "Row2",
           "path": "/ui/SlimeHUD/RankRoot/Row2",
@@ -56604,19 +56724,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": -150.0
+                "x": 200.0,
+                "y": -164.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": -188.0
+                "x": -200.0,
+                "y": -202.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -56628,7 +56748,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -150.0
+                "y": -164.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -56637,7 +56757,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -150.0,
+                "y": -164.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -56653,6 +56773,66 @@
               },
               "ZRotation": 0.0,
               "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -56695,11 +56875,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -56707,7 +56887,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -56718,7 +56898,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -56727,7 +56907,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -56758,7 +56938,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -56890,11 +57070,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -56902,7 +57082,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -56913,7 +57093,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -56922,7 +57102,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -56953,7 +57133,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -57085,11 +57265,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -57108,7 +57288,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -57117,7 +57297,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -57148,7 +57328,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -57246,7 +57426,7 @@
       {
         "id": "8b6331d9-d5ae-45a9-8b30-844f205a1456",
         "path": "/ui/SlimeHUD/RankRoot/Row3",
-        "componentNames": "MOD.Core.UITransformComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "Row3",
           "path": "/ui/SlimeHUD/RankRoot/Row3",
@@ -57280,19 +57460,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": -190.0
+                "x": 200.0,
+                "y": -204.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": -228.0
+                "x": -200.0,
+                "y": -242.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -57304,7 +57484,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -190.0
+                "y": -204.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -57313,7 +57493,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -190.0,
+                "y": -204.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -57329,6 +57509,66 @@
               },
               "ZRotation": 0.0,
               "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -57371,11 +57611,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -57383,7 +57623,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -57394,7 +57634,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -57403,7 +57643,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -57434,7 +57674,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -57566,11 +57806,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -57578,7 +57818,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -57589,7 +57829,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -57598,7 +57838,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -57629,7 +57869,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -57761,11 +58001,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -57784,7 +58024,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -57793,7 +58033,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -57824,7 +58064,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -57922,7 +58162,7 @@
       {
         "id": "0ea517f5-c673-4fe2-90cc-e0a76bce598b",
         "path": "/ui/SlimeHUD/RankRoot/Row4",
-        "componentNames": "MOD.Core.UITransformComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "Row4",
           "path": "/ui/SlimeHUD/RankRoot/Row4",
@@ -57956,19 +58196,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": -230.0
+                "x": 200.0,
+                "y": -244.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": -268.0
+                "x": -200.0,
+                "y": -282.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -57980,7 +58220,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -230.0
+                "y": -244.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -57989,7 +58229,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -230.0,
+                "y": -244.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -58005,6 +58245,66 @@
               },
               "ZRotation": 0.0,
               "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -58047,11 +58347,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -58059,7 +58359,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -58070,7 +58370,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -58079,7 +58379,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -58110,7 +58410,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -58242,11 +58542,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -58254,7 +58554,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -58265,7 +58565,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -58274,7 +58574,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -58305,7 +58605,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -58437,11 +58737,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -58460,7 +58760,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -58469,7 +58769,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -58500,7 +58800,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -58598,7 +58898,7 @@
       {
         "id": "69748dce-d769-48e8-a505-7f4f7094ecc2",
         "path": "/ui/SlimeHUD/RankRoot/Row5",
-        "componentNames": "MOD.Core.UITransformComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "Row5",
           "path": "/ui/SlimeHUD/RankRoot/Row5",
@@ -58632,19 +58932,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": -270.0
+                "x": 200.0,
+                "y": -284.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": -308.0
+                "x": -200.0,
+                "y": -322.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -58656,7 +58956,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -270.0
+                "y": -284.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -58665,7 +58965,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -270.0,
+                "y": -284.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -58681,6 +58981,66 @@
               },
               "ZRotation": 0.0,
               "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -58723,11 +59083,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -58735,7 +59095,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -58746,7 +59106,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -58755,7 +59115,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -58786,7 +59146,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -58918,11 +59278,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -58930,7 +59290,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -58941,7 +59301,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -58950,7 +59310,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -58981,7 +59341,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -59113,11 +59473,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -59136,7 +59496,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -59145,7 +59505,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -59176,7 +59536,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -59274,7 +59634,7 @@
       {
         "id": "0c0b4537-234c-4740-9d4b-25b2d4a6faba",
         "path": "/ui/SlimeHUD/RankRoot/Row6",
-        "componentNames": "MOD.Core.UITransformComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "Row6",
           "path": "/ui/SlimeHUD/RankRoot/Row6",
@@ -59308,19 +59668,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": -310.0
+                "x": 200.0,
+                "y": -324.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": -348.0
+                "x": -200.0,
+                "y": -362.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -59332,7 +59692,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -310.0
+                "y": -324.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -59341,7 +59701,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -310.0,
+                "y": -324.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -59357,6 +59717,66 @@
               },
               "ZRotation": 0.0,
               "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -59399,11 +59819,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -59411,7 +59831,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -59422,7 +59842,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -59431,7 +59851,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -59462,7 +59882,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -59594,11 +60014,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -59606,7 +60026,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -59617,7 +60037,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -59626,7 +60046,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -59657,7 +60077,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -59789,11 +60209,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -59812,7 +60232,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -59821,7 +60241,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -59852,7 +60272,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -59950,7 +60370,7 @@
       {
         "id": "a107f1a9-d122-4da7-8b46-7eb635b41143",
         "path": "/ui/SlimeHUD/RankRoot/Row7",
-        "componentNames": "MOD.Core.UITransformComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "Row7",
           "path": "/ui/SlimeHUD/RankRoot/Row7",
@@ -59984,19 +60404,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": -350.0
+                "x": 200.0,
+                "y": -364.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": -388.0
+                "x": -200.0,
+                "y": -402.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -60008,7 +60428,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -350.0
+                "y": -364.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -60017,7 +60437,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -350.0,
+                "y": -364.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -60033,6 +60453,66 @@
               },
               "ZRotation": 0.0,
               "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -60075,11 +60555,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -60087,7 +60567,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -60098,7 +60578,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -60107,7 +60587,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -60138,7 +60618,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -60270,11 +60750,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -60282,7 +60762,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -60293,7 +60773,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -60302,7 +60782,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -60333,7 +60813,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -60465,11 +60945,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -60488,7 +60968,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -60497,7 +60977,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -60528,7 +61008,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -60626,7 +61106,7 @@
       {
         "id": "73187b3a-fdd5-4e07-92a3-51488b016682",
         "path": "/ui/SlimeHUD/RankRoot/Row8",
-        "componentNames": "MOD.Core.UITransformComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "Row8",
           "path": "/ui/SlimeHUD/RankRoot/Row8",
@@ -60660,19 +61140,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": -390.0
+                "x": 200.0,
+                "y": -404.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": -428.0
+                "x": -200.0,
+                "y": -442.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -60684,7 +61164,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -390.0
+                "y": -404.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -60693,7 +61173,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -390.0,
+                "y": -404.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -60709,6 +61189,66 @@
               },
               "ZRotation": 0.0,
               "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -60751,11 +61291,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -60763,7 +61303,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -60774,7 +61314,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -60783,7 +61323,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -60814,7 +61354,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -60946,11 +61486,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -60958,7 +61498,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -60969,7 +61509,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -60978,7 +61518,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -61009,7 +61549,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -61141,11 +61681,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -61164,7 +61704,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -61173,7 +61713,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -61204,7 +61744,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -61302,7 +61842,7 @@
       {
         "id": "f7dfa8c3-8f71-4b0e-b397-c5da41987f6d",
         "path": "/ui/SlimeHUD/RankRoot/Row9",
-        "componentNames": "MOD.Core.UITransformComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "Row9",
           "path": "/ui/SlimeHUD/RankRoot/Row9",
@@ -61336,19 +61876,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": -430.0
+                "x": 200.0,
+                "y": -444.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": -468.0
+                "x": -200.0,
+                "y": -482.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -61360,7 +61900,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -430.0
+                "y": -444.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -61369,7 +61909,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -430.0,
+                "y": -444.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -61385,6 +61925,66 @@
               },
               "ZRotation": 0.0,
               "Enable": true
+            },
+            {
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "df7d7d636cf64a849bf42f87143bb286"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 1,
+              "Enable": true,
+              "@type": "MOD.Core.SpriteGUIRendererComponent"
             }
           ],
           "@version": 1
@@ -61427,11 +62027,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 52.0,
+                "x": 50.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -61439,7 +62039,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 46.0,
+                "x": 40.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -61450,7 +62050,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 6.0,
+                "x": 10.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -61459,7 +62059,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -214.0,
+                "x": -190.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -61490,7 +62090,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 2,
               "IgnoreMapLayerCheck": false,
@@ -61622,11 +62222,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 326.0,
+                "x": 284.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -61634,7 +62234,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 270.0,
+                "x": 230.0,
                 "y": 38.0
               },
               "UIMode": 1,
@@ -61645,7 +62245,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 56.0,
+                "x": 54.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -61654,7 +62254,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -164.0,
+                "x": -146.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -61685,7 +62285,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
@@ -61817,11 +62417,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 19.0
               },
               "OffsetMin": {
-                "x": -120.0,
+                "x": -126.0,
                 "y": -19.0
               },
               "Pivot": {
@@ -61840,7 +62440,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -10.0,
+                "x": -16.0,
                 "y": 0.0
               },
               "Rotation": {
@@ -61849,7 +62449,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 210.0,
+                "x": 184.0,
                 "y": -19.0,
                 "z": 0.0
               },
@@ -61880,7 +62480,7 @@
                 "b": 0.196,
                 "a": 1.0
               },
-              "FontSize": 26.0,
+              "FontSize": 24.0,
               "FontStyle": 0,
               "HorizontalAlignment": 4,
               "IgnoreMapLayerCheck": false,
@@ -62013,11 +62613,11 @@
               "MobileOnly": false,
               "OffsetMax": {
                 "x": 210.0,
-                "y": -200.0
+                "y": -220.0
               },
               "OffsetMin": {
                 "x": -210.0,
-                "y": -260.0
+                "y": -280.0
               },
               "Pivot": {
                 "x": 0.5,
@@ -62036,7 +62636,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -200.0
+                "y": -220.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -62045,7 +62645,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -200.0,
+                "y": -220.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -62207,19 +62807,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 220.0,
-                "y": 58.0
+                "x": 200.0,
+                "y": 66.0
               },
               "OffsetMin": {
-                "x": -220.0,
-                "y": 12.0
+                "x": -200.0,
+                "y": 20.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.0
               },
               "RectSize": {
-                "x": 440.0,
+                "x": 400.0,
                 "y": 46.0
               },
               "UIMode": 1,
@@ -62231,7 +62831,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": 12.0
+                "y": 20.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -62240,7 +62840,7 @@
               },
               "Position": {
                 "x": -230.0,
-                "y": -528.0,
+                "y": -540.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -62307,7 +62907,7 @@
               "EndFrameIndex": 2147483647,
               "IgnoreMapLayerCheck": false,
               "ImageRUID": {
-                "DataId": ""
+                "DataId": "a946e7708df042db9a31d3b46f3fcb8f"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -62325,10 +62925,10 @@
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
-                "r": 0.101960786,
-                "g": 0.101960786,
-                "b": 0.101960786,
-                "a": 0.0
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
               },
               "DropShadow": false,
               "DropShadowAngle": 120.0,
@@ -62358,7 +62958,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": false,
-              "Type": 0,
+              "Type": 1,
               "Enable": true
             }
           ],
@@ -62454,6 +63054,1516 @@
             },
             {
               "@type": "script.SlimeRankUI",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "7adf609c-48ef-445c-88ac-0099b3179166",
+        "path": "/ui/SlimeHUD/RankRoot/Row0/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row0/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "fe1d1cc8-124f-46a8-adce-01be54bd6e10",
+        "path": "/ui/SlimeHUD/RankRoot/Row1/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row1/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "be559b47-b1ef-440d-8f47-009b2d8b17ca",
+        "path": "/ui/SlimeHUD/RankRoot/Row2/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row2/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "0a8b3b89-556a-4bbc-84a7-fc0fd75820e2",
+        "path": "/ui/SlimeHUD/RankRoot/Row3/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row3/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "4aa1f118-5fa2-48d0-b69d-ade4cb37aa69",
+        "path": "/ui/SlimeHUD/RankRoot/Row4/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row4/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "ff250af4-01c4-466d-8324-269eb35436f4",
+        "path": "/ui/SlimeHUD/RankRoot/Row5/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row5/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "e2544b17-b068-4de9-8e6f-99df68097f98",
+        "path": "/ui/SlimeHUD/RankRoot/Row6/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row6/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "631bc8af-20cf-4c12-bbc0-c1119d266288",
+        "path": "/ui/SlimeHUD/RankRoot/Row7/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row7/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "64982210-73c3-4be2-b31c-e53f64fe208e",
+        "path": "/ui/SlimeHUD/RankRoot/Row8/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row8/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "fb344ed5-5934-4e91-bcf5-e624d0886918",
+        "path": "/ui/SlimeHUD/RankRoot/Row9/Medal",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Medal",
+          "path": "/ui/SlimeHUD/RankRoot/Row9/Medal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 19.0
+              },
+              "OffsetMin": {
+                "x": 10.0,
+                "y": -19.0
+              },
+              "Pivot": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 38.0,
+                "y": 38.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 10.0,
+                "y": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -190.0,
+                "y": -19.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "9bd9272432fa4079931666ae8cc47fd2"
+              },
+              "IgnoreMapLayerCheck": false,
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
               "Enable": true
             }
           ],

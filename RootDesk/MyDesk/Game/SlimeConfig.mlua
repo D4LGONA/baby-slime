@@ -105,6 +105,22 @@ script SlimeConfig extends Logic
 
 	property integer RankFetchCount = 50
 
+	-- 랭킹 판 그림 (M4 Phase 3 2차). 줄 띠: 보통 / 내 순위. 메달: 1·2·3위
+	property string RankRowRuid = "df7d7d636cf64a849bf42f87143bb286"
+
+	property string RankRowMeRuid = "a946e7708df042db9a31d3b46f3fcb8f"
+
+	property string RankMedalGoldRuid = "9bd9272432fa4079931666ae8cc47fd2"
+
+	property string RankMedalSilverRuid = "afba59011a514f128bd149d4354d5ac4"
+
+	property string RankMedalBronzeRuid = "eab7e3e75b8b478a9681b26c6de1402b"
+
+	-- 마우스 커서 (PC만). 비우면 기본 화살표. 끝점이 그림 왼쪽 위라 오프셋 0
+	property string CursorRuid = "38b6da05bf4148f88d485a0b6b413949"
+
+	property Vector2 CursorOffset = Vector2(0, 0)
+
 	-- 같은 판을 이 시간(초) 안에 다시 열면 저장소를 다시 읽지 않습니다 (Credit 절약)
 	property number RankCacheSeconds = 60
 
@@ -282,6 +298,9 @@ script SlimeConfig extends Logic
 	property string RoomBgGame = "52237743778944249d1821e65a01ae3f"
 
 	property string RoomBgShop = "d851c430c73b4e57872bf9bd8fead449"
+
+	-- 미니게임 전용 맵 배경 (하늘·잔디). 원본은 Art/BabySlime_UI_2nd_7/
+	property string RoomBgMiniGame = "e69309b4d84347beaf52aaa7892d39eb"
 
 	-- 배경음악. 타이틀 / 방 / 잘 때 / 미니게임
 	property string BgmTitle = "fbc4290f54894595a3e507c2cdad4117"

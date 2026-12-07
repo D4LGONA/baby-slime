@@ -732,7 +732,7 @@ method void PaintOneBackground(string path, string roomKey, boolean dim)
 end
 
 method string RoomBgRuid(string roomKey)
-    -- 탭 이름 -> 배경 그림. 모르는 방(미니게임 등)은 "" = 그라데이션.
+    -- 탭 이름 -> 배경 그림. 모르는 방은 "" = 그라데이션.
     local map = {
         food = _SlimeConfig.RoomBgFood,
         bath = _SlimeConfig.RoomBgBath,
@@ -740,6 +740,7 @@ method string RoomBgRuid(string roomKey)
         deco = _SlimeConfig.RoomBgDeco,
         game = _SlimeConfig.RoomBgGame,
         shop = _SlimeConfig.RoomBgShop,
+        minigame = _SlimeConfig.RoomBgMiniGame,
     }
     return map[roomKey] or ""
 end

@@ -54,6 +54,11 @@ property string currentBgm = ""
 @ExecSpace("ClientOnly")
 method void OnBeginPlay()
     -- Gauges are pulled every frame in OnUpdate; nothing to wire here.
+    -- 슬라임 손가락 커서 (PC만. 모바일은 커서가 없음)
+    if not _ApplicationService:IsMobilePlatform() and _SlimeConfig.CursorRuid ~= "" then
+        _InputService:SetCursor(_SlimeConfig.CursorRuid, _SlimeConfig.CursorOffset)
+        log("[VRF] cursor set ruid=" .. _SlimeConfig.CursorRuid)
+    end
     self.vrfLogTimer = 0
     self.awayLeft = 0
     self.awayShown = false

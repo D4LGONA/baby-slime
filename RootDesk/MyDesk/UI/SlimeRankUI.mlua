@@ -33,6 +33,9 @@ method void OnBeginPlay()
                     rank = row:GetChildByName("Rank").TextGUIRendererComponent,
                     name = row:GetChildByName("Name").TextGUIRendererComponent,
                     value = row:GetChildByName("Value").TextGUIRendererComponent,
+                    strip = row.SpriteGUIRendererComponent,
+                    medal = row:GetChildByName("Medal"),
+                    stripMe = nil,
                 })
             end
         end
@@ -47,6 +50,18 @@ method void OnBeginPlay()
         end
     end
     log("[VRF] SlimeRankUI ready rows=" .. #self.rowTexts .. " blockers=" .. #self.hideWhenOpen)
+end
+
+method string MedalRuid(number rank)
+    -- 순위 -> 메달 그림. 4위부터는 "" (숫자로 표시).
+    if rank == 1 then
+        return _SlimeConfig.RankMedalGoldRuid
+    elseif rank == 2 then
+        return _SlimeConfig.RankMedalSilverRuid
+    elseif rank == 3 then
+        return _SlimeConfig.RankMedalBronzeRuid
+    end
+    return ""
 end
 
 @ExecSpace("ClientOnly")
@@ -158,6 +173,25 @@ method void Paint()
                 name = name .. " · " .. short
             end
             slot.rank.Text = tostring(item.r)
+            -- 1~3위는 숫자 대신 메달 그림
+            local medalRuid = self:MedalRuid(item.r)
+            if slot.medal ~= nil then
+                if medalRuid ~= "" then
+                    slot.medal.SpriteGUIRendererComponent.ImageRUID = DataRef(medalRuid)
+                end
+                slot.medal.Enable = (medalRuid ~= "")
+            end
+            slot.rank.Entity.Enable = (medalRuid == "")
+            -- 내 줄은 연두 띠. 같은 값이면 다시 안 씁니다
+            local wantMe = (item.me == true)
+            if slot.strip ~= nil and slot.stripMe ~= wantMe then
+                slot.stripMe = wantMe
+                if wantMe then
+                    slot.strip.ImageRUID = DataRef(_SlimeConfig.RankRowMeRuid)
+                else
+                    slot.strip.ImageRUID = DataRef(_SlimeConfig.RankRowRuid)
+                end
+            end
             slot.name.Text = name
             slot.value.Text = item.v .. unit
             local c = _SlimeConfig.HudTextColor
@@ -187,7 +221,8 @@ method void Paint()
             self.rankMine.Text = "내 순위 " .. _SlimeConfig.RankFetchCount .. "위 밖 · " .. myBest .. unit
         end
     end
-    log("[VRF] rankUI paint board=" .. self.mode .. " rows=" .. #list .. " myRank=" .. myRank .. " best=" .. myBest)
+    local medals = math.min(#list, 3)
+    log("[VRF] rankUI paint board=" .. self.mode .. " rows=" .. #list .. " medals=" .. medals .. " myRank=" .. myRank .. " best=" .. myBest)
 end
 
 end
